@@ -1,0 +1,2 @@
+{'n': 12000, 'before_seconds': 2.453034961999947, 'after_seconds': 0.4298558390000835, 'speedup': 5.706645669176243, 'exact': True}
+{'n': 24000, 'before_seconds': 8.82506274100001, 'after_seconds': 0.5784542220001185, 'speedup': 15.2562854679937, 'exact': True}

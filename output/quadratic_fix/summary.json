@@ -1,0 +1,599 @@
+{
+  "results": [
+    {
+      "n": 336,
+      "after_seconds": 9.112489003688097,
+      "before_seconds": 8.726187003776431,
+      "speedup": 0.9576074111304477,
+      "labels_equal": true,
+      "stages_equal": true,
+      "dataset": "D1",
+      "before_peak_rss_kib": 475680,
+      "before_source_sha256": {
+        "deltric.py": "960b582176c73131dcb5ce8bebb34ad738e1970488db795e83e10f1a2a61d6f9",
+        "hdbscan_comparison.py": "5eef980395f5662c9fb030a70bc91c02b1b5872e3c143cbf87ee3aa7d34de47e",
+        "plot_seed_component_metrics.py": "e21f9a84fb1e5b988468a25a0fe137211c13ae43004d2b8d4e5015bb68852925",
+        "plot_seed_component_recomputed_growth.py": "8f7cd319da0382138d291ff706405997b8134b2581c280bb6afade93b420b06d",
+        "review_datasets_tmp.py": "eec742c5df2365cb24ae41c79d9433e638e2bb50c4e4996951ffe65f6bd2ed6e",
+        "utils_component_growth.py": "7a7dede84091324110962304e63eed06118f99f8b502836c27f70836ba6e2fb7",
+        "utils_pruning.py": "5c50ce05d9bfe263a21866f4cc34c5101b4c6eb710b6b779d8d96419372b4959"
+      },
+      "before_labels": {
+        "dtype": "int64",
+        "shape": [
+          336
+        ],
+        "sha256": "aacd4221ee0910af531f8c851d92b271c181db7b04de34dc94db66a0bb9f6d5f"
+      },
+      "before_stages_seconds": {
+        "_bounded_intra_component_restore_mask": 0.000675177201628685,
+        "_sequential_growth": 0.01602928899228573,
+        "_component_topology_metrics": 0.005043633282184601,
+        "_add_component_area_perimeter_metrics": 0.007613210007548332,
+        "_candidate_vertex_cut_mask": 0.34238066896796227,
+        "_assign_anomalies_cost_gate": 0.002759985625743866
+      },
+      "after_peak_rss_kib": 419444,
+      "after_source_sha256": {
+        "deltric.py": "960b582176c73131dcb5ce8bebb34ad738e1970488db795e83e10f1a2a61d6f9",
+        "hdbscan_comparison.py": "5eef980395f5662c9fb030a70bc91c02b1b5872e3c143cbf87ee3aa7d34de47e",
+        "plot_seed_component_metrics.py": "e21f9a84fb1e5b988468a25a0fe137211c13ae43004d2b8d4e5015bb68852925",
+        "plot_seed_component_recomputed_growth.py": "4909bc54423001abba3b5e4ac4f22e0d3350035015b68997b6f953df8a014663",
+        "review_datasets_tmp.py": "eec742c5df2365cb24ae41c79d9433e638e2bb50c4e4996951ffe65f6bd2ed6e",
+        "utils_component_growth.py": "a1535c20515b6f3d2fbc4bf77d81c9db770cf222459b65b345f26f876d103d23",
+        "utils_pruning.py": "5c50ce05d9bfe263a21866f4cc34c5101b4c6eb710b6b779d8d96419372b4959"
+      },
+      "after_labels": {
+        "dtype": "int64",
+        "shape": [
+          336
+        ],
+        "sha256": "aacd4221ee0910af531f8c851d92b271c181db7b04de34dc94db66a0bb9f6d5f"
+      },
+      "after_stages_seconds": {
+        "_bounded_intra_component_restore_mask": 0.0008388087153434753,
+        "_sequential_growth": 0.016813021153211594,
+        "_component_topology_metrics": 0.005297483876347542,
+        "_add_component_area_perimeter_metrics": 0.007528452202677727,
+        "_candidate_vertex_cut_mask": 0.2836967892944813,
+        "_assign_anomalies_cost_gate": 0.0030317287892103195
+      }
+    },
+    {
+      "n": 1941,
+      "after_seconds": 11.95601873844862,
+      "before_seconds": 11.80465085990727,
+      "speedup": 0.9873396084555659,
+      "labels_equal": true,
+      "stages_equal": true,
+      "dataset": "D18",
+      "before_peak_rss_kib": 499280,
+      "before_source_sha256": {
+        "deltric.py": "960b582176c73131dcb5ce8bebb34ad738e1970488db795e83e10f1a2a61d6f9",
+        "hdbscan_comparison.py": "5eef980395f5662c9fb030a70bc91c02b1b5872e3c143cbf87ee3aa7d34de47e",
+        "plot_seed_component_metrics.py": "e21f9a84fb1e5b988468a25a0fe137211c13ae43004d2b8d4e5015bb68852925",
+        "plot_seed_component_recomputed_growth.py": "8f7cd319da0382138d291ff706405997b8134b2581c280bb6afade93b420b06d",
+        "review_datasets_tmp.py": "eec742c5df2365cb24ae41c79d9433e638e2bb50c4e4996951ffe65f6bd2ed6e",
+        "utils_component_growth.py": "7a7dede84091324110962304e63eed06118f99f8b502836c27f70836ba6e2fb7",
+        "utils_pruning.py": "5c50ce05d9bfe263a21866f4cc34c5101b4c6eb710b6b779d8d96419372b4959"
+      },
+      "before_labels": {
+        "dtype": "int64",
+        "shape": [
+          1941
+        ],
+        "sha256": "15e83479064de0fec4c87232e74bdb8964d7c1b9ca8ffd7e97e207fbafdc8e3b"
+      },
+      "before_stages_seconds": {
+        "_bounded_intra_component_restore_mask": 0.004270978271961212,
+        "_sequential_growth": 0.22825600765645504,
+        "_component_topology_metrics": 0.028698300942778587,
+        "_add_component_area_perimeter_metrics": 0.054942186921834946,
+        "_candidate_vertex_cut_mask": 1.238204225897789,
+        "_assign_anomalies_cost_gate": 0.018370255827903748
+      },
+      "after_peak_rss_kib": 450596,
+      "after_source_sha256": {
+        "deltric.py": "960b582176c73131dcb5ce8bebb34ad738e1970488db795e83e10f1a2a61d6f9",
+        "hdbscan_comparison.py": "5eef980395f5662c9fb030a70bc91c02b1b5872e3c143cbf87ee3aa7d34de47e",
+        "plot_seed_component_metrics.py": "e21f9a84fb1e5b988468a25a0fe137211c13ae43004d2b8d4e5015bb68852925",
+        "plot_seed_component_recomputed_growth.py": "4909bc54423001abba3b5e4ac4f22e0d3350035015b68997b6f953df8a014663",
+        "review_datasets_tmp.py": "eec742c5df2365cb24ae41c79d9433e638e2bb50c4e4996951ffe65f6bd2ed6e",
+        "utils_component_growth.py": "a1535c20515b6f3d2fbc4bf77d81c9db770cf222459b65b345f26f876d103d23",
+        "utils_pruning.py": "5c50ce05d9bfe263a21866f4cc34c5101b4c6eb710b6b779d8d96419372b4959"
+      },
+      "after_labels": {
+        "dtype": "int64",
+        "shape": [
+          1941
+        ],
+        "sha256": "15e83479064de0fec4c87232e74bdb8964d7c1b9ca8ffd7e97e207fbafdc8e3b"
+      },
+      "after_stages_seconds": {
+        "_bounded_intra_component_restore_mask": 0.0036516692489385605,
+        "_sequential_growth": 0.2265492118895054,
+        "_component_topology_metrics": 0.02725854329764843,
+        "_add_component_area_perimeter_metrics": 0.05303809978067875,
+        "_candidate_vertex_cut_mask": 1.2327889520674944,
+        "_assign_anomalies_cost_gate": 0.020378172397613525
+      }
+    },
+    {
+      "n": 2310,
+      "after_seconds": 13.455560283735394,
+      "before_seconds": 13.10499763675034,
+      "speedup": 0.9739466332435965,
+      "labels_equal": true,
+      "stages_equal": true,
+      "dataset": "D26",
+      "before_peak_rss_kib": 512280,
+      "before_source_sha256": {
+        "deltric.py": "960b582176c73131dcb5ce8bebb34ad738e1970488db795e83e10f1a2a61d6f9",
+        "hdbscan_comparison.py": "5eef980395f5662c9fb030a70bc91c02b1b5872e3c143cbf87ee3aa7d34de47e",
+        "plot_seed_component_metrics.py": "e21f9a84fb1e5b988468a25a0fe137211c13ae43004d2b8d4e5015bb68852925",
+        "plot_seed_component_recomputed_growth.py": "8f7cd319da0382138d291ff706405997b8134b2581c280bb6afade93b420b06d",
+        "review_datasets_tmp.py": "eec742c5df2365cb24ae41c79d9433e638e2bb50c4e4996951ffe65f6bd2ed6e",
+        "utils_component_growth.py": "7a7dede84091324110962304e63eed06118f99f8b502836c27f70836ba6e2fb7",
+        "utils_pruning.py": "5c50ce05d9bfe263a21866f4cc34c5101b4c6eb710b6b779d8d96419372b4959"
+      },
+      "before_labels": {
+        "dtype": "int64",
+        "shape": [
+          2310
+        ],
+        "sha256": "9c4663330b2e515ef53787a7dbb8e01d31e261a042f159d24c04746d693ba89c"
+      },
+      "before_stages_seconds": {
+        "_bounded_intra_component_restore_mask": 0.008175944909453392,
+        "_sequential_growth": 0.1539658010005951,
+        "_component_topology_metrics": 0.06281469948589802,
+        "_add_component_area_perimeter_metrics": 0.07461590319871902,
+        "_candidate_vertex_cut_mask": 1.976178327575326,
+        "_assign_anomalies_cost_gate": 0.024292413145303726
+      },
+      "after_peak_rss_kib": 461172,
+      "after_source_sha256": {
+        "deltric.py": "960b582176c73131dcb5ce8bebb34ad738e1970488db795e83e10f1a2a61d6f9",
+        "hdbscan_comparison.py": "5eef980395f5662c9fb030a70bc91c02b1b5872e3c143cbf87ee3aa7d34de47e",
+        "plot_seed_component_metrics.py": "e21f9a84fb1e5b988468a25a0fe137211c13ae43004d2b8d4e5015bb68852925",
+        "plot_seed_component_recomputed_growth.py": "4909bc54423001abba3b5e4ac4f22e0d3350035015b68997b6f953df8a014663",
+        "review_datasets_tmp.py": "eec742c5df2365cb24ae41c79d9433e638e2bb50c4e4996951ffe65f6bd2ed6e",
+        "utils_component_growth.py": "a1535c20515b6f3d2fbc4bf77d81c9db770cf222459b65b345f26f876d103d23",
+        "utils_pruning.py": "5c50ce05d9bfe263a21866f4cc34c5101b4c6eb710b6b779d8d96419372b4959"
+      },
+      "after_labels": {
+        "dtype": "int64",
+        "shape": [
+          2310
+        ],
+        "sha256": "9c4663330b2e515ef53787a7dbb8e01d31e261a042f159d24c04746d693ba89c"
+      },
+      "after_stages_seconds": {
+        "_bounded_intra_component_restore_mask": 0.00622955709695816,
+        "_sequential_growth": 0.1499174479395151,
+        "_component_topology_metrics": 0.05625980719923973,
+        "_add_component_area_perimeter_metrics": 0.06104288436472416,
+        "_candidate_vertex_cut_mask": 2.2392295710742474,
+        "_assign_anomalies_cost_gate": 0.02532845363020897
+      }
+    },
+    {
+      "n": 50000,
+      "after_seconds": 101.40246007405221,
+      "before_seconds": 107.07754169031978,
+      "speedup": 1.055965916528289,
+      "labels_equal": true,
+      "stages_equal": true,
+      "dataset": "D33",
+      "before_peak_rss_kib": 1167496,
+      "before_source_sha256": {
+        "deltric.py": "960b582176c73131dcb5ce8bebb34ad738e1970488db795e83e10f1a2a61d6f9",
+        "hdbscan_comparison.py": "5eef980395f5662c9fb030a70bc91c02b1b5872e3c143cbf87ee3aa7d34de47e",
+        "plot_seed_component_metrics.py": "e21f9a84fb1e5b988468a25a0fe137211c13ae43004d2b8d4e5015bb68852925",
+        "plot_seed_component_recomputed_growth.py": "8f7cd319da0382138d291ff706405997b8134b2581c280bb6afade93b420b06d",
+        "review_datasets_tmp.py": "eec742c5df2365cb24ae41c79d9433e638e2bb50c4e4996951ffe65f6bd2ed6e",
+        "utils_component_growth.py": "7a7dede84091324110962304e63eed06118f99f8b502836c27f70836ba6e2fb7",
+        "utils_pruning.py": "5c50ce05d9bfe263a21866f4cc34c5101b4c6eb710b6b779d8d96419372b4959"
+      },
+      "before_labels": {
+        "dtype": "int64",
+        "shape": [
+          50000
+        ],
+        "sha256": "b74a582ce6b217266141b459c301983c438092b96a6b47ed93e5de564fab953c"
+      },
+      "before_stages_seconds": {
+        "_bounded_intra_component_restore_mask": 0.438652316108346,
+        "_sequential_growth": 5.965116778388619,
+        "_component_topology_metrics": 0.9662113469094038,
+        "_add_component_area_perimeter_metrics": 3.478573953732848,
+        "_candidate_vertex_cut_mask": 18.573467582464218,
+        "_assign_anomalies_cost_gate": 1.5445090737193823
+      },
+      "after_peak_rss_kib": 1167496,
+      "after_source_sha256": {
+        "deltric.py": "960b582176c73131dcb5ce8bebb34ad738e1970488db795e83e10f1a2a61d6f9",
+        "hdbscan_comparison.py": "5eef980395f5662c9fb030a70bc91c02b1b5872e3c143cbf87ee3aa7d34de47e",
+        "plot_seed_component_metrics.py": "e21f9a84fb1e5b988468a25a0fe137211c13ae43004d2b8d4e5015bb68852925",
+        "plot_seed_component_recomputed_growth.py": "4909bc54423001abba3b5e4ac4f22e0d3350035015b68997b6f953df8a014663",
+        "review_datasets_tmp.py": "eec742c5df2365cb24ae41c79d9433e638e2bb50c4e4996951ffe65f6bd2ed6e",
+        "utils_component_growth.py": "a1535c20515b6f3d2fbc4bf77d81c9db770cf222459b65b345f26f876d103d23",
+        "utils_pruning.py": "5c50ce05d9bfe263a21866f4cc34c5101b4c6eb710b6b779d8d96419372b4959"
+      },
+      "after_labels": {
+        "dtype": "int64",
+        "shape": [
+          50000
+        ],
+        "sha256": "b74a582ce6b217266141b459c301983c438092b96a6b47ed93e5de564fab953c"
+      },
+      "after_stages_seconds": {
+        "_bounded_intra_component_restore_mask": 0.055851561948657036,
+        "_sequential_growth": 4.117061709985137,
+        "_component_topology_metrics": 0.2826021108776331,
+        "_add_component_area_perimeter_metrics": 1.9553425777703524,
+        "_candidate_vertex_cut_mask": 17.719151336699724,
+        "_assign_anomalies_cost_gate": 0.6824407186359167
+      }
+    },
+    {
+      "n": 18170,
+      "after_seconds": 144.03334315679967,
+      "before_seconds": 146.21480372175574,
+      "speedup": 1.0151455247593695,
+      "labels_equal": true,
+      "stages_equal": true,
+      "dataset": "D54",
+      "before_peak_rss_kib": 2690224,
+      "before_source_sha256": {
+        "deltric.py": "960b582176c73131dcb5ce8bebb34ad738e1970488db795e83e10f1a2a61d6f9",
+        "hdbscan_comparison.py": "5eef980395f5662c9fb030a70bc91c02b1b5872e3c143cbf87ee3aa7d34de47e",
+        "plot_seed_component_metrics.py": "e21f9a84fb1e5b988468a25a0fe137211c13ae43004d2b8d4e5015bb68852925",
+        "plot_seed_component_recomputed_growth.py": "8f7cd319da0382138d291ff706405997b8134b2581c280bb6afade93b420b06d",
+        "review_datasets_tmp.py": "eec742c5df2365cb24ae41c79d9433e638e2bb50c4e4996951ffe65f6bd2ed6e",
+        "utils_component_growth.py": "7a7dede84091324110962304e63eed06118f99f8b502836c27f70836ba6e2fb7",
+        "utils_pruning.py": "5c50ce05d9bfe263a21866f4cc34c5101b4c6eb710b6b779d8d96419372b4959"
+      },
+      "before_labels": {
+        "dtype": "int64",
+        "shape": [
+          18170
+        ],
+        "sha256": "5e9c6e1a9714edc1e482a00492d008e34f0c03b09b5a6e9804da8c5039ebd39c"
+      },
+      "before_stages_seconds": {
+        "_bounded_intra_component_restore_mask": 0.04429767467081547,
+        "_sequential_growth": 3.461046239361167,
+        "_component_topology_metrics": 0.14360986277461052,
+        "_add_component_area_perimeter_metrics": 1.315614165738225,
+        "_candidate_vertex_cut_mask": 74.57653900794685,
+        "_assign_anomalies_cost_gate": 0.20329895988106728
+      },
+      "after_peak_rss_kib": 2635668,
+      "after_source_sha256": {
+        "deltric.py": "960b582176c73131dcb5ce8bebb34ad738e1970488db795e83e10f1a2a61d6f9",
+        "hdbscan_comparison.py": "5eef980395f5662c9fb030a70bc91c02b1b5872e3c143cbf87ee3aa7d34de47e",
+        "plot_seed_component_metrics.py": "e21f9a84fb1e5b988468a25a0fe137211c13ae43004d2b8d4e5015bb68852925",
+        "plot_seed_component_recomputed_growth.py": "4909bc54423001abba3b5e4ac4f22e0d3350035015b68997b6f953df8a014663",
+        "review_datasets_tmp.py": "eec742c5df2365cb24ae41c79d9433e638e2bb50c4e4996951ffe65f6bd2ed6e",
+        "utils_component_growth.py": "a1535c20515b6f3d2fbc4bf77d81c9db770cf222459b65b345f26f876d103d23",
+        "utils_pruning.py": "5c50ce05d9bfe263a21866f4cc34c5101b4c6eb710b6b779d8d96419372b4959"
+      },
+      "after_labels": {
+        "dtype": "int64",
+        "shape": [
+          18170
+        ],
+        "sha256": "5e9c6e1a9714edc1e482a00492d008e34f0c03b09b5a6e9804da8c5039ebd39c"
+      },
+      "after_stages_seconds": {
+        "_bounded_intra_component_restore_mask": 0.014724735170602798,
+        "_sequential_growth": 3.23900043964386,
+        "_component_topology_metrics": 0.07990570925176144,
+        "_add_component_area_perimeter_metrics": 1.2531478088349104,
+        "_candidate_vertex_cut_mask": 73.46338074281812,
+        "_assign_anomalies_cost_gate": 0.20009789057075977
+      }
+    },
+    {
+      "n": 200000,
+      "after_seconds": 284.4882607497275,
+      "before_seconds": 468.71496837958694,
+      "speedup": 1.647572265879642,
+      "labels_equal": true,
+      "stages_equal": true,
+      "dataset": "D72_200k",
+      "before_peak_rss_kib": 1504972,
+      "before_source_sha256": {
+        "deltric.py": "960b582176c73131dcb5ce8bebb34ad738e1970488db795e83e10f1a2a61d6f9",
+        "hdbscan_comparison.py": "5eef980395f5662c9fb030a70bc91c02b1b5872e3c143cbf87ee3aa7d34de47e",
+        "plot_seed_component_metrics.py": "e21f9a84fb1e5b988468a25a0fe137211c13ae43004d2b8d4e5015bb68852925",
+        "plot_seed_component_recomputed_growth.py": "8f7cd319da0382138d291ff706405997b8134b2581c280bb6afade93b420b06d",
+        "review_datasets_tmp.py": "eec742c5df2365cb24ae41c79d9433e638e2bb50c4e4996951ffe65f6bd2ed6e",
+        "utils_component_growth.py": "7a7dede84091324110962304e63eed06118f99f8b502836c27f70836ba6e2fb7",
+        "utils_pruning.py": "5c50ce05d9bfe263a21866f4cc34c5101b4c6eb710b6b779d8d96419372b4959"
+      },
+      "before_labels": {
+        "dtype": "int64",
+        "shape": [
+          200000
+        ],
+        "sha256": "75c4df1eadf4c8759129fecf2bc80a641aebcc4755e63fe3f21809bf29ea656e"
+      },
+      "before_stages_seconds": {
+        "_bounded_intra_component_restore_mask": 14.975246964022517,
+        "_sequential_growth": 42.127162816002965,
+        "_component_topology_metrics": 48.26221905834973,
+        "_add_component_area_perimeter_metrics": 89.52235957980156,
+        "_candidate_vertex_cut_mask": 103.02354352734983,
+        "_assign_anomalies_cost_gate": 3.7532109953463078
+      },
+      "after_peak_rss_kib": 1408436,
+      "after_source_sha256": {
+        "deltric.py": "960b582176c73131dcb5ce8bebb34ad738e1970488db795e83e10f1a2a61d6f9",
+        "hdbscan_comparison.py": "5eef980395f5662c9fb030a70bc91c02b1b5872e3c143cbf87ee3aa7d34de47e",
+        "plot_seed_component_metrics.py": "e21f9a84fb1e5b988468a25a0fe137211c13ae43004d2b8d4e5015bb68852925",
+        "plot_seed_component_recomputed_growth.py": "4909bc54423001abba3b5e4ac4f22e0d3350035015b68997b6f953df8a014663",
+        "review_datasets_tmp.py": "eec742c5df2365cb24ae41c79d9433e638e2bb50c4e4996951ffe65f6bd2ed6e",
+        "utils_component_growth.py": "a1535c20515b6f3d2fbc4bf77d81c9db770cf222459b65b345f26f876d103d23",
+        "utils_pruning.py": "5c50ce05d9bfe263a21866f4cc34c5101b4c6eb710b6b779d8d96419372b4959"
+      },
+      "after_labels": {
+        "dtype": "int64",
+        "shape": [
+          200000
+        ],
+        "sha256": "75c4df1eadf4c8759129fecf2bc80a641aebcc4755e63fe3f21809bf29ea656e"
+      },
+      "after_stages_seconds": {
+        "_bounded_intra_component_restore_mask": 0.3262410629540682,
+        "_sequential_growth": 12.544942140579224,
+        "_component_topology_metrics": 3.443699399009347,
+        "_add_component_area_perimeter_metrics": 7.320307293906808,
+        "_candidate_vertex_cut_mask": 90.01984069496393,
+        "_assign_anomalies_cost_gate": 2.669805757701397
+      }
+    },
+    {
+      "n": 400000,
+      "after_seconds": 623.3735485710204,
+      "before_seconds": 1935.332711983472,
+      "speedup": 3.1046115389719353,
+      "labels_equal": true,
+      "stages_equal": true,
+      "dataset": "D72_400k",
+      "before_peak_rss_kib": 2508256,
+      "before_source_sha256": {
+        "deltric.py": "960b582176c73131dcb5ce8bebb34ad738e1970488db795e83e10f1a2a61d6f9",
+        "hdbscan_comparison.py": "5eef980395f5662c9fb030a70bc91c02b1b5872e3c143cbf87ee3aa7d34de47e",
+        "plot_seed_component_metrics.py": "e21f9a84fb1e5b988468a25a0fe137211c13ae43004d2b8d4e5015bb68852925",
+        "plot_seed_component_recomputed_growth.py": "8f7cd319da0382138d291ff706405997b8134b2581c280bb6afade93b420b06d",
+        "review_datasets_tmp.py": "eec742c5df2365cb24ae41c79d9433e638e2bb50c4e4996951ffe65f6bd2ed6e",
+        "utils_component_growth.py": "7a7dede84091324110962304e63eed06118f99f8b502836c27f70836ba6e2fb7",
+        "utils_pruning.py": "5c50ce05d9bfe263a21866f4cc34c5101b4c6eb710b6b779d8d96419372b4959"
+      },
+      "before_labels": {
+        "dtype": "int64",
+        "shape": [
+          400000
+        ],
+        "sha256": "3cd8eec79df55509110660e01797c5a09940b40a043b2b8fde32795d255a058d"
+      },
+      "before_stages_seconds": {
+        "_bounded_intra_component_restore_mask": 130.3444536793977,
+        "_sequential_growth": 291.21255302242935,
+        "_component_topology_metrics": 318.54907748289406,
+        "_add_component_area_perimeter_metrics": 517.1333788000047,
+        "_candidate_vertex_cut_mask": 215.69891218282282,
+        "_assign_anomalies_cost_gate": 10.257082579657435
+      },
+      "after_peak_rss_kib": 2375584,
+      "after_source_sha256": {
+        "deltric.py": "960b582176c73131dcb5ce8bebb34ad738e1970488db795e83e10f1a2a61d6f9",
+        "hdbscan_comparison.py": "5eef980395f5662c9fb030a70bc91c02b1b5872e3c143cbf87ee3aa7d34de47e",
+        "plot_seed_component_metrics.py": "e21f9a84fb1e5b988468a25a0fe137211c13ae43004d2b8d4e5015bb68852925",
+        "plot_seed_component_recomputed_growth.py": "4909bc54423001abba3b5e4ac4f22e0d3350035015b68997b6f953df8a014663",
+        "review_datasets_tmp.py": "eec742c5df2365cb24ae41c79d9433e638e2bb50c4e4996951ffe65f6bd2ed6e",
+        "utils_component_growth.py": "a1535c20515b6f3d2fbc4bf77d81c9db770cf222459b65b345f26f876d103d23",
+        "utils_pruning.py": "5c50ce05d9bfe263a21866f4cc34c5101b4c6eb710b6b779d8d96419372b4959"
+      },
+      "after_labels": {
+        "dtype": "int64",
+        "shape": [
+          400000
+        ],
+        "sha256": "3cd8eec79df55509110660e01797c5a09940b40a043b2b8fde32795d255a058d"
+      },
+      "after_stages_seconds": {
+        "_bounded_intra_component_restore_mask": 0.9049255270510912,
+        "_sequential_growth": 33.57107640430331,
+        "_component_topology_metrics": 9.966104306280613,
+        "_add_component_area_perimeter_metrics": 14.211718436330557,
+        "_candidate_vertex_cut_mask": 145.10539269447327,
+        "_assign_anomalies_cost_gate": 5.812492920085788
+      }
+    },
+    {
+      "n": 800000,
+      "after_seconds": 2079.8531855810434,
+      "dataset": "D72_800k",
+      "after_peak_rss_kib": 6562764,
+      "after_source_sha256": {
+        "deltric.py": "960b582176c73131dcb5ce8bebb34ad738e1970488db795e83e10f1a2a61d6f9",
+        "hdbscan_comparison.py": "5eef980395f5662c9fb030a70bc91c02b1b5872e3c143cbf87ee3aa7d34de47e",
+        "plot_seed_component_metrics.py": "e21f9a84fb1e5b988468a25a0fe137211c13ae43004d2b8d4e5015bb68852925",
+        "plot_seed_component_recomputed_growth.py": "4909bc54423001abba3b5e4ac4f22e0d3350035015b68997b6f953df8a014663",
+        "review_datasets_tmp.py": "eec742c5df2365cb24ae41c79d9433e638e2bb50c4e4996951ffe65f6bd2ed6e",
+        "utils_component_growth.py": "a1535c20515b6f3d2fbc4bf77d81c9db770cf222459b65b345f26f876d103d23",
+        "utils_pruning.py": "5c50ce05d9bfe263a21866f4cc34c5101b4c6eb710b6b779d8d96419372b4959"
+      },
+      "after_labels": {
+        "dtype": "int64",
+        "shape": [
+          800000
+        ],
+        "sha256": "6fc4f9ee7c4aa112db287cd6e5720461a46da4a363d1ee2ada421a885b86b1f0"
+      },
+      "after_stages_seconds": {
+        "_bounded_intra_component_restore_mask": 2.4229900389909744,
+        "_sequential_growth": 106.59929034113884,
+        "_component_topology_metrics": 26.30215672031045,
+        "_add_component_area_perimeter_metrics": 29.1805629581213,
+        "_candidate_vertex_cut_mask": 230.69934058375657,
+        "_assign_anomalies_cost_gate": 11.676467504352331
+      }
+    },
+    {
+      "n": 50000,
+      "after_seconds": 89.0378562938422,
+      "before_seconds": 98.31915651634336,
+      "speedup": 1.1042399335387307,
+      "labels_equal": true,
+      "stages_equal": true,
+      "dataset": "D76",
+      "before_peak_rss_kib": 807816,
+      "before_source_sha256": {
+        "deltric.py": "960b582176c73131dcb5ce8bebb34ad738e1970488db795e83e10f1a2a61d6f9",
+        "hdbscan_comparison.py": "5eef980395f5662c9fb030a70bc91c02b1b5872e3c143cbf87ee3aa7d34de47e",
+        "plot_seed_component_metrics.py": "e21f9a84fb1e5b988468a25a0fe137211c13ae43004d2b8d4e5015bb68852925",
+        "plot_seed_component_recomputed_growth.py": "8f7cd319da0382138d291ff706405997b8134b2581c280bb6afade93b420b06d",
+        "review_datasets_tmp.py": "eec742c5df2365cb24ae41c79d9433e638e2bb50c4e4996951ffe65f6bd2ed6e",
+        "utils_component_growth.py": "7a7dede84091324110962304e63eed06118f99f8b502836c27f70836ba6e2fb7",
+        "utils_pruning.py": "5c50ce05d9bfe263a21866f4cc34c5101b4c6eb710b6b779d8d96419372b4959"
+      },
+      "before_labels": {
+        "dtype": "int64",
+        "shape": [
+          50000
+        ],
+        "sha256": "122c05bf75d835b1283d4e96f6e31b0002e2dc4640e245b181508bbccf2b3c96"
+      },
+      "before_stages_seconds": {
+        "_bounded_intra_component_restore_mask": 0.3843215461820364,
+        "_sequential_growth": 12.661040127277374,
+        "_component_topology_metrics": 1.2940126489847898,
+        "_add_component_area_perimeter_metrics": 2.645414775237441,
+        "_candidate_vertex_cut_mask": 8.095313992351294,
+        "_assign_anomalies_cost_gate": 0.9821729194372892
+      },
+      "after_peak_rss_kib": 702704,
+      "after_source_sha256": {
+        "deltric.py": "960b582176c73131dcb5ce8bebb34ad738e1970488db795e83e10f1a2a61d6f9",
+        "hdbscan_comparison.py": "5eef980395f5662c9fb030a70bc91c02b1b5872e3c143cbf87ee3aa7d34de47e",
+        "plot_seed_component_metrics.py": "e21f9a84fb1e5b988468a25a0fe137211c13ae43004d2b8d4e5015bb68852925",
+        "plot_seed_component_recomputed_growth.py": "4909bc54423001abba3b5e4ac4f22e0d3350035015b68997b6f953df8a014663",
+        "review_datasets_tmp.py": "eec742c5df2365cb24ae41c79d9433e638e2bb50c4e4996951ffe65f6bd2ed6e",
+        "utils_component_growth.py": "a1535c20515b6f3d2fbc4bf77d81c9db770cf222459b65b345f26f876d103d23",
+        "utils_pruning.py": "5c50ce05d9bfe263a21866f4cc34c5101b4c6eb710b6b779d8d96419372b4959"
+      },
+      "after_labels": {
+        "dtype": "int64",
+        "shape": [
+          50000
+        ],
+        "sha256": "122c05bf75d835b1283d4e96f6e31b0002e2dc4640e245b181508bbccf2b3c96"
+      },
+      "after_stages_seconds": {
+        "_bounded_intra_component_restore_mask": 0.05461643636226654,
+        "_sequential_growth": 10.207333037629724,
+        "_component_topology_metrics": 0.28057912550866604,
+        "_add_component_area_perimeter_metrics": 1.7872513942420483,
+        "_candidate_vertex_cut_mask": 7.591761881485581,
+        "_assign_anomalies_cost_gate": 0.5591851323843002
+      }
+    },
+    {
+      "n": 50000,
+      "after_seconds": 80.60919594019651,
+      "before_seconds": 82.4903421793133,
+      "speedup": 1.0233366208058,
+      "labels_equal": true,
+      "stages_equal": true,
+      "dataset": "D85",
+      "before_peak_rss_kib": 1068160,
+      "before_source_sha256": {
+        "deltric.py": "960b582176c73131dcb5ce8bebb34ad738e1970488db795e83e10f1a2a61d6f9",
+        "hdbscan_comparison.py": "5eef980395f5662c9fb030a70bc91c02b1b5872e3c143cbf87ee3aa7d34de47e",
+        "plot_seed_component_metrics.py": "e21f9a84fb1e5b988468a25a0fe137211c13ae43004d2b8d4e5015bb68852925",
+        "plot_seed_component_recomputed_growth.py": "8f7cd319da0382138d291ff706405997b8134b2581c280bb6afade93b420b06d",
+        "review_datasets_tmp.py": "eec742c5df2365cb24ae41c79d9433e638e2bb50c4e4996951ffe65f6bd2ed6e",
+        "utils_component_growth.py": "7a7dede84091324110962304e63eed06118f99f8b502836c27f70836ba6e2fb7",
+        "utils_pruning.py": "5c50ce05d9bfe263a21866f4cc34c5101b4c6eb710b6b779d8d96419372b4959"
+      },
+      "before_labels": {
+        "dtype": "int64",
+        "shape": [
+          50000
+        ],
+        "sha256": "246fad44c7a9900200167323a2adf7c36e6136da3fc8ddca2df80ca5dec93031"
+      },
+      "before_stages_seconds": {
+        "_bounded_intra_component_restore_mask": 0.07142821326851845,
+        "_sequential_growth": 15.81697933934629,
+        "_component_topology_metrics": 0.24904068000614643,
+        "_add_component_area_perimeter_metrics": 2.2887145169079304,
+        "_candidate_vertex_cut_mask": 0.9231213685125113,
+        "_assign_anomalies_cost_gate": 0.583598667755723
+      },
+      "after_peak_rss_kib": 984432,
+      "after_source_sha256": {
+        "deltric.py": "960b582176c73131dcb5ce8bebb34ad738e1970488db795e83e10f1a2a61d6f9",
+        "hdbscan_comparison.py": "5eef980395f5662c9fb030a70bc91c02b1b5872e3c143cbf87ee3aa7d34de47e",
+        "plot_seed_component_metrics.py": "e21f9a84fb1e5b988468a25a0fe137211c13ae43004d2b8d4e5015bb68852925",
+        "plot_seed_component_recomputed_growth.py": "4909bc54423001abba3b5e4ac4f22e0d3350035015b68997b6f953df8a014663",
+        "review_datasets_tmp.py": "eec742c5df2365cb24ae41c79d9433e638e2bb50c4e4996951ffe65f6bd2ed6e",
+        "utils_component_growth.py": "a1535c20515b6f3d2fbc4bf77d81c9db770cf222459b65b345f26f876d103d23",
+        "utils_pruning.py": "5c50ce05d9bfe263a21866f4cc34c5101b4c6eb710b6b779d8d96419372b4959"
+      },
+      "after_labels": {
+        "dtype": "int64",
+        "shape": [
+          50000
+        ],
+        "sha256": "246fad44c7a9900200167323a2adf7c36e6136da3fc8ddca2df80ca5dec93031"
+      },
+      "after_stages_seconds": {
+        "_bounded_intra_component_restore_mask": 0.012535076588392258,
+        "_sequential_growth": 15.23687401972711,
+        "_component_topology_metrics": 0.1655669640749693,
+        "_add_component_area_perimeter_metrics": 1.8441458456218243,
+        "_candidate_vertex_cut_mask": 1.0781937334686518,
+        "_assign_anomalies_cost_gate": 0.5727092921733856
+      }
+    }
+  ],
+  "d72_fitted_exponent": 1.435020333466138,
+  "d72_pairwise_exponents": [
+    1.1317278170523228,
+    1.7383128498799547
+  ],
+  "local_checks": {
+    "native": {
+      "n": 3600,
+      "after_seconds": 5.127326674999949,
+      "before_seconds": 4.9623466640000515,
+      "speedup": 0.9678233860533375,
+      "labels_equal": true,
+      "stages_equal": true
+    },
+    "native-hard": {
+      "n": 4800,
+      "after_seconds": 5.158397645999685,
+      "before_seconds": 5.3376449200000025,
+      "speedup": 1.0347486344212573,
+      "labels_equal": true,
+      "stages_equal": true
+    },
+    "projected": {
+      "n": 500,
+      "after_seconds": 26.320450414000106,
+      "before_seconds": 25.797631240999863,
+      "speedup": 0.9801363895838898,
+      "labels_equal": true,
+      "stages_equal": true
+    }
+  },
+  "differential_stage_checks": 390,
+  "timing_note": "Single-threaded runs on Perun; timers and exact stage fingerprints enabled. These are single observations, not repeated benchmark estimates.",
+  "baseline_note": "Untouched local source snapshot, preserved under output/quadratic_fix/baseline and on Perun. The pre-existing Perun benchmark installation was not overwritten."
+}

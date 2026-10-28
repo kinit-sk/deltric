@@ -1,0 +1,3268 @@
+{
+  "n": 3600,
+  "seconds": 4.9623466640000515,
+  "peak_rss_kib": 397812,
+  "labels": {
+    "dtype": "int64",
+    "shape": [
+      3600
+    ],
+    "sha256": "46f2aea4a0fbe257e5a21c22a112725e1bbb3cfcb08e90c6498aa281d096beab"
+  },
+  "stages": [
+    {
+      "stage": "_bounded_intra_component_restore_mask",
+      "seconds": 0.014489859999912369,
+      "output": {
+        "dtype": "bool",
+        "shape": [
+          10780
+        ],
+        "sha256": "a41d531d85e81682dca38ac7adeb0f3e897b6495a09e6176201f7092ff9ccba4"
+      }
+    },
+    {
+      "stage": "_sequential_growth",
+      "seconds": 2.240604204999954,
+      "output": {
+        "initially_large_seed_components": {
+          "dtype": "bool",
+          "shape": [
+            421
+          ],
+          "sha256": "0e68b718a34154fe7cf59e93a5910add9b1947621ce2d29163cc81195d99fb77"
+        },
+        "first_seen_mask": {
+          "dtype": "bool",
+          "shape": [
+            10780
+          ],
+          "sha256": "7705859f76679b0adb725289b5efc5922c30a26848651dfb10a87daa8b792593"
+        },
+        "first_seen_step": {
+          "dtype": "int64",
+          "shape": [
+            10780
+          ],
+          "sha256": "53058589b6e8e7a853c76d178c3c13c00e8d85b8935bf22441764c8027c1a46d"
+        },
+        "first_seen_component": {
+          "dtype": "int64",
+          "shape": [
+            10780
+          ],
+          "sha256": "ad014eee6c2c95839cd560d10ce5c299c568724adebea0ebf76bf3fece10cc88"
+        },
+        "first_seen_panel2_ratio_raw": {
+          "dtype": "float64",
+          "shape": [
+            10780
+          ],
+          "sha256": "5b9afaeec04bc2444b7cd95f05c82df2147a9ea6904616c0e967d68cabc585d9"
+        },
+        "first_seen_panel2_display": {
+          "dtype": "float64",
+          "shape": [
+            10780
+          ],
+          "sha256": "ae543738a593037ca21ea15d5c27c7ceec0d2e393adf1dc5217680864b9187f1"
+        },
+        "first_seen_projected_ratio_raw": {
+          "dtype": "float64",
+          "shape": [
+            10780
+          ],
+          "sha256": "5b9afaeec04bc2444b7cd95f05c82df2147a9ea6904616c0e967d68cabc585d9"
+        },
+        "first_seen_panel3_outer_recall10": {
+          "dtype": "float64",
+          "shape": [
+            10780
+          ],
+          "sha256": "01b870439e6d33403ab1e0905d292e9e12ceb2f3821c7fdd129727c9f91fc081"
+        },
+        "first_seen_panel4_ratio_raw": {
+          "dtype": "float64",
+          "shape": [
+            10780
+          ],
+          "sha256": "a26d1370e654880ad623fb9da8d899006f922971fc1830db9eda853005969206"
+        },
+        "first_seen_panel4_display": {
+          "dtype": "float64",
+          "shape": [
+            10780
+          ],
+          "sha256": "3f41272ac1ede8ebf454408e7095e1e6f07173f691d2073f1fd794befa3777e9"
+        },
+        "accepted_growth_mask": {
+          "dtype": "bool",
+          "shape": [
+            10780
+          ],
+          "sha256": "91fff82143e1283999738559266d1c569e97fb6c7121198599ab770f2a1c5ac1"
+        },
+        "accepted_growth_step": {
+          "dtype": "int64",
+          "shape": [
+            10780
+          ],
+          "sha256": "9336292348c4e65fa3ab01b948e5f512acacabde10fb212c87c0886eaa433c04"
+        },
+        "pre_growth_restored_mask": {
+          "dtype": "bool",
+          "shape": [
+            10780
+          ],
+          "sha256": "a41d531d85e81682dca38ac7adeb0f3e897b6495a09e6176201f7092ff9ccba4"
+        },
+        "restored_during_growth_mask": {
+          "dtype": "bool",
+          "shape": [
+            10780
+          ],
+          "sha256": "6fd2215e360f136b229d905cc0d90c9f9127d3d71ad39df106cd8e92c631d50d"
+        },
+        "virtual_restored_mask": {
+          "dtype": "bool",
+          "shape": [
+            10780
+          ],
+          "sha256": "374e47305a16bb3a218c10a28dd08ddd6fa3bc9d3f007dd38ecddda465a68ddb"
+        },
+        "growth_added_point_mask": {
+          "dtype": "bool",
+          "shape": [
+            3600
+          ],
+          "sha256": "9de7145dfa8069e76ea0025f700d66e287faecfb22a8954dc4c3f9c2dbc472a6"
+        },
+        "final_component": {
+          "dtype": "int64",
+          "shape": [
+            3600
+          ],
+          "sha256": "4c6df96624a9db39d1a770cc078c104af6566711ce015a78640c52371f73741b"
+        },
+        "final_active_point": {
+          "dtype": "bool",
+          "shape": [
+            3600
+          ],
+          "sha256": "c6033b3e566ed0d244481e903763cb2ccfd4aafa30117e189097e06e9c14cb93"
+        },
+        "growth_round_count": 26,
+        "accepted_edges_per_round": {
+          "dtype": "int64",
+          "shape": [
+            26
+          ],
+          "sha256": "0491e1cb936e0646649060a2171f4901cb5404c80e9982b0d50f417d8fcf3f23"
+        }
+      }
+    },
+    {
+      "stage": "_bounded_intra_component_restore_mask",
+      "seconds": 0.012067649000073288,
+      "output": {
+        "dtype": "bool",
+        "shape": [
+          10780
+        ],
+        "sha256": "48b1e800753a5ae31d6604fa2608383b3f9f9e6c8ec430af6d00e3bc0abd62dc"
+      }
+    },
+    {
+      "stage": "_component_topology_metrics",
+      "seconds": 0.05438453299984758,
+      "output": {
+        "definition": "real pre-Gomory components; topology diagnostics only",
+        "component_count": 18,
+        "weighted_m2_by_component": {
+          "0": "0x1.b11e2a379eb3ap-2",
+          "40": "0x1.bbb7565c2277ap-2",
+          "66": "0x1.c0f5f61f1b77ap-2",
+          "67": "0x1.be529a398ece6p-2",
+          "39": "0x1.d45c7bced860ap-2",
+          "70": "0x1.e2856d4cfa8ccp-2",
+          "1": "0x1.a3a37775ef35cp-2",
+          "41": "0x1.87dd5a193f51cp-2",
+          "3": "0x1.d26459587e569p-2",
+          "68": "0x1.596c2d5bfbea8p-2",
+          "42": "0x1.059573dd679e2p-1",
+          "44": "0x1.aca50dbb3cd27p-2",
+          "46": "0x1.bb5829fe14d26p-2",
+          "43": "0x1.c8f4121ad0654p-2",
+          "71": "0x1.d9f7bdd526484p-2",
+          "48": "0x1.6243fc7e0f0a0p-1",
+          "89": "0x1.2423a0b5b57b4p-1",
+          "73": "0x1.67a6b636d2f3bp-1"
+        },
+        "components": [
+          {
+            "component_label": 0,
+            "edge_count": 2219,
+            "point_count": 797,
+            "edge_to_point_ratio": "0x1.64605c81c4418p+1",
+            "mean_degree": "0x1.64605c81c4418p+2",
+            "cycle_rank": 1423,
+            "cycle_rank_per_point": "0x1.c912f37918172p+0",
+            "median_nearest_edge_length": "0x1.9eebf037a53cfp-8",
+            "neighbors_at_or_below_component_median_nearest": {
+              "median": "0x1.0000000000000p+0",
+              "mean": "0x1.7b0575e1ce88dp-1",
+              "q25": "0x0.0p+0",
+              "q75": "0x1.0000000000000p+0"
+            },
+            "neighbors_within_1p5x_own_nearest": {
+              "median": "0x1.8000000000000p+1",
+              "mean": "0x1.86e7e8df8eefap+1",
+              "q25": "0x1.0000000000000p+1",
+              "q75": "0x1.0000000000000p+2"
+            },
+            "short_neighbour_M2": {
+              "definition": "point-level |mean exp(2i theta)| over retained neighbours within 1.5x that point's shortest original-space retained edge; theta in projection",
+              "median": "0x1.e8e3c215212e3p-1",
+              "mean": "0x1.7751b1baf92acp-1",
+              "q25": "0x1.b5324c6bc6d4ep-2",
+              "q75": "0x1.0000000000000p+0"
+            },
+            "weighted_short_neighbour_M2": {
+              "definition": "point-level |sum w exp(2i theta)| / sum w over all retained neighbours; w=exp(-(length/(2*own_nearest))^2), length in original space and theta in projection",
+              "median": "0x1.b11e2a379eb3ap-2",
+              "mean": "0x1.e71b8b1ee0855p-2",
+              "q25": "0x1.0ac53c0b3978ep-2",
+              "q75": "0x1.53314cded856ap-1"
+            }
+          },
+          {
+            "component_label": 40,
+            "edge_count": 1596,
+            "point_count": 590,
+            "edge_to_point_ratio": "0x1.5a403789facb1p+1",
+            "mean_degree": "0x1.5a403789facb1p+2",
+            "cycle_rank": 1007,
+            "cycle_rank_per_point": "0x1.b4ef83098bb72p+0",
+            "median_nearest_edge_length": "0x1.10d97f5a0aa02p-8",
+            "neighbors_at_or_below_component_median_nearest": {
+              "median": "0x1.0000000000000p-1",
+              "mean": "0x1.76e35cdaaf4b8p-1",
+              "q25": "0x0.0p+0",
+              "q75": "0x1.0000000000000p+0"
+            },
+            "neighbors_within_1p5x_own_nearest": {
+              "median": "0x1.8000000000000p+1",
+              "mean": "0x1.736abd2dfe43bp+1",
+              "q25": "0x1.0000000000000p+1",
+              "q75": "0x1.0000000000000p+2"
+            },
+            "short_neighbour_M2": {
+              "definition": "point-level |mean exp(2i theta)| over retained neighbours within 1.5x that point's shortest original-space retained edge; theta in projection",
+              "median": "0x1.e51f2cc9ef261p-1",
+              "mean": "0x1.7d6c5d8a2e8aap-1",
+              "q25": "0x1.dead6d91c7d44p-2",
+              "q75": "0x1.0000000000000p+0"
+            },
+            "weighted_short_neighbour_M2": {
+              "definition": "point-level |sum w exp(2i theta)| / sum w over all retained neighbours; w=exp(-(length/(2*own_nearest))^2), length in original space and theta in projection",
+              "median": "0x1.bbb7565c2277ap-2",
+              "mean": "0x1.ec5813dcc70e0p-2",
+              "q25": "0x1.120d5f3905882p-2",
+              "q75": "0x1.5bd2168f9897ap-1"
+            }
+          },
+          {
+            "component_label": 66,
+            "edge_count": 1285,
+            "point_count": 484,
+            "edge_to_point_ratio": "0x1.53d5af9a723f8p+1",
+            "mean_degree": "0x1.53d5af9a723f8p+2",
+            "cycle_rank": 802,
+            "cycle_rank_per_point": "0x1.a832c6e043b3dp+0",
+            "median_nearest_edge_length": "0x1.f072e27310e25p-8",
+            "neighbors_at_or_below_component_median_nearest": {
+              "median": "0x1.0000000000000p-1",
+              "mean": "0x1.5f34e47ef130bp-1",
+              "q25": "0x0.0p+0",
+              "q75": "0x1.0000000000000p+0"
+            },
+            "neighbors_within_1p5x_own_nearest": {
+              "median": "0x1.8000000000000p+1",
+              "mean": "0x1.61d9ead7cd392p+1",
+              "q25": "0x1.0000000000000p+1",
+              "q75": "0x1.8000000000000p+1"
+            },
+            "short_neighbour_M2": {
+              "definition": "point-level |mean exp(2i theta)| over retained neighbours within 1.5x that point's shortest original-space retained edge; theta in projection",
+              "median": "0x1.f32d603971e0ep-1",
+              "mean": "0x1.7b532837b566cp-1",
+              "q25": "0x1.eb32b0e89a228p-2",
+              "q75": "0x1.0000000000000p+0"
+            },
+            "weighted_short_neighbour_M2": {
+              "definition": "point-level |sum w exp(2i theta)| / sum w over all retained neighbours; w=exp(-(length/(2*own_nearest))^2), length in original space and theta in projection",
+              "median": "0x1.c0f5f61f1b77ap-2",
+              "mean": "0x1.e6b30194775c3p-2",
+              "q25": "0x1.07e172f155acap-2",
+              "q75": "0x1.549834a6d43cep-1"
+            }
+          },
+          {
+            "component_label": 67,
+            "edge_count": 751,
+            "point_count": 291,
+            "edge_to_point_ratio": "0x1.4a56368aff1edp+1",
+            "mean_degree": "0x1.4a56368aff1edp+2",
+            "cycle_rank": 461,
+            "cycle_rank_per_point": "0x1.958da2bfc7b29p+0",
+            "median_nearest_edge_length": "0x1.f60802d8766fcp-8",
+            "neighbors_at_or_below_component_median_nearest": {
+              "median": "0x1.0000000000000p+0",
+              "mean": "0x1.4e4ba80709ad5p-1",
+              "q25": "0x0.0p+0",
+              "q75": "0x1.0000000000000p+0"
+            },
+            "neighbors_within_1p5x_own_nearest": {
+              "median": "0x1.8000000000000p+1",
+              "mean": "0x1.652b1b457f8f6p+1",
+              "q25": "0x1.0000000000000p+1",
+              "q75": "0x1.8000000000000p+1"
+            },
+            "short_neighbour_M2": {
+              "definition": "point-level |mean exp(2i theta)| over retained neighbours within 1.5x that point's shortest original-space retained edge; theta in projection",
+              "median": "0x1.cefbc08d4ae4dp-1",
+              "mean": "0x1.734c256571f73p-1",
+              "q25": "0x1.a3d8ac63ed2c2p-2",
+              "q75": "0x1.0000000000000p+0"
+            },
+            "weighted_short_neighbour_M2": {
+              "definition": "point-level |sum w exp(2i theta)| / sum w over all retained neighbours; w=exp(-(length/(2*own_nearest))^2), length in original space and theta in projection",
+              "median": "0x1.be529a398ece6p-2",
+              "mean": "0x1.f8f25d2c5394bp-2",
+              "q25": "0x1.0ee22b2f857a9p-2",
+              "q75": "0x1.5a07b9f618f68p-1"
+            }
+          },
+          {
+            "component_label": 39,
+            "edge_count": 585,
+            "point_count": 224,
+            "edge_to_point_ratio": "0x1.4e49249249249p+1",
+            "mean_degree": "0x1.4e49249249249p+2",
+            "cycle_rank": 362,
+            "cycle_rank_per_point": "0x1.9db6db6db6db7p+0",
+            "median_nearest_edge_length": "0x1.93ed920ff198ap-8",
+            "neighbors_at_or_below_component_median_nearest": {
+              "median": "0x1.0000000000000p+0",
+              "mean": "0x1.7249249249249p-1",
+              "q25": "0x0.0p+0",
+              "q75": "0x1.0000000000000p+0"
+            },
+            "neighbors_within_1p5x_own_nearest": {
+              "median": "0x1.8000000000000p+1",
+              "mean": "0x1.75b6db6db6db7p+1",
+              "q25": "0x1.0000000000000p+1",
+              "q75": "0x1.0000000000000p+2"
+            },
+            "short_neighbour_M2": {
+              "definition": "point-level |mean exp(2i theta)| over retained neighbours within 1.5x that point's shortest original-space retained edge; theta in projection",
+              "median": "0x1.df532fd1887fcp-1",
+              "mean": "0x1.7cb27cf2a014fp-1",
+              "q25": "0x1.047075a669068p-1",
+              "q75": "0x1.0000000000000p+0"
+            },
+            "weighted_short_neighbour_M2": {
+              "definition": "point-level |sum w exp(2i theta)| / sum w over all retained neighbours; w=exp(-(length/(2*own_nearest))^2), length in original space and theta in projection",
+              "median": "0x1.d45c7bced860ap-2",
+              "mean": "0x1.00c4b51ad580ap-1",
+              "q25": "0x1.37376cbc47721p-2",
+              "q75": "0x1.693c1b70d9872p-1"
+            }
+          },
+          {
+            "component_label": 70,
+            "edge_count": 560,
+            "point_count": 217,
+            "edge_to_point_ratio": "0x1.4a5294a5294a5p+1",
+            "mean_degree": "0x1.4a5294a5294a5p+2",
+            "cycle_rank": 344,
+            "cycle_rank_per_point": "0x1.95d32ba6574cbp+0",
+            "median_nearest_edge_length": "0x1.f5821f2251dc9p-8",
+            "neighbors_at_or_below_component_median_nearest": {
+              "median": "0x1.0000000000000p+0",
+              "mean": "0x1.5d32ba6574cafp-1",
+              "q25": "0x0.0p+0",
+              "q75": "0x1.0000000000000p+0"
+            },
+            "neighbors_within_1p5x_own_nearest": {
+              "median": "0x1.0000000000000p+1",
+              "mean": "0x1.587ab0f561eacp+1",
+              "q25": "0x1.0000000000000p+1",
+              "q75": "0x1.8000000000000p+1"
+            },
+            "short_neighbour_M2": {
+              "definition": "point-level |mean exp(2i theta)| over retained neighbours within 1.5x that point's shortest original-space retained edge; theta in projection",
+              "median": "0x1.f5ae729d6ba2ep-1",
+              "mean": "0x1.81a5011769bfbp-1",
+              "q25": "0x1.dd8c07bfbdadbp-2",
+              "q75": "0x1.0000000000000p+0"
+            },
+            "weighted_short_neighbour_M2": {
+              "definition": "point-level |sum w exp(2i theta)| / sum w over all retained neighbours; w=exp(-(length/(2*own_nearest))^2), length in original space and theta in projection",
+              "median": "0x1.e2856d4cfa8ccp-2",
+              "mean": "0x1.04f38fe4b5d06p-1",
+              "q25": "0x1.2497cf6329ffep-2",
+              "q75": "0x1.801e41c59aff6p-1"
+            }
+          },
+          {
+            "component_label": 1,
+            "edge_count": 523,
+            "point_count": 206,
+            "edge_to_point_ratio": "0x1.44f88b2f392a4p+1",
+            "mean_degree": "0x1.44f88b2f392a4p+2",
+            "cycle_rank": 318,
+            "cycle_rank_per_point": "0x1.8b2f392a409f1p+0",
+            "median_nearest_edge_length": "0x1.906debb2069bap-8",
+            "neighbors_at_or_below_component_median_nearest": {
+              "median": "0x1.0000000000000p-1",
+              "mean": "0x1.83ba68636adfbp-1",
+              "q25": "0x0.0p+0",
+              "q75": "0x1.0000000000000p+0"
+            },
+            "neighbors_within_1p5x_own_nearest": {
+              "median": "0x1.8000000000000p+1",
+              "mean": "0x1.89f1165e72548p+1",
+              "q25": "0x1.0000000000000p+1",
+              "q75": "0x1.0000000000000p+2"
+            },
+            "short_neighbour_M2": {
+              "definition": "point-level |mean exp(2i theta)| over retained neighbours within 1.5x that point's shortest original-space retained edge; theta in projection",
+              "median": "0x1.c3787b78e3ed8p-1",
+              "mean": "0x1.7334a61ffaaebp-1",
+              "q25": "0x1.de633d1f7652cp-2",
+              "q75": "0x1.0000000000000p+0"
+            },
+            "weighted_short_neighbour_M2": {
+              "definition": "point-level |sum w exp(2i theta)| / sum w over all retained neighbours; w=exp(-(length/(2*own_nearest))^2), length in original space and theta in projection",
+              "median": "0x1.a3a37775ef35cp-2",
+              "mean": "0x1.d3ee9f8568aabp-2",
+              "q25": "0x1.00e3b8f123cbap-2",
+              "q75": "0x1.375c3e956d923p-1"
+            }
+          },
+          {
+            "component_label": 41,
+            "edge_count": 531,
+            "point_count": 203,
+            "edge_to_point_ratio": "0x1.4ed15703c8832p+1",
+            "mean_degree": "0x1.4ed15703c8832p+2",
+            "cycle_rank": 329,
+            "cycle_rank_per_point": "0x1.9ee58469ee584p+0",
+            "median_nearest_edge_length": "0x1.8c395d445ed1fp-8",
+            "neighbors_at_or_below_component_median_nearest": {
+              "median": "0x1.0000000000000p+0",
+              "mean": "0x1.938bfaf4a6769p-1",
+              "q25": "0x0.0p+0",
+              "q75": "0x1.0000000000000p+0"
+            },
+            "neighbors_within_1p5x_own_nearest": {
+              "median": "0x1.8000000000000p+1",
+              "mean": "0x1.7f5e94ced1570p+1",
+              "q25": "0x1.0000000000000p+1",
+              "q75": "0x1.0000000000000p+2"
+            },
+            "short_neighbour_M2": {
+              "definition": "point-level |mean exp(2i theta)| over retained neighbours within 1.5x that point's shortest original-space retained edge; theta in projection",
+              "median": "0x1.6008bf72c9a2bp-1",
+              "mean": "0x1.5677272fc746fp-1",
+              "q25": "0x1.81a78a30342a6p-2",
+              "q75": "0x1.0000000000000p+0"
+            },
+            "weighted_short_neighbour_M2": {
+              "definition": "point-level |sum w exp(2i theta)| / sum w over all retained neighbours; w=exp(-(length/(2*own_nearest))^2), length in original space and theta in projection",
+              "median": "0x1.87dd5a193f51cp-2",
+              "mean": "0x1.c7924f423239cp-2",
+              "q25": "0x1.da3951f4e47b3p-3",
+              "q75": "0x1.398b3b63851aep-1"
+            }
+          },
+          {
+            "component_label": 3,
+            "edge_count": 396,
+            "point_count": 153,
+            "edge_to_point_ratio": "0x1.4b4b4b4b4b4b5p+1",
+            "mean_degree": "0x1.4b4b4b4b4b4b5p+2",
+            "cycle_rank": 244,
+            "cycle_rank_per_point": "0x1.9842ed9842edap+0",
+            "median_nearest_edge_length": "0x1.a3e9c20920cc9p-8",
+            "neighbors_at_or_below_component_median_nearest": {
+              "median": "0x1.0000000000000p+0",
+              "mean": "0x1.5c06b15c06b16p-1",
+              "q25": "0x0.0p+0",
+              "q75": "0x1.0000000000000p+0"
+            },
+            "neighbors_within_1p5x_own_nearest": {
+              "median": "0x1.0000000000000p+1",
+              "mean": "0x1.47f29d47f29d4p+1",
+              "q25": "0x1.0000000000000p+1",
+              "q75": "0x1.8000000000000p+1"
+            },
+            "short_neighbour_M2": {
+              "definition": "point-level |mean exp(2i theta)| over retained neighbours within 1.5x that point's shortest original-space retained edge; theta in projection",
+              "median": "0x1.f1b39caf71239p-1",
+              "mean": "0x1.7fe86e4a24f26p-1",
+              "q25": "0x1.cfbc7232aea90p-2",
+              "q75": "0x1.0000000000000p+0"
+            },
+            "weighted_short_neighbour_M2": {
+              "definition": "point-level |sum w exp(2i theta)| / sum w over all retained neighbours; w=exp(-(length/(2*own_nearest))^2), length in original space and theta in projection",
+              "median": "0x1.d26459587e569p-2",
+              "mean": "0x1.06a2d43ea3cb1p-1",
+              "q25": "0x1.320d411b04eb7p-2",
+              "q75": "0x1.78975bfcc989dp-1"
+            }
+          },
+          {
+            "component_label": 68,
+            "edge_count": 178,
+            "point_count": 73,
+            "edge_to_point_ratio": "0x1.381c0e070381cp+1",
+            "mean_degree": "0x1.381c0e070381cp+2",
+            "cycle_rank": 106,
+            "cycle_rank_per_point": "0x1.73b9dcee773bap+0",
+            "median_nearest_edge_length": "0x1.2029b68f84ed4p-7",
+            "neighbors_at_or_below_component_median_nearest": {
+              "median": "0x1.0000000000000p+0",
+              "mean": "0x1.dcee773b9dceep-1",
+              "q25": "0x0.0p+0",
+              "q75": "0x1.0000000000000p+1"
+            },
+            "neighbors_within_1p5x_own_nearest": {
+              "median": "0x1.8000000000000p+1",
+              "mean": "0x1.9a4d269349a4dp+1",
+              "q25": "0x1.0000000000000p+1",
+              "q75": "0x1.0000000000000p+2"
+            },
+            "short_neighbour_M2": {
+              "definition": "point-level |mean exp(2i theta)| over retained neighbours within 1.5x that point's shortest original-space retained edge; theta in projection",
+              "median": "0x1.1f82231d25cecp-1",
+              "mean": "0x1.3f59832736b57p-1",
+              "q25": "0x1.50894f51e03d5p-2",
+              "q75": "0x1.0000000000000p+0"
+            },
+            "weighted_short_neighbour_M2": {
+              "definition": "point-level |sum w exp(2i theta)| / sum w over all retained neighbours; w=exp(-(length/(2*own_nearest))^2), length in original space and theta in projection",
+              "median": "0x1.596c2d5bfbea8p-2",
+              "mean": "0x1.c1f6383e823bfp-2",
+              "q25": "0x1.0d4718319a6c2p-2",
+              "q75": "0x1.3e3ab20ed16a8p-1"
+            }
+          },
+          {
+            "component_label": 42,
+            "edge_count": 106,
+            "point_count": 44,
+            "edge_to_point_ratio": "0x1.345d1745d1746p+1",
+            "mean_degree": "0x1.345d1745d1746p+2",
+            "cycle_rank": 63,
+            "cycle_rank_per_point": "0x1.6e8ba2e8ba2e9p+0",
+            "median_nearest_edge_length": "0x1.c385fccad4a7ap-8",
+            "neighbors_at_or_below_component_median_nearest": {
+              "median": "0x1.0000000000000p+0",
+              "mean": "0x1.8ba2e8ba2e8bap-1",
+              "q25": "0x0.0p+0",
+              "q75": "0x1.0000000000000p+0"
+            },
+            "neighbors_within_1p5x_own_nearest": {
+              "median": "0x1.c000000000000p+1",
+              "mean": "0x1.cba2e8ba2e8bap+1",
+              "q25": "0x1.8000000000000p+1",
+              "q75": "0x1.0000000000000p+2"
+            },
+            "short_neighbour_M2": {
+              "definition": "point-level |mean exp(2i theta)| over retained neighbours within 1.5x that point's shortest original-space retained edge; theta in projection",
+              "median": "0x1.7341bfffdb664p-1",
+              "mean": "0x1.567dd066c729ap-1",
+              "q25": "0x1.7f0f41e369676p-2",
+              "q75": "0x1.0000000000000p+0"
+            },
+            "weighted_short_neighbour_M2": {
+              "definition": "point-level |sum w exp(2i theta)| / sum w over all retained neighbours; w=exp(-(length/(2*own_nearest))^2), length in original space and theta in projection",
+              "median": "0x1.059573dd679e2p-1",
+              "mean": "0x1.fe26885e8e980p-2",
+              "q25": "0x1.0d4ed20e6c612p-2",
+              "q75": "0x1.4a69c62437f37p-1"
+            }
+          },
+          {
+            "component_label": 44,
+            "edge_count": 85,
+            "point_count": 34,
+            "edge_to_point_ratio": "0x1.4000000000000p+1",
+            "mean_degree": "0x1.4000000000000p+2",
+            "cycle_rank": 52,
+            "cycle_rank_per_point": "0x1.8787878787878p+0",
+            "median_nearest_edge_length": "0x1.cfc5f6a54b884p-8",
+            "neighbors_at_or_below_component_median_nearest": {
+              "median": "0x1.0000000000000p-1",
+              "mean": "0x1.c3c3c3c3c3c3cp-1",
+              "q25": "0x0.0p+0",
+              "q75": "0x1.0000000000000p+1"
+            },
+            "neighbors_within_1p5x_own_nearest": {
+              "median": "0x1.8000000000000p+1",
+              "mean": "0x1.8000000000000p+1",
+              "q25": "0x1.0000000000000p+1",
+              "q75": "0x1.e000000000000p+1"
+            },
+            "short_neighbour_M2": {
+              "definition": "point-level |mean exp(2i theta)| over retained neighbours within 1.5x that point's shortest original-space retained edge; theta in projection",
+              "median": "0x1.7c6ac0a22b216p-1",
+              "mean": "0x1.55262ebb2b23ap-1",
+              "q25": "0x1.d40d4a9b74f7fp-2",
+              "q75": "0x1.0000000000000p+0"
+            },
+            "weighted_short_neighbour_M2": {
+              "definition": "point-level |sum w exp(2i theta)| / sum w over all retained neighbours; w=exp(-(length/(2*own_nearest))^2), length in original space and theta in projection",
+              "median": "0x1.aca50dbb3cd27p-2",
+              "mean": "0x1.be9b4180976c7p-2",
+              "q25": "0x1.300b811174346p-2",
+              "q75": "0x1.1a72f2b7231a0p-1"
+            }
+          },
+          {
+            "component_label": 46,
+            "edge_count": 71,
+            "point_count": 30,
+            "edge_to_point_ratio": "0x1.2eeeeeeeeeeefp+1",
+            "mean_degree": "0x1.2eeeeeeeeeeefp+2",
+            "cycle_rank": 42,
+            "cycle_rank_per_point": "0x1.6666666666666p+0",
+            "median_nearest_edge_length": "0x1.b9c9eadc127c1p-8",
+            "neighbors_at_or_below_component_median_nearest": {
+              "median": "0x1.0000000000000p+0",
+              "mean": "0x1.5555555555555p-1",
+              "q25": "0x0.0p+0",
+              "q75": "0x1.0000000000000p+0"
+            },
+            "neighbors_within_1p5x_own_nearest": {
+              "median": "0x1.8000000000000p+1",
+              "mean": "0x1.6eeeeeeeeeeefp+1",
+              "q25": "0x1.0000000000000p+1",
+              "q75": "0x1.0000000000000p+2"
+            },
+            "short_neighbour_M2": {
+              "definition": "point-level |mean exp(2i theta)| over retained neighbours within 1.5x that point's shortest original-space retained edge; theta in projection",
+              "median": "0x1.c18469b58b51bp-1",
+              "mean": "0x1.6224aa357a509p-1",
+              "q25": "0x1.5c0f65938a1dep-2",
+              "q75": "0x1.0000000000000p+0"
+            },
+            "weighted_short_neighbour_M2": {
+              "definition": "point-level |sum w exp(2i theta)| / sum w over all retained neighbours; w=exp(-(length/(2*own_nearest))^2), length in original space and theta in projection",
+              "median": "0x1.bb5829fe14d26p-2",
+              "mean": "0x1.fa523133d4e3ep-2",
+              "q25": "0x1.345df789b8207p-2",
+              "q75": "0x1.5450c020f05b7p-1"
+            }
+          },
+          {
+            "component_label": 43,
+            "edge_count": 56,
+            "point_count": 26,
+            "edge_to_point_ratio": "0x1.13b13b13b13b1p+1",
+            "mean_degree": "0x1.13b13b13b13b1p+2",
+            "cycle_rank": 31,
+            "cycle_rank_per_point": "0x1.313b13b13b13bp+0",
+            "median_nearest_edge_length": "0x1.b3c3d73d1b600p-8",
+            "neighbors_at_or_below_component_median_nearest": {
+              "median": "0x1.0000000000000p-1",
+              "mean": "0x1.3b13b13b13b14p-1",
+              "q25": "0x0.0p+0",
+              "q75": "0x1.0000000000000p+0"
+            },
+            "neighbors_within_1p5x_own_nearest": {
+              "median": "0x1.8000000000000p+1",
+              "mean": "0x1.6c4ec4ec4ec4fp+1",
+              "q25": "0x1.0000000000000p+1",
+              "q75": "0x1.8000000000000p+1"
+            },
+            "short_neighbour_M2": {
+              "definition": "point-level |mean exp(2i theta)| over retained neighbours within 1.5x that point's shortest original-space retained edge; theta in projection",
+              "median": "0x1.f83640ad9a64ep-1",
+              "mean": "0x1.8dd0a62b83545p-1",
+              "q25": "0x1.19f3265b9e02cp-1",
+              "q75": "0x1.0000000000000p+0"
+            },
+            "weighted_short_neighbour_M2": {
+              "definition": "point-level |sum w exp(2i theta)| / sum w over all retained neighbours; w=exp(-(length/(2*own_nearest))^2), length in original space and theta in projection",
+              "median": "0x1.c8f4121ad0654p-2",
+              "mean": "0x1.06a068f438617p-1",
+              "q25": "0x1.366c35570c2ddp-2",
+              "q75": "0x1.76d2c1f419882p-1"
+            }
+          },
+          {
+            "component_label": 71,
+            "edge_count": 37,
+            "point_count": 19,
+            "edge_to_point_ratio": "0x1.f286bca1af287p+0",
+            "mean_degree": "0x1.f286bca1af287p+1",
+            "cycle_rank": 19,
+            "cycle_rank_per_point": "0x1.0000000000000p+0",
+            "median_nearest_edge_length": "0x1.8b88b11994307p-8",
+            "neighbors_at_or_below_component_median_nearest": {
+              "median": "0x1.0000000000000p+0",
+              "mean": "0x1.0d79435e50d79p-1",
+              "q25": "0x0.0p+0",
+              "q75": "0x1.0000000000000p+0"
+            },
+            "neighbors_within_1p5x_own_nearest": {
+              "median": "0x1.0000000000000p+1",
+              "mean": "0x1.79435e50d7943p+1",
+              "q25": "0x1.0000000000000p+1",
+              "q75": "0x1.2000000000000p+2"
+            },
+            "short_neighbour_M2": {
+              "definition": "point-level |mean exp(2i theta)| over retained neighbours within 1.5x that point's shortest original-space retained edge; theta in projection",
+              "median": "0x1.0000000000000p+0",
+              "mean": "0x1.94ca4b2abd848p-1",
+              "q25": "0x1.f6c3bb75c7eacp-2",
+              "q75": "0x1.0000000000000p+0"
+            },
+            "weighted_short_neighbour_M2": {
+              "definition": "point-level |sum w exp(2i theta)| / sum w over all retained neighbours; w=exp(-(length/(2*own_nearest))^2), length in original space and theta in projection",
+              "median": "0x1.d9f7bdd526484p-2",
+              "mean": "0x1.2a7e63dba1f98p-1",
+              "q25": "0x1.393998dcbb4a8p-2",
+              "q75": "0x1.f7a2a4c10cc92p-1"
+            }
+          },
+          {
+            "component_label": 48,
+            "edge_count": 28,
+            "point_count": 13,
+            "edge_to_point_ratio": "0x1.13b13b13b13b1p+1",
+            "mean_degree": "0x1.13b13b13b13b1p+2",
+            "cycle_rank": 16,
+            "cycle_rank_per_point": "0x1.3b13b13b13b14p+0",
+            "median_nearest_edge_length": "0x1.6556277985dd0p-9",
+            "neighbors_at_or_below_component_median_nearest": {
+              "median": "0x1.0000000000000p+0",
+              "mean": "0x1.3b13b13b13b14p-1",
+              "q25": "0x0.0p+0",
+              "q75": "0x1.0000000000000p+0"
+            },
+            "neighbors_within_1p5x_own_nearest": {
+              "median": "0x1.0000000000000p+1",
+              "mean": "0x1.2762762762762p+1",
+              "q25": "0x1.0000000000000p+0",
+              "q75": "0x1.8000000000000p+1"
+            },
+            "short_neighbour_M2": {
+              "definition": "point-level |mean exp(2i theta)| over retained neighbours within 1.5x that point's shortest original-space retained edge; theta in projection",
+              "median": "0x1.fffffffffffffp-1",
+              "mean": "0x1.968eb6f143694p-1",
+              "q25": "0x1.f3347e4092dddp-2",
+              "q75": "0x1.0000000000000p+0"
+            },
+            "weighted_short_neighbour_M2": {
+              "definition": "point-level |sum w exp(2i theta)| / sum w over all retained neighbours; w=exp(-(length/(2*own_nearest))^2), length in original space and theta in projection",
+              "median": "0x1.6243fc7e0f0a0p-1",
+              "mean": "0x1.5a2791b609e54p-1",
+              "q25": "0x1.fac5015fa5215p-2",
+              "q75": "0x1.ee1d72d584621p-1"
+            }
+          },
+          {
+            "component_label": 89,
+            "edge_count": 24,
+            "point_count": 12,
+            "edge_to_point_ratio": "0x1.0000000000000p+1",
+            "mean_degree": "0x1.0000000000000p+2",
+            "cycle_rank": 13,
+            "cycle_rank_per_point": "0x1.1555555555555p+0",
+            "median_nearest_edge_length": "0x1.7350785c2ffc3p-8",
+            "neighbors_at_or_below_component_median_nearest": {
+              "median": "0x1.0000000000000p+0",
+              "mean": "0x1.5555555555555p-1",
+              "q25": "0x0.0p+0",
+              "q75": "0x1.0000000000000p+0"
+            },
+            "neighbors_within_1p5x_own_nearest": {
+              "median": "0x1.0000000000000p+1",
+              "mean": "0x1.0000000000000p+1",
+              "q25": "0x1.c000000000000p+0",
+              "q75": "0x1.2000000000000p+1"
+            },
+            "short_neighbour_M2": {
+              "definition": "point-level |mean exp(2i theta)| over retained neighbours within 1.5x that point's shortest original-space retained edge; theta in projection",
+              "median": "0x1.95ac9dbf33f6ap-1",
+              "mean": "0x1.5f13681d6eb33p-1",
+              "q25": "0x1.9f434be7ee9aep-2",
+              "q75": "0x1.0000000000000p+0"
+            },
+            "weighted_short_neighbour_M2": {
+              "definition": "point-level |sum w exp(2i theta)| / sum w over all retained neighbours; w=exp(-(length/(2*own_nearest))^2), length in original space and theta in projection",
+              "median": "0x1.2423a0b5b57b4p-1",
+              "mean": "0x1.0e8bc02c22a91p-1",
+              "q25": "0x1.92a6e515cfd8ep-2",
+              "q75": "0x1.6ddf5761af84fp-1"
+            }
+          },
+          {
+            "component_label": 73,
+            "edge_count": 11,
+            "point_count": 7,
+            "edge_to_point_ratio": "0x1.9249249249249p+0",
+            "mean_degree": "0x1.9249249249249p+1",
+            "cycle_rank": 5,
+            "cycle_rank_per_point": "0x1.6db6db6db6db7p-1",
+            "median_nearest_edge_length": "0x1.34a815482f196p-7",
+            "neighbors_at_or_below_component_median_nearest": {
+              "median": "0x1.0000000000000p+0",
+              "mean": "0x1.2492492492492p+0",
+              "q25": "0x1.0000000000000p-1",
+              "q75": "0x1.0000000000000p+1"
+            },
+            "neighbors_within_1p5x_own_nearest": {
+              "median": "0x1.8000000000000p+1",
+              "mean": "0x1.4924924924925p+1",
+              "q25": "0x1.0000000000000p+1",
+              "q75": "0x1.8000000000000p+1"
+            },
+            "short_neighbour_M2": {
+              "definition": "point-level |mean exp(2i theta)| over retained neighbours within 1.5x that point's shortest original-space retained edge; theta in projection",
+              "median": "0x1.fb0575a884143p-1",
+              "mean": "0x1.c2f72a726fd22p-1",
+              "q25": "0x1.a927783c5c556p-1",
+              "q75": "0x1.0000000000000p+0"
+            },
+            "weighted_short_neighbour_M2": {
+              "definition": "point-level |sum w exp(2i theta)| / sum w over all retained neighbours; w=exp(-(length/(2*own_nearest))^2), length in original space and theta in projection",
+              "median": "0x1.67a6b636d2f3bp-1",
+              "mean": "0x1.591142bd1a0aep-1",
+              "q25": "0x1.2146cafdea590p-1",
+              "q75": "0x1.7c8f9b98e7311p-1"
+            }
+          }
+        ],
+        "largest_components": [
+          {
+            "component_label": 0,
+            "edge_count": 2219,
+            "point_count": 797,
+            "edge_to_point_ratio": "0x1.64605c81c4418p+1",
+            "mean_degree": "0x1.64605c81c4418p+2",
+            "cycle_rank": 1423,
+            "cycle_rank_per_point": "0x1.c912f37918172p+0",
+            "median_nearest_edge_length": "0x1.9eebf037a53cfp-8",
+            "neighbors_at_or_below_component_median_nearest": {
+              "median": "0x1.0000000000000p+0",
+              "mean": "0x1.7b0575e1ce88dp-1",
+              "q25": "0x0.0p+0",
+              "q75": "0x1.0000000000000p+0"
+            },
+            "neighbors_within_1p5x_own_nearest": {
+              "median": "0x1.8000000000000p+1",
+              "mean": "0x1.86e7e8df8eefap+1",
+              "q25": "0x1.0000000000000p+1",
+              "q75": "0x1.0000000000000p+2"
+            },
+            "short_neighbour_M2": {
+              "definition": "point-level |mean exp(2i theta)| over retained neighbours within 1.5x that point's shortest original-space retained edge; theta in projection",
+              "median": "0x1.e8e3c215212e3p-1",
+              "mean": "0x1.7751b1baf92acp-1",
+              "q25": "0x1.b5324c6bc6d4ep-2",
+              "q75": "0x1.0000000000000p+0"
+            },
+            "weighted_short_neighbour_M2": {
+              "definition": "point-level |sum w exp(2i theta)| / sum w over all retained neighbours; w=exp(-(length/(2*own_nearest))^2), length in original space and theta in projection",
+              "median": "0x1.b11e2a379eb3ap-2",
+              "mean": "0x1.e71b8b1ee0855p-2",
+              "q25": "0x1.0ac53c0b3978ep-2",
+              "q75": "0x1.53314cded856ap-1"
+            }
+          },
+          {
+            "component_label": 40,
+            "edge_count": 1596,
+            "point_count": 590,
+            "edge_to_point_ratio": "0x1.5a403789facb1p+1",
+            "mean_degree": "0x1.5a403789facb1p+2",
+            "cycle_rank": 1007,
+            "cycle_rank_per_point": "0x1.b4ef83098bb72p+0",
+            "median_nearest_edge_length": "0x1.10d97f5a0aa02p-8",
+            "neighbors_at_or_below_component_median_nearest": {
+              "median": "0x1.0000000000000p-1",
+              "mean": "0x1.76e35cdaaf4b8p-1",
+              "q25": "0x0.0p+0",
+              "q75": "0x1.0000000000000p+0"
+            },
+            "neighbors_within_1p5x_own_nearest": {
+              "median": "0x1.8000000000000p+1",
+              "mean": "0x1.736abd2dfe43bp+1",
+              "q25": "0x1.0000000000000p+1",
+              "q75": "0x1.0000000000000p+2"
+            },
+            "short_neighbour_M2": {
+              "definition": "point-level |mean exp(2i theta)| over retained neighbours within 1.5x that point's shortest original-space retained edge; theta in projection",
+              "median": "0x1.e51f2cc9ef261p-1",
+              "mean": "0x1.7d6c5d8a2e8aap-1",
+              "q25": "0x1.dead6d91c7d44p-2",
+              "q75": "0x1.0000000000000p+0"
+            },
+            "weighted_short_neighbour_M2": {
+              "definition": "point-level |sum w exp(2i theta)| / sum w over all retained neighbours; w=exp(-(length/(2*own_nearest))^2), length in original space and theta in projection",
+              "median": "0x1.bbb7565c2277ap-2",
+              "mean": "0x1.ec5813dcc70e0p-2",
+              "q25": "0x1.120d5f3905882p-2",
+              "q75": "0x1.5bd2168f9897ap-1"
+            }
+          },
+          {
+            "component_label": 66,
+            "edge_count": 1285,
+            "point_count": 484,
+            "edge_to_point_ratio": "0x1.53d5af9a723f8p+1",
+            "mean_degree": "0x1.53d5af9a723f8p+2",
+            "cycle_rank": 802,
+            "cycle_rank_per_point": "0x1.a832c6e043b3dp+0",
+            "median_nearest_edge_length": "0x1.f072e27310e25p-8",
+            "neighbors_at_or_below_component_median_nearest": {
+              "median": "0x1.0000000000000p-1",
+              "mean": "0x1.5f34e47ef130bp-1",
+              "q25": "0x0.0p+0",
+              "q75": "0x1.0000000000000p+0"
+            },
+            "neighbors_within_1p5x_own_nearest": {
+              "median": "0x1.8000000000000p+1",
+              "mean": "0x1.61d9ead7cd392p+1",
+              "q25": "0x1.0000000000000p+1",
+              "q75": "0x1.8000000000000p+1"
+            },
+            "short_neighbour_M2": {
+              "definition": "point-level |mean exp(2i theta)| over retained neighbours within 1.5x that point's shortest original-space retained edge; theta in projection",
+              "median": "0x1.f32d603971e0ep-1",
+              "mean": "0x1.7b532837b566cp-1",
+              "q25": "0x1.eb32b0e89a228p-2",
+              "q75": "0x1.0000000000000p+0"
+            },
+            "weighted_short_neighbour_M2": {
+              "definition": "point-level |sum w exp(2i theta)| / sum w over all retained neighbours; w=exp(-(length/(2*own_nearest))^2), length in original space and theta in projection",
+              "median": "0x1.c0f5f61f1b77ap-2",
+              "mean": "0x1.e6b30194775c3p-2",
+              "q25": "0x1.07e172f155acap-2",
+              "q75": "0x1.549834a6d43cep-1"
+            }
+          },
+          {
+            "component_label": 67,
+            "edge_count": 751,
+            "point_count": 291,
+            "edge_to_point_ratio": "0x1.4a56368aff1edp+1",
+            "mean_degree": "0x1.4a56368aff1edp+2",
+            "cycle_rank": 461,
+            "cycle_rank_per_point": "0x1.958da2bfc7b29p+0",
+            "median_nearest_edge_length": "0x1.f60802d8766fcp-8",
+            "neighbors_at_or_below_component_median_nearest": {
+              "median": "0x1.0000000000000p+0",
+              "mean": "0x1.4e4ba80709ad5p-1",
+              "q25": "0x0.0p+0",
+              "q75": "0x1.0000000000000p+0"
+            },
+            "neighbors_within_1p5x_own_nearest": {
+              "median": "0x1.8000000000000p+1",
+              "mean": "0x1.652b1b457f8f6p+1",
+              "q25": "0x1.0000000000000p+1",
+              "q75": "0x1.8000000000000p+1"
+            },
+            "short_neighbour_M2": {
+              "definition": "point-level |mean exp(2i theta)| over retained neighbours within 1.5x that point's shortest original-space retained edge; theta in projection",
+              "median": "0x1.cefbc08d4ae4dp-1",
+              "mean": "0x1.734c256571f73p-1",
+              "q25": "0x1.a3d8ac63ed2c2p-2",
+              "q75": "0x1.0000000000000p+0"
+            },
+            "weighted_short_neighbour_M2": {
+              "definition": "point-level |sum w exp(2i theta)| / sum w over all retained neighbours; w=exp(-(length/(2*own_nearest))^2), length in original space and theta in projection",
+              "median": "0x1.be529a398ece6p-2",
+              "mean": "0x1.f8f25d2c5394bp-2",
+              "q25": "0x1.0ee22b2f857a9p-2",
+              "q75": "0x1.5a07b9f618f68p-1"
+            }
+          },
+          {
+            "component_label": 39,
+            "edge_count": 585,
+            "point_count": 224,
+            "edge_to_point_ratio": "0x1.4e49249249249p+1",
+            "mean_degree": "0x1.4e49249249249p+2",
+            "cycle_rank": 362,
+            "cycle_rank_per_point": "0x1.9db6db6db6db7p+0",
+            "median_nearest_edge_length": "0x1.93ed920ff198ap-8",
+            "neighbors_at_or_below_component_median_nearest": {
+              "median": "0x1.0000000000000p+0",
+              "mean": "0x1.7249249249249p-1",
+              "q25": "0x0.0p+0",
+              "q75": "0x1.0000000000000p+0"
+            },
+            "neighbors_within_1p5x_own_nearest": {
+              "median": "0x1.8000000000000p+1",
+              "mean": "0x1.75b6db6db6db7p+1",
+              "q25": "0x1.0000000000000p+1",
+              "q75": "0x1.0000000000000p+2"
+            },
+            "short_neighbour_M2": {
+              "definition": "point-level |mean exp(2i theta)| over retained neighbours within 1.5x that point's shortest original-space retained edge; theta in projection",
+              "median": "0x1.df532fd1887fcp-1",
+              "mean": "0x1.7cb27cf2a014fp-1",
+              "q25": "0x1.047075a669068p-1",
+              "q75": "0x1.0000000000000p+0"
+            },
+            "weighted_short_neighbour_M2": {
+              "definition": "point-level |sum w exp(2i theta)| / sum w over all retained neighbours; w=exp(-(length/(2*own_nearest))^2), length in original space and theta in projection",
+              "median": "0x1.d45c7bced860ap-2",
+              "mean": "0x1.00c4b51ad580ap-1",
+              "q25": "0x1.37376cbc47721p-2",
+              "q75": "0x1.693c1b70d9872p-1"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "stage": "_component_topology_metrics",
+      "seconds": 0.053578805999904944,
+      "output": {
+        "definition": "real pre-Gomory components; topology diagnostics only",
+        "component_count": 18,
+        "weighted_m2_by_component": {
+          "0": "0x1.b11e2a379eb3ap-2",
+          "40": "0x1.bbb7565c2277ap-2",
+          "66": "0x1.c0f5f61f1b77ap-2",
+          "67": "0x1.be529a398ece6p-2",
+          "39": "0x1.d45c7bced860ap-2",
+          "70": "0x1.e2856d4cfa8ccp-2",
+          "1": "0x1.a3a37775ef35cp-2",
+          "41": "0x1.87dd5a193f51cp-2",
+          "3": "0x1.d26459587e569p-2",
+          "68": "0x1.596c2d5bfbea8p-2",
+          "42": "0x1.059573dd679e2p-1",
+          "44": "0x1.aca50dbb3cd27p-2",
+          "46": "0x1.bb5829fe14d26p-2",
+          "43": "0x1.c8f4121ad0654p-2",
+          "71": "0x1.d9f7bdd526484p-2",
+          "48": "0x1.6243fc7e0f0a0p-1",
+          "89": "0x1.2423a0b5b57b4p-1",
+          "73": "0x1.67a6b636d2f3bp-1"
+        },
+        "components": [
+          {
+            "component_label": 0,
+            "edge_count": 2219,
+            "point_count": 797,
+            "edge_to_point_ratio": "0x1.64605c81c4418p+1",
+            "mean_degree": "0x1.64605c81c4418p+2",
+            "cycle_rank": 1423,
+            "cycle_rank_per_point": "0x1.c912f37918172p+0",
+            "median_nearest_edge_length": "0x1.9eebf037a53cfp-8",
+            "neighbors_at_or_below_component_median_nearest": {
+              "median": "0x1.0000000000000p+0",
+              "mean": "0x1.7b0575e1ce88dp-1",
+              "q25": "0x0.0p+0",
+              "q75": "0x1.0000000000000p+0"
+            },
+            "neighbors_within_1p5x_own_nearest": {
+              "median": "0x1.8000000000000p+1",
+              "mean": "0x1.86e7e8df8eefap+1",
+              "q25": "0x1.0000000000000p+1",
+              "q75": "0x1.0000000000000p+2"
+            },
+            "short_neighbour_M2": {
+              "definition": "point-level |mean exp(2i theta)| over retained neighbours within 1.5x that point's shortest original-space retained edge; theta in projection",
+              "median": "0x1.e8e3c215212e3p-1",
+              "mean": "0x1.7751b1baf92acp-1",
+              "q25": "0x1.b5324c6bc6d4ep-2",
+              "q75": "0x1.0000000000000p+0"
+            },
+            "weighted_short_neighbour_M2": {
+              "definition": "point-level |sum w exp(2i theta)| / sum w over all retained neighbours; w=exp(-(length/(2*own_nearest))^2), length in original space and theta in projection",
+              "median": "0x1.b11e2a379eb3ap-2",
+              "mean": "0x1.e71b8b1ee0855p-2",
+              "q25": "0x1.0ac53c0b3978ep-2",
+              "q75": "0x1.53314cded856ap-1"
+            }
+          },
+          {
+            "component_label": 40,
+            "edge_count": 1596,
+            "point_count": 590,
+            "edge_to_point_ratio": "0x1.5a403789facb1p+1",
+            "mean_degree": "0x1.5a403789facb1p+2",
+            "cycle_rank": 1007,
+            "cycle_rank_per_point": "0x1.b4ef83098bb72p+0",
+            "median_nearest_edge_length": "0x1.10d97f5a0aa02p-8",
+            "neighbors_at_or_below_component_median_nearest": {
+              "median": "0x1.0000000000000p-1",
+              "mean": "0x1.76e35cdaaf4b8p-1",
+              "q25": "0x0.0p+0",
+              "q75": "0x1.0000000000000p+0"
+            },
+            "neighbors_within_1p5x_own_nearest": {
+              "median": "0x1.8000000000000p+1",
+              "mean": "0x1.736abd2dfe43bp+1",
+              "q25": "0x1.0000000000000p+1",
+              "q75": "0x1.0000000000000p+2"
+            },
+            "short_neighbour_M2": {
+              "definition": "point-level |mean exp(2i theta)| over retained neighbours within 1.5x that point's shortest original-space retained edge; theta in projection",
+              "median": "0x1.e51f2cc9ef261p-1",
+              "mean": "0x1.7d6c5d8a2e8aap-1",
+              "q25": "0x1.dead6d91c7d44p-2",
+              "q75": "0x1.0000000000000p+0"
+            },
+            "weighted_short_neighbour_M2": {
+              "definition": "point-level |sum w exp(2i theta)| / sum w over all retained neighbours; w=exp(-(length/(2*own_nearest))^2), length in original space and theta in projection",
+              "median": "0x1.bbb7565c2277ap-2",
+              "mean": "0x1.ec5813dcc70e0p-2",
+              "q25": "0x1.120d5f3905882p-2",
+              "q75": "0x1.5bd2168f9897ap-1"
+            }
+          },
+          {
+            "component_label": 66,
+            "edge_count": 1285,
+            "point_count": 484,
+            "edge_to_point_ratio": "0x1.53d5af9a723f8p+1",
+            "mean_degree": "0x1.53d5af9a723f8p+2",
+            "cycle_rank": 802,
+            "cycle_rank_per_point": "0x1.a832c6e043b3dp+0",
+            "median_nearest_edge_length": "0x1.f072e27310e25p-8",
+            "neighbors_at_or_below_component_median_nearest": {
+              "median": "0x1.0000000000000p-1",
+              "mean": "0x1.5f34e47ef130bp-1",
+              "q25": "0x0.0p+0",
+              "q75": "0x1.0000000000000p+0"
+            },
+            "neighbors_within_1p5x_own_nearest": {
+              "median": "0x1.8000000000000p+1",
+              "mean": "0x1.61d9ead7cd392p+1",
+              "q25": "0x1.0000000000000p+1",
+              "q75": "0x1.8000000000000p+1"
+            },
+            "short_neighbour_M2": {
+              "definition": "point-level |mean exp(2i theta)| over retained neighbours within 1.5x that point's shortest original-space retained edge; theta in projection",
+              "median": "0x1.f32d603971e0ep-1",
+              "mean": "0x1.7b532837b566cp-1",
+              "q25": "0x1.eb32b0e89a228p-2",
+              "q75": "0x1.0000000000000p+0"
+            },
+            "weighted_short_neighbour_M2": {
+              "definition": "point-level |sum w exp(2i theta)| / sum w over all retained neighbours; w=exp(-(length/(2*own_nearest))^2), length in original space and theta in projection",
+              "median": "0x1.c0f5f61f1b77ap-2",
+              "mean": "0x1.e6b30194775c3p-2",
+              "q25": "0x1.07e172f155acap-2",
+              "q75": "0x1.549834a6d43cep-1"
+            }
+          },
+          {
+            "component_label": 67,
+            "edge_count": 751,
+            "point_count": 291,
+            "edge_to_point_ratio": "0x1.4a56368aff1edp+1",
+            "mean_degree": "0x1.4a56368aff1edp+2",
+            "cycle_rank": 461,
+            "cycle_rank_per_point": "0x1.958da2bfc7b29p+0",
+            "median_nearest_edge_length": "0x1.f60802d8766fcp-8",
+            "neighbors_at_or_below_component_median_nearest": {
+              "median": "0x1.0000000000000p+0",
+              "mean": "0x1.4e4ba80709ad5p-1",
+              "q25": "0x0.0p+0",
+              "q75": "0x1.0000000000000p+0"
+            },
+            "neighbors_within_1p5x_own_nearest": {
+              "median": "0x1.8000000000000p+1",
+              "mean": "0x1.652b1b457f8f6p+1",
+              "q25": "0x1.0000000000000p+1",
+              "q75": "0x1.8000000000000p+1"
+            },
+            "short_neighbour_M2": {
+              "definition": "point-level |mean exp(2i theta)| over retained neighbours within 1.5x that point's shortest original-space retained edge; theta in projection",
+              "median": "0x1.cefbc08d4ae4dp-1",
+              "mean": "0x1.734c256571f73p-1",
+              "q25": "0x1.a3d8ac63ed2c2p-2",
+              "q75": "0x1.0000000000000p+0"
+            },
+            "weighted_short_neighbour_M2": {
+              "definition": "point-level |sum w exp(2i theta)| / sum w over all retained neighbours; w=exp(-(length/(2*own_nearest))^2), length in original space and theta in projection",
+              "median": "0x1.be529a398ece6p-2",
+              "mean": "0x1.f8f25d2c5394bp-2",
+              "q25": "0x1.0ee22b2f857a9p-2",
+              "q75": "0x1.5a07b9f618f68p-1"
+            }
+          },
+          {
+            "component_label": 39,
+            "edge_count": 585,
+            "point_count": 224,
+            "edge_to_point_ratio": "0x1.4e49249249249p+1",
+            "mean_degree": "0x1.4e49249249249p+2",
+            "cycle_rank": 362,
+            "cycle_rank_per_point": "0x1.9db6db6db6db7p+0",
+            "median_nearest_edge_length": "0x1.93ed920ff198ap-8",
+            "neighbors_at_or_below_component_median_nearest": {
+              "median": "0x1.0000000000000p+0",
+              "mean": "0x1.7249249249249p-1",
+              "q25": "0x0.0p+0",
+              "q75": "0x1.0000000000000p+0"
+            },
+            "neighbors_within_1p5x_own_nearest": {
+              "median": "0x1.8000000000000p+1",
+              "mean": "0x1.75b6db6db6db7p+1",
+              "q25": "0x1.0000000000000p+1",
+              "q75": "0x1.0000000000000p+2"
+            },
+            "short_neighbour_M2": {
+              "definition": "point-level |mean exp(2i theta)| over retained neighbours within 1.5x that point's shortest original-space retained edge; theta in projection",
+              "median": "0x1.df532fd1887fcp-1",
+              "mean": "0x1.7cb27cf2a014fp-1",
+              "q25": "0x1.047075a669068p-1",
+              "q75": "0x1.0000000000000p+0"
+            },
+            "weighted_short_neighbour_M2": {
+              "definition": "point-level |sum w exp(2i theta)| / sum w over all retained neighbours; w=exp(-(length/(2*own_nearest))^2), length in original space and theta in projection",
+              "median": "0x1.d45c7bced860ap-2",
+              "mean": "0x1.00c4b51ad580ap-1",
+              "q25": "0x1.37376cbc47721p-2",
+              "q75": "0x1.693c1b70d9872p-1"
+            }
+          },
+          {
+            "component_label": 70,
+            "edge_count": 560,
+            "point_count": 217,
+            "edge_to_point_ratio": "0x1.4a5294a5294a5p+1",
+            "mean_degree": "0x1.4a5294a5294a5p+2",
+            "cycle_rank": 344,
+            "cycle_rank_per_point": "0x1.95d32ba6574cbp+0",
+            "median_nearest_edge_length": "0x1.f5821f2251dc9p-8",
+            "neighbors_at_or_below_component_median_nearest": {
+              "median": "0x1.0000000000000p+0",
+              "mean": "0x1.5d32ba6574cafp-1",
+              "q25": "0x0.0p+0",
+              "q75": "0x1.0000000000000p+0"
+            },
+            "neighbors_within_1p5x_own_nearest": {
+              "median": "0x1.0000000000000p+1",
+              "mean": "0x1.587ab0f561eacp+1",
+              "q25": "0x1.0000000000000p+1",
+              "q75": "0x1.8000000000000p+1"
+            },
+            "short_neighbour_M2": {
+              "definition": "point-level |mean exp(2i theta)| over retained neighbours within 1.5x that point's shortest original-space retained edge; theta in projection",
+              "median": "0x1.f5ae729d6ba2ep-1",
+              "mean": "0x1.81a5011769bfbp-1",
+              "q25": "0x1.dd8c07bfbdadbp-2",
+              "q75": "0x1.0000000000000p+0"
+            },
+            "weighted_short_neighbour_M2": {
+              "definition": "point-level |sum w exp(2i theta)| / sum w over all retained neighbours; w=exp(-(length/(2*own_nearest))^2), length in original space and theta in projection",
+              "median": "0x1.e2856d4cfa8ccp-2",
+              "mean": "0x1.04f38fe4b5d06p-1",
+              "q25": "0x1.2497cf6329ffep-2",
+              "q75": "0x1.801e41c59aff6p-1"
+            }
+          },
+          {
+            "component_label": 1,
+            "edge_count": 523,
+            "point_count": 206,
+            "edge_to_point_ratio": "0x1.44f88b2f392a4p+1",
+            "mean_degree": "0x1.44f88b2f392a4p+2",
+            "cycle_rank": 318,
+            "cycle_rank_per_point": "0x1.8b2f392a409f1p+0",
+            "median_nearest_edge_length": "0x1.906debb2069bap-8",
+            "neighbors_at_or_below_component_median_nearest": {
+              "median": "0x1.0000000000000p-1",
+              "mean": "0x1.83ba68636adfbp-1",
+              "q25": "0x0.0p+0",
+              "q75": "0x1.0000000000000p+0"
+            },
+            "neighbors_within_1p5x_own_nearest": {
+              "median": "0x1.8000000000000p+1",
+              "mean": "0x1.89f1165e72548p+1",
+              "q25": "0x1.0000000000000p+1",
+              "q75": "0x1.0000000000000p+2"
+            },
+            "short_neighbour_M2": {
+              "definition": "point-level |mean exp(2i theta)| over retained neighbours within 1.5x that point's shortest original-space retained edge; theta in projection",
+              "median": "0x1.c3787b78e3ed8p-1",
+              "mean": "0x1.7334a61ffaaebp-1",
+              "q25": "0x1.de633d1f7652cp-2",
+              "q75": "0x1.0000000000000p+0"
+            },
+            "weighted_short_neighbour_M2": {
+              "definition": "point-level |sum w exp(2i theta)| / sum w over all retained neighbours; w=exp(-(length/(2*own_nearest))^2), length in original space and theta in projection",
+              "median": "0x1.a3a37775ef35cp-2",
+              "mean": "0x1.d3ee9f8568aabp-2",
+              "q25": "0x1.00e3b8f123cbap-2",
+              "q75": "0x1.375c3e956d923p-1"
+            }
+          },
+          {
+            "component_label": 41,
+            "edge_count": 531,
+            "point_count": 203,
+            "edge_to_point_ratio": "0x1.4ed15703c8832p+1",
+            "mean_degree": "0x1.4ed15703c8832p+2",
+            "cycle_rank": 329,
+            "cycle_rank_per_point": "0x1.9ee58469ee584p+0",
+            "median_nearest_edge_length": "0x1.8c395d445ed1fp-8",
+            "neighbors_at_or_below_component_median_nearest": {
+              "median": "0x1.0000000000000p+0",
+              "mean": "0x1.938bfaf4a6769p-1",
+              "q25": "0x0.0p+0",
+              "q75": "0x1.0000000000000p+0"
+            },
+            "neighbors_within_1p5x_own_nearest": {
+              "median": "0x1.8000000000000p+1",
+              "mean": "0x1.7f5e94ced1570p+1",
+              "q25": "0x1.0000000000000p+1",
+              "q75": "0x1.0000000000000p+2"
+            },
+            "short_neighbour_M2": {
+              "definition": "point-level |mean exp(2i theta)| over retained neighbours within 1.5x that point's shortest original-space retained edge; theta in projection",
+              "median": "0x1.6008bf72c9a2bp-1",
+              "mean": "0x1.5677272fc746fp-1",
+              "q25": "0x1.81a78a30342a6p-2",
+              "q75": "0x1.0000000000000p+0"
+            },
+            "weighted_short_neighbour_M2": {
+              "definition": "point-level |sum w exp(2i theta)| / sum w over all retained neighbours; w=exp(-(length/(2*own_nearest))^2), length in original space and theta in projection",
+              "median": "0x1.87dd5a193f51cp-2",
+              "mean": "0x1.c7924f423239cp-2",
+              "q25": "0x1.da3951f4e47b3p-3",
+              "q75": "0x1.398b3b63851aep-1"
+            }
+          },
+          {
+            "component_label": 3,
+            "edge_count": 396,
+            "point_count": 153,
+            "edge_to_point_ratio": "0x1.4b4b4b4b4b4b5p+1",
+            "mean_degree": "0x1.4b4b4b4b4b4b5p+2",
+            "cycle_rank": 244,
+            "cycle_rank_per_point": "0x1.9842ed9842edap+0",
+            "median_nearest_edge_length": "0x1.a3e9c20920cc9p-8",
+            "neighbors_at_or_below_component_median_nearest": {
+              "median": "0x1.0000000000000p+0",
+              "mean": "0x1.5c06b15c06b16p-1",
+              "q25": "0x0.0p+0",
+              "q75": "0x1.0000000000000p+0"
+            },
+            "neighbors_within_1p5x_own_nearest": {
+              "median": "0x1.0000000000000p+1",
+              "mean": "0x1.47f29d47f29d4p+1",
+              "q25": "0x1.0000000000000p+1",
+              "q75": "0x1.8000000000000p+1"
+            },
+            "short_neighbour_M2": {
+              "definition": "point-level |mean exp(2i theta)| over retained neighbours within 1.5x that point's shortest original-space retained edge; theta in projection",
+              "median": "0x1.f1b39caf71239p-1",
+              "mean": "0x1.7fe86e4a24f26p-1",
+              "q25": "0x1.cfbc7232aea90p-2",
+              "q75": "0x1.0000000000000p+0"
+            },
+            "weighted_short_neighbour_M2": {
+              "definition": "point-level |sum w exp(2i theta)| / sum w over all retained neighbours; w=exp(-(length/(2*own_nearest))^2), length in original space and theta in projection",
+              "median": "0x1.d26459587e569p-2",
+              "mean": "0x1.06a2d43ea3cb1p-1",
+              "q25": "0x1.320d411b04eb7p-2",
+              "q75": "0x1.78975bfcc989dp-1"
+            }
+          },
+          {
+            "component_label": 68,
+            "edge_count": 178,
+            "point_count": 73,
+            "edge_to_point_ratio": "0x1.381c0e070381cp+1",
+            "mean_degree": "0x1.381c0e070381cp+2",
+            "cycle_rank": 106,
+            "cycle_rank_per_point": "0x1.73b9dcee773bap+0",
+            "median_nearest_edge_length": "0x1.2029b68f84ed4p-7",
+            "neighbors_at_or_below_component_median_nearest": {
+              "median": "0x1.0000000000000p+0",
+              "mean": "0x1.dcee773b9dceep-1",
+              "q25": "0x0.0p+0",
+              "q75": "0x1.0000000000000p+1"
+            },
+            "neighbors_within_1p5x_own_nearest": {
+              "median": "0x1.8000000000000p+1",
+              "mean": "0x1.9a4d269349a4dp+1",
+              "q25": "0x1.0000000000000p+1",
+              "q75": "0x1.0000000000000p+2"
+            },
+            "short_neighbour_M2": {
+              "definition": "point-level |mean exp(2i theta)| over retained neighbours within 1.5x that point's shortest original-space retained edge; theta in projection",
+              "median": "0x1.1f82231d25cecp-1",
+              "mean": "0x1.3f59832736b57p-1",
+              "q25": "0x1.50894f51e03d5p-2",
+              "q75": "0x1.0000000000000p+0"
+            },
+            "weighted_short_neighbour_M2": {
+              "definition": "point-level |sum w exp(2i theta)| / sum w over all retained neighbours; w=exp(-(length/(2*own_nearest))^2), length in original space and theta in projection",
+              "median": "0x1.596c2d5bfbea8p-2",
+              "mean": "0x1.c1f6383e823bfp-2",
+              "q25": "0x1.0d4718319a6c2p-2",
+              "q75": "0x1.3e3ab20ed16a8p-1"
+            }
+          },
+          {
+            "component_label": 42,
+            "edge_count": 106,
+            "point_count": 44,
+            "edge_to_point_ratio": "0x1.345d1745d1746p+1",
+            "mean_degree": "0x1.345d1745d1746p+2",
+            "cycle_rank": 63,
+            "cycle_rank_per_point": "0x1.6e8ba2e8ba2e9p+0",
+            "median_nearest_edge_length": "0x1.c385fccad4a7ap-8",
+            "neighbors_at_or_below_component_median_nearest": {
+              "median": "0x1.0000000000000p+0",
+              "mean": "0x1.8ba2e8ba2e8bap-1",
+              "q25": "0x0.0p+0",
+              "q75": "0x1.0000000000000p+0"
+            },
+            "neighbors_within_1p5x_own_nearest": {
+              "median": "0x1.c000000000000p+1",
+              "mean": "0x1.cba2e8ba2e8bap+1",
+              "q25": "0x1.8000000000000p+1",
+              "q75": "0x1.0000000000000p+2"
+            },
+            "short_neighbour_M2": {
+              "definition": "point-level |mean exp(2i theta)| over retained neighbours within 1.5x that point's shortest original-space retained edge; theta in projection",
+              "median": "0x1.7341bfffdb664p-1",
+              "mean": "0x1.567dd066c729ap-1",
+              "q25": "0x1.7f0f41e369676p-2",
+              "q75": "0x1.0000000000000p+0"
+            },
+            "weighted_short_neighbour_M2": {
+              "definition": "point-level |sum w exp(2i theta)| / sum w over all retained neighbours; w=exp(-(length/(2*own_nearest))^2), length in original space and theta in projection",
+              "median": "0x1.059573dd679e2p-1",
+              "mean": "0x1.fe26885e8e980p-2",
+              "q25": "0x1.0d4ed20e6c612p-2",
+              "q75": "0x1.4a69c62437f37p-1"
+            }
+          },
+          {
+            "component_label": 44,
+            "edge_count": 85,
+            "point_count": 34,
+            "edge_to_point_ratio": "0x1.4000000000000p+1",
+            "mean_degree": "0x1.4000000000000p+2",
+            "cycle_rank": 52,
+            "cycle_rank_per_point": "0x1.8787878787878p+0",
+            "median_nearest_edge_length": "0x1.cfc5f6a54b884p-8",
+            "neighbors_at_or_below_component_median_nearest": {
+              "median": "0x1.0000000000000p-1",
+              "mean": "0x1.c3c3c3c3c3c3cp-1",
+              "q25": "0x0.0p+0",
+              "q75": "0x1.0000000000000p+1"
+            },
+            "neighbors_within_1p5x_own_nearest": {
+              "median": "0x1.8000000000000p+1",
+              "mean": "0x1.8000000000000p+1",
+              "q25": "0x1.0000000000000p+1",
+              "q75": "0x1.e000000000000p+1"
+            },
+            "short_neighbour_M2": {
+              "definition": "point-level |mean exp(2i theta)| over retained neighbours within 1.5x that point's shortest original-space retained edge; theta in projection",
+              "median": "0x1.7c6ac0a22b216p-1",
+              "mean": "0x1.55262ebb2b23ap-1",
+              "q25": "0x1.d40d4a9b74f7fp-2",
+              "q75": "0x1.0000000000000p+0"
+            },
+            "weighted_short_neighbour_M2": {
+              "definition": "point-level |sum w exp(2i theta)| / sum w over all retained neighbours; w=exp(-(length/(2*own_nearest))^2), length in original space and theta in projection",
+              "median": "0x1.aca50dbb3cd27p-2",
+              "mean": "0x1.be9b4180976c7p-2",
+              "q25": "0x1.300b811174346p-2",
+              "q75": "0x1.1a72f2b7231a0p-1"
+            }
+          },
+          {
+            "component_label": 46,
+            "edge_count": 71,
+            "point_count": 30,
+            "edge_to_point_ratio": "0x1.2eeeeeeeeeeefp+1",
+            "mean_degree": "0x1.2eeeeeeeeeeefp+2",
+            "cycle_rank": 42,
+            "cycle_rank_per_point": "0x1.6666666666666p+0",
+            "median_nearest_edge_length": "0x1.b9c9eadc127c1p-8",
+            "neighbors_at_or_below_component_median_nearest": {
+              "median": "0x1.0000000000000p+0",
+              "mean": "0x1.5555555555555p-1",
+              "q25": "0x0.0p+0",
+              "q75": "0x1.0000000000000p+0"
+            },
+            "neighbors_within_1p5x_own_nearest": {
+              "median": "0x1.8000000000000p+1",
+              "mean": "0x1.6eeeeeeeeeeefp+1",
+              "q25": "0x1.0000000000000p+1",
+              "q75": "0x1.0000000000000p+2"
+            },
+            "short_neighbour_M2": {
+              "definition": "point-level |mean exp(2i theta)| over retained neighbours within 1.5x that point's shortest original-space retained edge; theta in projection",
+              "median": "0x1.c18469b58b51bp-1",
+              "mean": "0x1.6224aa357a509p-1",
+              "q25": "0x1.5c0f65938a1dep-2",
+              "q75": "0x1.0000000000000p+0"
+            },
+            "weighted_short_neighbour_M2": {
+              "definition": "point-level |sum w exp(2i theta)| / sum w over all retained neighbours; w=exp(-(length/(2*own_nearest))^2), length in original space and theta in projection",
+              "median": "0x1.bb5829fe14d26p-2",
+              "mean": "0x1.fa523133d4e3ep-2",
+              "q25": "0x1.345df789b8207p-2",
+              "q75": "0x1.5450c020f05b7p-1"
+            }
+          },
+          {
+            "component_label": 43,
+            "edge_count": 56,
+            "point_count": 26,
+            "edge_to_point_ratio": "0x1.13b13b13b13b1p+1",
+            "mean_degree": "0x1.13b13b13b13b1p+2",
+            "cycle_rank": 31,
+            "cycle_rank_per_point": "0x1.313b13b13b13bp+0",
+            "median_nearest_edge_length": "0x1.b3c3d73d1b600p-8",
+            "neighbors_at_or_below_component_median_nearest": {
+              "median": "0x1.0000000000000p-1",
+              "mean": "0x1.3b13b13b13b14p-1",
+              "q25": "0x0.0p+0",
+              "q75": "0x1.0000000000000p+0"
+            },
+            "neighbors_within_1p5x_own_nearest": {
+              "median": "0x1.8000000000000p+1",
+              "mean": "0x1.6c4ec4ec4ec4fp+1",
+              "q25": "0x1.0000000000000p+1",
+              "q75": "0x1.8000000000000p+1"
+            },
+            "short_neighbour_M2": {
+              "definition": "point-level |mean exp(2i theta)| over retained neighbours within 1.5x that point's shortest original-space retained edge; theta in projection",
+              "median": "0x1.f83640ad9a64ep-1",
+              "mean": "0x1.8dd0a62b83545p-1",
+              "q25": "0x1.19f3265b9e02cp-1",
+              "q75": "0x1.0000000000000p+0"
+            },
+            "weighted_short_neighbour_M2": {
+              "definition": "point-level |sum w exp(2i theta)| / sum w over all retained neighbours; w=exp(-(length/(2*own_nearest))^2), length in original space and theta in projection",
+              "median": "0x1.c8f4121ad0654p-2",
+              "mean": "0x1.06a068f438617p-1",
+              "q25": "0x1.366c35570c2ddp-2",
+              "q75": "0x1.76d2c1f419882p-1"
+            }
+          },
+          {
+            "component_label": 71,
+            "edge_count": 37,
+            "point_count": 19,
+            "edge_to_point_ratio": "0x1.f286bca1af287p+0",
+            "mean_degree": "0x1.f286bca1af287p+1",
+            "cycle_rank": 19,
+            "cycle_rank_per_point": "0x1.0000000000000p+0",
+            "median_nearest_edge_length": "0x1.8b88b11994307p-8",
+            "neighbors_at_or_below_component_median_nearest": {
+              "median": "0x1.0000000000000p+0",
+              "mean": "0x1.0d79435e50d79p-1",
+              "q25": "0x0.0p+0",
+              "q75": "0x1.0000000000000p+0"
+            },
+            "neighbors_within_1p5x_own_nearest": {
+              "median": "0x1.0000000000000p+1",
+              "mean": "0x1.79435e50d7943p+1",
+              "q25": "0x1.0000000000000p+1",
+              "q75": "0x1.2000000000000p+2"
+            },
+            "short_neighbour_M2": {
+              "definition": "point-level |mean exp(2i theta)| over retained neighbours within 1.5x that point's shortest original-space retained edge; theta in projection",
+              "median": "0x1.0000000000000p+0",
+              "mean": "0x1.94ca4b2abd848p-1",
+              "q25": "0x1.f6c3bb75c7eacp-2",
+              "q75": "0x1.0000000000000p+0"
+            },
+            "weighted_short_neighbour_M2": {
+              "definition": "point-level |sum w exp(2i theta)| / sum w over all retained neighbours; w=exp(-(length/(2*own_nearest))^2), length in original space and theta in projection",
+              "median": "0x1.d9f7bdd526484p-2",
+              "mean": "0x1.2a7e63dba1f98p-1",
+              "q25": "0x1.393998dcbb4a8p-2",
+              "q75": "0x1.f7a2a4c10cc92p-1"
+            }
+          },
+          {
+            "component_label": 48,
+            "edge_count": 28,
+            "point_count": 13,
+            "edge_to_point_ratio": "0x1.13b13b13b13b1p+1",
+            "mean_degree": "0x1.13b13b13b13b1p+2",
+            "cycle_rank": 16,
+            "cycle_rank_per_point": "0x1.3b13b13b13b14p+0",
+            "median_nearest_edge_length": "0x1.6556277985dd0p-9",
+            "neighbors_at_or_below_component_median_nearest": {
+              "median": "0x1.0000000000000p+0",
+              "mean": "0x1.3b13b13b13b14p-1",
+              "q25": "0x0.0p+0",
+              "q75": "0x1.0000000000000p+0"
+            },
+            "neighbors_within_1p5x_own_nearest": {
+              "median": "0x1.0000000000000p+1",
+              "mean": "0x1.2762762762762p+1",
+              "q25": "0x1.0000000000000p+0",
+              "q75": "0x1.8000000000000p+1"
+            },
+            "short_neighbour_M2": {
+              "definition": "point-level |mean exp(2i theta)| over retained neighbours within 1.5x that point's shortest original-space retained edge; theta in projection",
+              "median": "0x1.fffffffffffffp-1",
+              "mean": "0x1.968eb6f143694p-1",
+              "q25": "0x1.f3347e4092dddp-2",
+              "q75": "0x1.0000000000000p+0"
+            },
+            "weighted_short_neighbour_M2": {
+              "definition": "point-level |sum w exp(2i theta)| / sum w over all retained neighbours; w=exp(-(length/(2*own_nearest))^2), length in original space and theta in projection",
+              "median": "0x1.6243fc7e0f0a0p-1",
+              "mean": "0x1.5a2791b609e54p-1",
+              "q25": "0x1.fac5015fa5215p-2",
+              "q75": "0x1.ee1d72d584621p-1"
+            }
+          },
+          {
+            "component_label": 89,
+            "edge_count": 24,
+            "point_count": 12,
+            "edge_to_point_ratio": "0x1.0000000000000p+1",
+            "mean_degree": "0x1.0000000000000p+2",
+            "cycle_rank": 13,
+            "cycle_rank_per_point": "0x1.1555555555555p+0",
+            "median_nearest_edge_length": "0x1.7350785c2ffc3p-8",
+            "neighbors_at_or_below_component_median_nearest": {
+              "median": "0x1.0000000000000p+0",
+              "mean": "0x1.5555555555555p-1",
+              "q25": "0x0.0p+0",
+              "q75": "0x1.0000000000000p+0"
+            },
+            "neighbors_within_1p5x_own_nearest": {
+              "median": "0x1.0000000000000p+1",
+              "mean": "0x1.0000000000000p+1",
+              "q25": "0x1.c000000000000p+0",
+              "q75": "0x1.2000000000000p+1"
+            },
+            "short_neighbour_M2": {
+              "definition": "point-level |mean exp(2i theta)| over retained neighbours within 1.5x that point's shortest original-space retained edge; theta in projection",
+              "median": "0x1.95ac9dbf33f6ap-1",
+              "mean": "0x1.5f13681d6eb33p-1",
+              "q25": "0x1.9f434be7ee9aep-2",
+              "q75": "0x1.0000000000000p+0"
+            },
+            "weighted_short_neighbour_M2": {
+              "definition": "point-level |sum w exp(2i theta)| / sum w over all retained neighbours; w=exp(-(length/(2*own_nearest))^2), length in original space and theta in projection",
+              "median": "0x1.2423a0b5b57b4p-1",
+              "mean": "0x1.0e8bc02c22a91p-1",
+              "q25": "0x1.92a6e515cfd8ep-2",
+              "q75": "0x1.6ddf5761af84fp-1"
+            }
+          },
+          {
+            "component_label": 73,
+            "edge_count": 11,
+            "point_count": 7,
+            "edge_to_point_ratio": "0x1.9249249249249p+0",
+            "mean_degree": "0x1.9249249249249p+1",
+            "cycle_rank": 5,
+            "cycle_rank_per_point": "0x1.6db6db6db6db7p-1",
+            "median_nearest_edge_length": "0x1.34a815482f196p-7",
+            "neighbors_at_or_below_component_median_nearest": {
+              "median": "0x1.0000000000000p+0",
+              "mean": "0x1.2492492492492p+0",
+              "q25": "0x1.0000000000000p-1",
+              "q75": "0x1.0000000000000p+1"
+            },
+            "neighbors_within_1p5x_own_nearest": {
+              "median": "0x1.8000000000000p+1",
+              "mean": "0x1.4924924924925p+1",
+              "q25": "0x1.0000000000000p+1",
+              "q75": "0x1.8000000000000p+1"
+            },
+            "short_neighbour_M2": {
+              "definition": "point-level |mean exp(2i theta)| over retained neighbours within 1.5x that point's shortest original-space retained edge; theta in projection",
+              "median": "0x1.fb0575a884143p-1",
+              "mean": "0x1.c2f72a726fd22p-1",
+              "q25": "0x1.a927783c5c556p-1",
+              "q75": "0x1.0000000000000p+0"
+            },
+            "weighted_short_neighbour_M2": {
+              "definition": "point-level |sum w exp(2i theta)| / sum w over all retained neighbours; w=exp(-(length/(2*own_nearest))^2), length in original space and theta in projection",
+              "median": "0x1.67a6b636d2f3bp-1",
+              "mean": "0x1.591142bd1a0aep-1",
+              "q25": "0x1.2146cafdea590p-1",
+              "q75": "0x1.7c8f9b98e7311p-1"
+            }
+          }
+        ],
+        "largest_components": [
+          {
+            "component_label": 0,
+            "edge_count": 2219,
+            "point_count": 797,
+            "edge_to_point_ratio": "0x1.64605c81c4418p+1",
+            "mean_degree": "0x1.64605c81c4418p+2",
+            "cycle_rank": 1423,
+            "cycle_rank_per_point": "0x1.c912f37918172p+0",
+            "median_nearest_edge_length": "0x1.9eebf037a53cfp-8",
+            "neighbors_at_or_below_component_median_nearest": {
+              "median": "0x1.0000000000000p+0",
+              "mean": "0x1.7b0575e1ce88dp-1",
+              "q25": "0x0.0p+0",
+              "q75": "0x1.0000000000000p+0"
+            },
+            "neighbors_within_1p5x_own_nearest": {
+              "median": "0x1.8000000000000p+1",
+              "mean": "0x1.86e7e8df8eefap+1",
+              "q25": "0x1.0000000000000p+1",
+              "q75": "0x1.0000000000000p+2"
+            },
+            "short_neighbour_M2": {
+              "definition": "point-level |mean exp(2i theta)| over retained neighbours within 1.5x that point's shortest original-space retained edge; theta in projection",
+              "median": "0x1.e8e3c215212e3p-1",
+              "mean": "0x1.7751b1baf92acp-1",
+              "q25": "0x1.b5324c6bc6d4ep-2",
+              "q75": "0x1.0000000000000p+0"
+            },
+            "weighted_short_neighbour_M2": {
+              "definition": "point-level |sum w exp(2i theta)| / sum w over all retained neighbours; w=exp(-(length/(2*own_nearest))^2), length in original space and theta in projection",
+              "median": "0x1.b11e2a379eb3ap-2",
+              "mean": "0x1.e71b8b1ee0855p-2",
+              "q25": "0x1.0ac53c0b3978ep-2",
+              "q75": "0x1.53314cded856ap-1"
+            }
+          },
+          {
+            "component_label": 40,
+            "edge_count": 1596,
+            "point_count": 590,
+            "edge_to_point_ratio": "0x1.5a403789facb1p+1",
+            "mean_degree": "0x1.5a403789facb1p+2",
+            "cycle_rank": 1007,
+            "cycle_rank_per_point": "0x1.b4ef83098bb72p+0",
+            "median_nearest_edge_length": "0x1.10d97f5a0aa02p-8",
+            "neighbors_at_or_below_component_median_nearest": {
+              "median": "0x1.0000000000000p-1",
+              "mean": "0x1.76e35cdaaf4b8p-1",
+              "q25": "0x0.0p+0",
+              "q75": "0x1.0000000000000p+0"
+            },
+            "neighbors_within_1p5x_own_nearest": {
+              "median": "0x1.8000000000000p+1",
+              "mean": "0x1.736abd2dfe43bp+1",
+              "q25": "0x1.0000000000000p+1",
+              "q75": "0x1.0000000000000p+2"
+            },
+            "short_neighbour_M2": {
+              "definition": "point-level |mean exp(2i theta)| over retained neighbours within 1.5x that point's shortest original-space retained edge; theta in projection",
+              "median": "0x1.e51f2cc9ef261p-1",
+              "mean": "0x1.7d6c5d8a2e8aap-1",
+              "q25": "0x1.dead6d91c7d44p-2",
+              "q75": "0x1.0000000000000p+0"
+            },
+            "weighted_short_neighbour_M2": {
+              "definition": "point-level |sum w exp(2i theta)| / sum w over all retained neighbours; w=exp(-(length/(2*own_nearest))^2), length in original space and theta in projection",
+              "median": "0x1.bbb7565c2277ap-2",
+              "mean": "0x1.ec5813dcc70e0p-2",
+              "q25": "0x1.120d5f3905882p-2",
+              "q75": "0x1.5bd2168f9897ap-1"
+            }
+          },
+          {
+            "component_label": 66,
+            "edge_count": 1285,
+            "point_count": 484,
+            "edge_to_point_ratio": "0x1.53d5af9a723f8p+1",
+            "mean_degree": "0x1.53d5af9a723f8p+2",
+            "cycle_rank": 802,
+            "cycle_rank_per_point": "0x1.a832c6e043b3dp+0",
+            "median_nearest_edge_length": "0x1.f072e27310e25p-8",
+            "neighbors_at_or_below_component_median_nearest": {
+              "median": "0x1.0000000000000p-1",
+              "mean": "0x1.5f34e47ef130bp-1",
+              "q25": "0x0.0p+0",
+              "q75": "0x1.0000000000000p+0"
+            },
+            "neighbors_within_1p5x_own_nearest": {
+              "median": "0x1.8000000000000p+1",
+              "mean": "0x1.61d9ead7cd392p+1",
+              "q25": "0x1.0000000000000p+1",
+              "q75": "0x1.8000000000000p+1"
+            },
+            "short_neighbour_M2": {
+              "definition": "point-level |mean exp(2i theta)| over retained neighbours within 1.5x that point's shortest original-space retained edge; theta in projection",
+              "median": "0x1.f32d603971e0ep-1",
+              "mean": "0x1.7b532837b566cp-1",
+              "q25": "0x1.eb32b0e89a228p-2",
+              "q75": "0x1.0000000000000p+0"
+            },
+            "weighted_short_neighbour_M2": {
+              "definition": "point-level |sum w exp(2i theta)| / sum w over all retained neighbours; w=exp(-(length/(2*own_nearest))^2), length in original space and theta in projection",
+              "median": "0x1.c0f5f61f1b77ap-2",
+              "mean": "0x1.e6b30194775c3p-2",
+              "q25": "0x1.07e172f155acap-2",
+              "q75": "0x1.549834a6d43cep-1"
+            }
+          },
+          {
+            "component_label": 67,
+            "edge_count": 751,
+            "point_count": 291,
+            "edge_to_point_ratio": "0x1.4a56368aff1edp+1",
+            "mean_degree": "0x1.4a56368aff1edp+2",
+            "cycle_rank": 461,
+            "cycle_rank_per_point": "0x1.958da2bfc7b29p+0",
+            "median_nearest_edge_length": "0x1.f60802d8766fcp-8",
+            "neighbors_at_or_below_component_median_nearest": {
+              "median": "0x1.0000000000000p+0",
+              "mean": "0x1.4e4ba80709ad5p-1",
+              "q25": "0x0.0p+0",
+              "q75": "0x1.0000000000000p+0"
+            },
+            "neighbors_within_1p5x_own_nearest": {
+              "median": "0x1.8000000000000p+1",
+              "mean": "0x1.652b1b457f8f6p+1",
+              "q25": "0x1.0000000000000p+1",
+              "q75": "0x1.8000000000000p+1"
+            },
+            "short_neighbour_M2": {
+              "definition": "point-level |mean exp(2i theta)| over retained neighbours within 1.5x that point's shortest original-space retained edge; theta in projection",
+              "median": "0x1.cefbc08d4ae4dp-1",
+              "mean": "0x1.734c256571f73p-1",
+              "q25": "0x1.a3d8ac63ed2c2p-2",
+              "q75": "0x1.0000000000000p+0"
+            },
+            "weighted_short_neighbour_M2": {
+              "definition": "point-level |sum w exp(2i theta)| / sum w over all retained neighbours; w=exp(-(length/(2*own_nearest))^2), length in original space and theta in projection",
+              "median": "0x1.be529a398ece6p-2",
+              "mean": "0x1.f8f25d2c5394bp-2",
+              "q25": "0x1.0ee22b2f857a9p-2",
+              "q75": "0x1.5a07b9f618f68p-1"
+            }
+          },
+          {
+            "component_label": 39,
+            "edge_count": 585,
+            "point_count": 224,
+            "edge_to_point_ratio": "0x1.4e49249249249p+1",
+            "mean_degree": "0x1.4e49249249249p+2",
+            "cycle_rank": 362,
+            "cycle_rank_per_point": "0x1.9db6db6db6db7p+0",
+            "median_nearest_edge_length": "0x1.93ed920ff198ap-8",
+            "neighbors_at_or_below_component_median_nearest": {
+              "median": "0x1.0000000000000p+0",
+              "mean": "0x1.7249249249249p-1",
+              "q25": "0x0.0p+0",
+              "q75": "0x1.0000000000000p+0"
+            },
+            "neighbors_within_1p5x_own_nearest": {
+              "median": "0x1.8000000000000p+1",
+              "mean": "0x1.75b6db6db6db7p+1",
+              "q25": "0x1.0000000000000p+1",
+              "q75": "0x1.0000000000000p+2"
+            },
+            "short_neighbour_M2": {
+              "definition": "point-level |mean exp(2i theta)| over retained neighbours within 1.5x that point's shortest original-space retained edge; theta in projection",
+              "median": "0x1.df532fd1887fcp-1",
+              "mean": "0x1.7cb27cf2a014fp-1",
+              "q25": "0x1.047075a669068p-1",
+              "q75": "0x1.0000000000000p+0"
+            },
+            "weighted_short_neighbour_M2": {
+              "definition": "point-level |sum w exp(2i theta)| / sum w over all retained neighbours; w=exp(-(length/(2*own_nearest))^2), length in original space and theta in projection",
+              "median": "0x1.d45c7bced860ap-2",
+              "mean": "0x1.00c4b51ad580ap-1",
+              "q25": "0x1.37376cbc47721p-2",
+              "q75": "0x1.693c1b70d9872p-1"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "stage": "_add_component_area_perimeter_metrics",
+      "seconds": 0.2469338030000472,
+      "output": {
+        "definition": "real pre-Gomory components; topology diagnostics only",
+        "component_count": 18,
+        "weighted_m2_by_component": {
+          "0": "0x1.b11e2a379eb3ap-2",
+          "40": "0x1.bbb7565c2277ap-2",
+          "66": "0x1.c0f5f61f1b77ap-2",
+          "67": "0x1.be529a398ece6p-2",
+          "39": "0x1.d45c7bced860ap-2",
+          "70": "0x1.e2856d4cfa8ccp-2",
+          "1": "0x1.a3a37775ef35cp-2",
+          "41": "0x1.87dd5a193f51cp-2",
+          "3": "0x1.d26459587e569p-2",
+          "68": "0x1.596c2d5bfbea8p-2",
+          "42": "0x1.059573dd679e2p-1",
+          "44": "0x1.aca50dbb3cd27p-2",
+          "46": "0x1.bb5829fe14d26p-2",
+          "43": "0x1.c8f4121ad0654p-2",
+          "71": "0x1.d9f7bdd526484p-2",
+          "48": "0x1.6243fc7e0f0a0p-1",
+          "89": "0x1.2423a0b5b57b4p-1",
+          "73": "0x1.67a6b636d2f3bp-1"
+        },
+        "components": [
+          {
+            "component_label": 0,
+            "edge_count": 2219,
+            "point_count": 797,
+            "edge_to_point_ratio": "0x1.64605c81c4418p+1",
+            "mean_degree": "0x1.64605c81c4418p+2",
+            "cycle_rank": 1423,
+            "cycle_rank_per_point": "0x1.c912f37918172p+0",
+            "median_nearest_edge_length": "0x1.9eebf037a53cfp-8",
+            "neighbors_at_or_below_component_median_nearest": {
+              "median": "0x1.0000000000000p+0",
+              "mean": "0x1.7b0575e1ce88dp-1",
+              "q25": "0x0.0p+0",
+              "q75": "0x1.0000000000000p+0"
+            },
+            "neighbors_within_1p5x_own_nearest": {
+              "median": "0x1.8000000000000p+1",
+              "mean": "0x1.86e7e8df8eefap+1",
+              "q25": "0x1.0000000000000p+1",
+              "q75": "0x1.0000000000000p+2"
+            },
+            "short_neighbour_M2": {
+              "definition": "point-level |mean exp(2i theta)| over retained neighbours within 1.5x that point's shortest original-space retained edge; theta in projection",
+              "median": "0x1.e8e3c215212e3p-1",
+              "mean": "0x1.7751b1baf92acp-1",
+              "q25": "0x1.b5324c6bc6d4ep-2",
+              "q75": "0x1.0000000000000p+0"
+            },
+            "weighted_short_neighbour_M2": {
+              "definition": "point-level |sum w exp(2i theta)| / sum w over all retained neighbours; w=exp(-(length/(2*own_nearest))^2), length in original space and theta in projection",
+              "median": "0x1.b11e2a379eb3ap-2",
+              "mean": "0x1.e71b8b1ee0855p-2",
+              "q25": "0x1.0ac53c0b3978ep-2",
+              "q75": "0x1.53314cded856ap-1"
+            },
+            "triangle_area_border_length": {
+              "triangle_count": 1419,
+              "gomory_primitive_boundary_edge_count": 177,
+              "gomory_primitive_boundary_length": "0x1.e605fd54fb6c4p+1",
+              "gomory_primitive_boundary_definition": "retained component edge with exactly one supported Delaunay triangle and retained degree > 1 at both ends; no boundary expansion",
+              "internal_triangle_area": "0x1.c5fbdd0384ee2p-4",
+              "original_internal_triangle_area": "0x1.c5fbdd0384ee2p-4",
+              "exterior_hull_border_edge_count": 155,
+              "exterior_hull_border_length": "0x1.9f0a904f6e12ep+1",
+              "area_over_gomory_boundary_length": "0x1.de3f7e2b3a5c7p-6",
+              "shape_score": "0x1.18923629e5bd4p+3",
+              "original_gomory_primitive_boundary_length": "0x1.e605fd54fb6c4p+1",
+              "original_shape_score": "0x1.18923629e5bd4p+3",
+              "shape_score_definition": "100 * sqrt(internal_triangle_area) / gomory_primitive_boundary_length",
+              "geometry_space": "UMAP triangulation plane",
+              "original_geometry_space": "standardized original feature space"
+            }
+          },
+          {
+            "component_label": 40,
+            "edge_count": 1596,
+            "point_count": 590,
+            "edge_to_point_ratio": "0x1.5a403789facb1p+1",
+            "mean_degree": "0x1.5a403789facb1p+2",
+            "cycle_rank": 1007,
+            "cycle_rank_per_point": "0x1.b4ef83098bb72p+0",
+            "median_nearest_edge_length": "0x1.10d97f5a0aa02p-8",
+            "neighbors_at_or_below_component_median_nearest": {
+              "median": "0x1.0000000000000p-1",
+              "mean": "0x1.76e35cdaaf4b8p-1",
+              "q25": "0x0.0p+0",
+              "q75": "0x1.0000000000000p+0"
+            },
+            "neighbors_within_1p5x_own_nearest": {
+              "median": "0x1.8000000000000p+1",
+              "mean": "0x1.736abd2dfe43bp+1",
+              "q25": "0x1.0000000000000p+1",
+              "q75": "0x1.0000000000000p+2"
+            },
+            "short_neighbour_M2": {
+              "definition": "point-level |mean exp(2i theta)| over retained neighbours within 1.5x that point's shortest original-space retained edge; theta in projection",
+              "median": "0x1.e51f2cc9ef261p-1",
+              "mean": "0x1.7d6c5d8a2e8aap-1",
+              "q25": "0x1.dead6d91c7d44p-2",
+              "q75": "0x1.0000000000000p+0"
+            },
+            "weighted_short_neighbour_M2": {
+              "definition": "point-level |sum w exp(2i theta)| / sum w over all retained neighbours; w=exp(-(length/(2*own_nearest))^2), length in original space and theta in projection",
+              "median": "0x1.bbb7565c2277ap-2",
+              "mean": "0x1.ec5813dcc70e0p-2",
+              "q25": "0x1.120d5f3905882p-2",
+              "q75": "0x1.5bd2168f9897ap-1"
+            },
+            "triangle_area_border_length": {
+              "triangle_count": 1000,
+              "gomory_primitive_boundary_edge_count": 180,
+              "gomory_primitive_boundary_length": "0x1.4882814d8a071p+1",
+              "gomory_primitive_boundary_definition": "retained component edge with exactly one supported Delaunay triangle and retained degree > 1 at both ends; no boundary expansion",
+              "internal_triangle_area": "0x1.f71efc65c18bcp-6",
+              "original_internal_triangle_area": "0x1.f71efc65c18bcp-6",
+              "exterior_hull_border_edge_count": 93,
+              "exterior_hull_border_length": "0x1.4e963e6628320p+0",
+              "area_over_gomory_boundary_length": "0x1.88120a4e94011p-7",
+              "shape_score": "0x1.b4fc837e971e7p+2",
+              "original_gomory_primitive_boundary_length": "0x1.4882814d8a071p+1",
+              "original_shape_score": "0x1.b4fc837e971e7p+2",
+              "shape_score_definition": "100 * sqrt(internal_triangle_area) / gomory_primitive_boundary_length",
+              "geometry_space": "UMAP triangulation plane",
+              "original_geometry_space": "standardized original feature space"
+            }
+          },
+          {
+            "component_label": 66,
+            "edge_count": 1285,
+            "point_count": 484,
+            "edge_to_point_ratio": "0x1.53d5af9a723f8p+1",
+            "mean_degree": "0x1.53d5af9a723f8p+2",
+            "cycle_rank": 802,
+            "cycle_rank_per_point": "0x1.a832c6e043b3dp+0",
+            "median_nearest_edge_length": "0x1.f072e27310e25p-8",
+            "neighbors_at_or_below_component_median_nearest": {
+              "median": "0x1.0000000000000p-1",
+              "mean": "0x1.5f34e47ef130bp-1",
+              "q25": "0x0.0p+0",
+              "q75": "0x1.0000000000000p+0"
+            },
+            "neighbors_within_1p5x_own_nearest": {
+              "median": "0x1.8000000000000p+1",
+              "mean": "0x1.61d9ead7cd392p+1",
+              "q25": "0x1.0000000000000p+1",
+              "q75": "0x1.8000000000000p+1"
+            },
+            "short_neighbour_M2": {
+              "definition": "point-level |mean exp(2i theta)| over retained neighbours within 1.5x that point's shortest original-space retained edge; theta in projection",
+              "median": "0x1.f32d603971e0ep-1",
+              "mean": "0x1.7b532837b566cp-1",
+              "q25": "0x1.eb32b0e89a228p-2",
+              "q75": "0x1.0000000000000p+0"
+            },
+            "weighted_short_neighbour_M2": {
+              "definition": "point-level |sum w exp(2i theta)| / sum w over all retained neighbours; w=exp(-(length/(2*own_nearest))^2), length in original space and theta in projection",
+              "median": "0x1.c0f5f61f1b77ap-2",
+              "mean": "0x1.e6b30194775c3p-2",
+              "q25": "0x1.07e172f155acap-2",
+              "q75": "0x1.549834a6d43cep-1"
+            },
+            "triangle_area_border_length": {
+              "triangle_count": 802,
+              "gomory_primitive_boundary_edge_count": 164,
+              "gomory_primitive_boundary_length": "0x1.fd9cc709271e2p+1",
+              "gomory_primitive_boundary_definition": "retained component edge with exactly one supported Delaunay triangle and retained degree > 1 at both ends; no boundary expansion",
+              "internal_triangle_area": "0x1.55edc43b254fap-4",
+              "original_internal_triangle_area": "0x1.55edc43b254f9p-4",
+              "exterior_hull_border_edge_count": 164,
+              "exterior_hull_border_length": "0x1.fd9cc709271e2p+1",
+              "area_over_gomory_boundary_length": "0x1.5787df185d167p-6",
+              "shape_score": "0x1.d072e1426a788p+2",
+              "original_gomory_primitive_boundary_length": "0x1.fd9cc709271e2p+1",
+              "original_shape_score": "0x1.d072e1426a788p+2",
+              "shape_score_definition": "100 * sqrt(internal_triangle_area) / gomory_primitive_boundary_length",
+              "geometry_space": "UMAP triangulation plane",
+              "original_geometry_space": "standardized original feature space"
+            }
+          },
+          {
+            "component_label": 67,
+            "edge_count": 751,
+            "point_count": 291,
+            "edge_to_point_ratio": "0x1.4a56368aff1edp+1",
+            "mean_degree": "0x1.4a56368aff1edp+2",
+            "cycle_rank": 461,
+            "cycle_rank_per_point": "0x1.958da2bfc7b29p+0",
+            "median_nearest_edge_length": "0x1.f60802d8766fcp-8",
+            "neighbors_at_or_below_component_median_nearest": {
+              "median": "0x1.0000000000000p+0",
+              "mean": "0x1.4e4ba80709ad5p-1",
+              "q25": "0x0.0p+0",
+              "q75": "0x1.0000000000000p+0"
+            },
+            "neighbors_within_1p5x_own_nearest": {
+              "median": "0x1.8000000000000p+1",
+              "mean": "0x1.652b1b457f8f6p+1",
+              "q25": "0x1.0000000000000p+1",
+              "q75": "0x1.8000000000000p+1"
+            },
+            "short_neighbour_M2": {
+              "definition": "point-level |mean exp(2i theta)| over retained neighbours within 1.5x that point's shortest original-space retained edge; theta in projection",
+              "median": "0x1.cefbc08d4ae4dp-1",
+              "mean": "0x1.734c256571f73p-1",
+              "q25": "0x1.a3d8ac63ed2c2p-2",
+              "q75": "0x1.0000000000000p+0"
+            },
+            "weighted_short_neighbour_M2": {
+              "definition": "point-level |sum w exp(2i theta)| / sum w over all retained neighbours; w=exp(-(length/(2*own_nearest))^2), length in original space and theta in projection",
+              "median": "0x1.be529a398ece6p-2",
+              "mean": "0x1.f8f25d2c5394bp-2",
+              "q25": "0x1.0ee22b2f857a9p-2",
+              "q75": "0x1.5a07b9f618f68p-1"
+            },
+            "triangle_area_border_length": {
+              "triangle_count": 459,
+              "gomory_primitive_boundary_edge_count": 121,
+              "gomory_primitive_boundary_length": "0x1.4e73efb1cdd23p+1",
+              "gomory_primitive_boundary_definition": "retained component edge with exactly one supported Delaunay triangle and retained degree > 1 at both ends; no boundary expansion",
+              "internal_triangle_area": "0x1.68e25a0370f70p-5",
+              "original_internal_triangle_area": "0x1.68e25a0370f70p-5",
+              "exterior_hull_border_edge_count": 114,
+              "exterior_hull_border_length": "0x1.3356342c6fc46p+1",
+              "area_over_gomory_boundary_length": "0x1.143b363f916d5p-6",
+              "shape_score": "0x1.010c3f8dfd84cp+3",
+              "original_gomory_primitive_boundary_length": "0x1.4e73efb1cdd23p+1",
+              "original_shape_score": "0x1.010c3f8dfd84cp+3",
+              "shape_score_definition": "100 * sqrt(internal_triangle_area) / gomory_primitive_boundary_length",
+              "geometry_space": "UMAP triangulation plane",
+              "original_geometry_space": "standardized original feature space"
+            }
+          },
+          {
+            "component_label": 39,
+            "edge_count": 585,
+            "point_count": 224,
+            "edge_to_point_ratio": "0x1.4e49249249249p+1",
+            "mean_degree": "0x1.4e49249249249p+2",
+            "cycle_rank": 362,
+            "cycle_rank_per_point": "0x1.9db6db6db6db7p+0",
+            "median_nearest_edge_length": "0x1.93ed920ff198ap-8",
+            "neighbors_at_or_below_component_median_nearest": {
+              "median": "0x1.0000000000000p+0",
+              "mean": "0x1.7249249249249p-1",
+              "q25": "0x0.0p+0",
+              "q75": "0x1.0000000000000p+0"
+            },
+            "neighbors_within_1p5x_own_nearest": {
+              "median": "0x1.8000000000000p+1",
+              "mean": "0x1.75b6db6db6db7p+1",
+              "q25": "0x1.0000000000000p+1",
+              "q75": "0x1.0000000000000p+2"
+            },
+            "short_neighbour_M2": {
+              "definition": "point-level |mean exp(2i theta)| over retained neighbours within 1.5x that point's shortest original-space retained edge; theta in projection",
+              "median": "0x1.df532fd1887fcp-1",
+              "mean": "0x1.7cb27cf2a014fp-1",
+              "q25": "0x1.047075a669068p-1",
+              "q75": "0x1.0000000000000p+0"
+            },
+            "weighted_short_neighbour_M2": {
+              "definition": "point-level |sum w exp(2i theta)| / sum w over all retained neighbours; w=exp(-(length/(2*own_nearest))^2), length in original space and theta in projection",
+              "median": "0x1.d45c7bced860ap-2",
+              "mean": "0x1.00c4b51ad580ap-1",
+              "q25": "0x1.37376cbc47721p-2",
+              "q75": "0x1.693c1b70d9872p-1"
+            },
+            "triangle_area_border_length": {
+              "triangle_count": 361,
+              "gomory_primitive_boundary_edge_count": 87,
+              "gomory_primitive_boundary_length": "0x1.d4735a0d0f460p+0",
+              "gomory_primitive_boundary_definition": "retained component edge with exactly one supported Delaunay triangle and retained degree > 1 at both ends; no boundary expansion",
+              "internal_triangle_area": "0x1.8fc3950051630p-6",
+              "original_internal_triangle_area": "0x1.8fc3950051630p-6",
+              "exterior_hull_border_edge_count": 83,
+              "exterior_hull_border_length": "0x1.bb956bf63f8f9p+0",
+              "area_over_gomory_boundary_length": "0x1.b4ed8f17d2660p-7",
+              "shape_score": "0x1.11291b6e23bbep+3",
+              "original_gomory_primitive_boundary_length": "0x1.d4735a0d0f460p+0",
+              "original_shape_score": "0x1.11291b6e23bbep+3",
+              "shape_score_definition": "100 * sqrt(internal_triangle_area) / gomory_primitive_boundary_length",
+              "geometry_space": "UMAP triangulation plane",
+              "original_geometry_space": "standardized original feature space"
+            }
+          },
+          {
+            "component_label": 70,
+            "edge_count": 560,
+            "point_count": 217,
+            "edge_to_point_ratio": "0x1.4a5294a5294a5p+1",
+            "mean_degree": "0x1.4a5294a5294a5p+2",
+            "cycle_rank": 344,
+            "cycle_rank_per_point": "0x1.95d32ba6574cbp+0",
+            "median_nearest_edge_length": "0x1.f5821f2251dc9p-8",
+            "neighbors_at_or_below_component_median_nearest": {
+              "median": "0x1.0000000000000p+0",
+              "mean": "0x1.5d32ba6574cafp-1",
+              "q25": "0x0.0p+0",
+              "q75": "0x1.0000000000000p+0"
+            },
+            "neighbors_within_1p5x_own_nearest": {
+              "median": "0x1.0000000000000p+1",
+              "mean": "0x1.587ab0f561eacp+1",
+              "q25": "0x1.0000000000000p+1",
+              "q75": "0x1.8000000000000p+1"
+            },
+            "short_neighbour_M2": {
+              "definition": "point-level |mean exp(2i theta)| over retained neighbours within 1.5x that point's shortest original-space retained edge; theta in projection",
+              "median": "0x1.f5ae729d6ba2ep-1",
+              "mean": "0x1.81a5011769bfbp-1",
+              "q25": "0x1.dd8c07bfbdadbp-2",
+              "q75": "0x1.0000000000000p+0"
+            },
+            "weighted_short_neighbour_M2": {
+              "definition": "point-level |sum w exp(2i theta)| / sum w over all retained neighbours; w=exp(-(length/(2*own_nearest))^2), length in original space and theta in projection",
+              "median": "0x1.e2856d4cfa8ccp-2",
+              "mean": "0x1.04f38fe4b5d06p-1",
+              "q25": "0x1.2497cf6329ffep-2",
+              "q75": "0x1.801e41c59aff6p-1"
+            },
+            "triangle_area_border_length": {
+              "triangle_count": 343,
+              "gomory_primitive_boundary_edge_count": 89,
+              "gomory_primitive_boundary_length": "0x1.0ebe5f8a9b2bep+1",
+              "gomory_primitive_boundary_definition": "retained component edge with exactly one supported Delaunay triangle and retained degree > 1 at both ends; no boundary expansion",
+              "internal_triangle_area": "0x1.0e3504aa36690p-5",
+              "original_internal_triangle_area": "0x1.0e3504aa36690p-5",
+              "exterior_hull_border_edge_count": 87,
+              "exterior_hull_border_length": "0x1.0546cfd354a11p+1",
+              "area_over_gomory_boundary_length": "0x1.fefc3fe9ecd41p-7",
+              "shape_score": "0x1.12c2d0ba404d1p+3",
+              "original_gomory_primitive_boundary_length": "0x1.0ebe5f8a9b2bep+1",
+              "original_shape_score": "0x1.12c2d0ba404d1p+3",
+              "shape_score_definition": "100 * sqrt(internal_triangle_area) / gomory_primitive_boundary_length",
+              "geometry_space": "UMAP triangulation plane",
+              "original_geometry_space": "standardized original feature space"
+            }
+          },
+          {
+            "component_label": 1,
+            "edge_count": 523,
+            "point_count": 206,
+            "edge_to_point_ratio": "0x1.44f88b2f392a4p+1",
+            "mean_degree": "0x1.44f88b2f392a4p+2",
+            "cycle_rank": 318,
+            "cycle_rank_per_point": "0x1.8b2f392a409f1p+0",
+            "median_nearest_edge_length": "0x1.906debb2069bap-8",
+            "neighbors_at_or_below_component_median_nearest": {
+              "median": "0x1.0000000000000p-1",
+              "mean": "0x1.83ba68636adfbp-1",
+              "q25": "0x0.0p+0",
+              "q75": "0x1.0000000000000p+0"
+            },
+            "neighbors_within_1p5x_own_nearest": {
+              "median": "0x1.8000000000000p+1",
+              "mean": "0x1.89f1165e72548p+1",
+              "q25": "0x1.0000000000000p+1",
+              "q75": "0x1.0000000000000p+2"
+            },
+            "short_neighbour_M2": {
+              "definition": "point-level |mean exp(2i theta)| over retained neighbours within 1.5x that point's shortest original-space retained edge; theta in projection",
+              "median": "0x1.c3787b78e3ed8p-1",
+              "mean": "0x1.7334a61ffaaebp-1",
+              "q25": "0x1.de633d1f7652cp-2",
+              "q75": "0x1.0000000000000p+0"
+            },
+            "weighted_short_neighbour_M2": {
+              "definition": "point-level |sum w exp(2i theta)| / sum w over all retained neighbours; w=exp(-(length/(2*own_nearest))^2), length in original space and theta in projection",
+              "median": "0x1.a3a37775ef35cp-2",
+              "mean": "0x1.d3ee9f8568aabp-2",
+              "q25": "0x1.00e3b8f123cbap-2",
+              "q75": "0x1.375c3e956d923p-1"
+            },
+            "triangle_area_border_length": {
+              "triangle_count": 317,
+              "gomory_primitive_boundary_edge_count": 93,
+              "gomory_primitive_boundary_length": "0x1.a67ad185b6486p+0",
+              "gomory_primitive_boundary_definition": "retained component edge with exactly one supported Delaunay triangle and retained degree > 1 at both ends; no boundary expansion",
+              "internal_triangle_area": "0x1.40f2711fa49a2p-6",
+              "original_internal_triangle_area": "0x1.40f2711fa49a2p-6",
+              "exterior_hull_border_edge_count": 91,
+              "exterior_hull_border_length": "0x1.969308dc2d9f1p+0",
+              "area_over_gomory_boundary_length": "0x1.84f4097858cd4p-7",
+              "shape_score": "0x1.0f6358942bd64p+3",
+              "original_gomory_primitive_boundary_length": "0x1.a67ad185b6486p+0",
+              "original_shape_score": "0x1.0f6358942bd64p+3",
+              "shape_score_definition": "100 * sqrt(internal_triangle_area) / gomory_primitive_boundary_length",
+              "geometry_space": "UMAP triangulation plane",
+              "original_geometry_space": "standardized original feature space"
+            }
+          },
+          {
+            "component_label": 41,
+            "edge_count": 531,
+            "point_count": 203,
+            "edge_to_point_ratio": "0x1.4ed15703c8832p+1",
+            "mean_degree": "0x1.4ed15703c8832p+2",
+            "cycle_rank": 329,
+            "cycle_rank_per_point": "0x1.9ee58469ee584p+0",
+            "median_nearest_edge_length": "0x1.8c395d445ed1fp-8",
+            "neighbors_at_or_below_component_median_nearest": {
+              "median": "0x1.0000000000000p+0",
+              "mean": "0x1.938bfaf4a6769p-1",
+              "q25": "0x0.0p+0",
+              "q75": "0x1.0000000000000p+0"
+            },
+            "neighbors_within_1p5x_own_nearest": {
+              "median": "0x1.8000000000000p+1",
+              "mean": "0x1.7f5e94ced1570p+1",
+              "q25": "0x1.0000000000000p+1",
+              "q75": "0x1.0000000000000p+2"
+            },
+            "short_neighbour_M2": {
+              "definition": "point-level |mean exp(2i theta)| over retained neighbours within 1.5x that point's shortest original-space retained edge; theta in projection",
+              "median": "0x1.6008bf72c9a2bp-1",
+              "mean": "0x1.5677272fc746fp-1",
+              "q25": "0x1.81a78a30342a6p-2",
+              "q75": "0x1.0000000000000p+0"
+            },
+            "weighted_short_neighbour_M2": {
+              "definition": "point-level |sum w exp(2i theta)| / sum w over all retained neighbours; w=exp(-(length/(2*own_nearest))^2), length in original space and theta in projection",
+              "median": "0x1.87dd5a193f51cp-2",
+              "mean": "0x1.c7924f423239cp-2",
+              "q25": "0x1.da3951f4e47b3p-3",
+              "q75": "0x1.398b3b63851aep-1"
+            },
+            "triangle_area_border_length": {
+              "triangle_count": 329,
+              "gomory_primitive_boundary_edge_count": 75,
+              "gomory_primitive_boundary_length": "0x1.6d36ce111aeb7p+0",
+              "gomory_primitive_boundary_definition": "retained component edge with exactly one supported Delaunay triangle and retained degree > 1 at both ends; no boundary expansion",
+              "internal_triangle_area": "0x1.3af1f7ffa7eaap-6",
+              "original_internal_triangle_area": "0x1.3af1f7ffa7eaap-6",
+              "exterior_hull_border_edge_count": 75,
+              "exterior_hull_border_length": "0x1.6d36ce111aeb7p+0",
+              "area_over_gomory_boundary_length": "0x1.b986f429e13bbp-7",
+              "shape_score": "0x1.36fe161478976p+3",
+              "original_gomory_primitive_boundary_length": "0x1.6d36ce111aeb7p+0",
+              "original_shape_score": "0x1.36fe161478976p+3",
+              "shape_score_definition": "100 * sqrt(internal_triangle_area) / gomory_primitive_boundary_length",
+              "geometry_space": "UMAP triangulation plane",
+              "original_geometry_space": "standardized original feature space"
+            }
+          },
+          {
+            "component_label": 3,
+            "edge_count": 396,
+            "point_count": 153,
+            "edge_to_point_ratio": "0x1.4b4b4b4b4b4b5p+1",
+            "mean_degree": "0x1.4b4b4b4b4b4b5p+2",
+            "cycle_rank": 244,
+            "cycle_rank_per_point": "0x1.9842ed9842edap+0",
+            "median_nearest_edge_length": "0x1.a3e9c20920cc9p-8",
+            "neighbors_at_or_below_component_median_nearest": {
+              "median": "0x1.0000000000000p+0",
+              "mean": "0x1.5c06b15c06b16p-1",
+              "q25": "0x0.0p+0",
+              "q75": "0x1.0000000000000p+0"
+            },
+            "neighbors_within_1p5x_own_nearest": {
+              "median": "0x1.0000000000000p+1",
+              "mean": "0x1.47f29d47f29d4p+1",
+              "q25": "0x1.0000000000000p+1",
+              "q75": "0x1.8000000000000p+1"
+            },
+            "short_neighbour_M2": {
+              "definition": "point-level |mean exp(2i theta)| over retained neighbours within 1.5x that point's shortest original-space retained edge; theta in projection",
+              "median": "0x1.f1b39caf71239p-1",
+              "mean": "0x1.7fe86e4a24f26p-1",
+              "q25": "0x1.cfbc7232aea90p-2",
+              "q75": "0x1.0000000000000p+0"
+            },
+            "weighted_short_neighbour_M2": {
+              "definition": "point-level |sum w exp(2i theta)| / sum w over all retained neighbours; w=exp(-(length/(2*own_nearest))^2), length in original space and theta in projection",
+              "median": "0x1.d26459587e569p-2",
+              "mean": "0x1.06a2d43ea3cb1p-1",
+              "q25": "0x1.320d411b04eb7p-2",
+              "q75": "0x1.78975bfcc989dp-1"
+            },
+            "triangle_area_border_length": {
+              "triangle_count": 244,
+              "gomory_primitive_boundary_edge_count": 60,
+              "gomory_primitive_boundary_length": "0x1.24e412371b9c4p+0",
+              "gomory_primitive_boundary_definition": "retained component edge with exactly one supported Delaunay triangle and retained degree > 1 at both ends; no boundary expansion",
+              "internal_triangle_area": "0x1.2e098b69aacdep-6",
+              "original_internal_triangle_area": "0x1.2e098b69aacdep-6",
+              "exterior_hull_border_edge_count": 60,
+              "exterior_hull_border_length": "0x1.24e412371b9c4p+0",
+              "area_over_gomory_boundary_length": "0x1.07fe8df42ce19p-6",
+              "shape_score": "0x1.7bc1796f5f56fp+3",
+              "original_gomory_primitive_boundary_length": "0x1.24e412371b9c4p+0",
+              "original_shape_score": "0x1.7bc1796f5f56fp+3",
+              "shape_score_definition": "100 * sqrt(internal_triangle_area) / gomory_primitive_boundary_length",
+              "geometry_space": "UMAP triangulation plane",
+              "original_geometry_space": "standardized original feature space"
+            }
+          },
+          {
+            "component_label": 68,
+            "edge_count": 178,
+            "point_count": 73,
+            "edge_to_point_ratio": "0x1.381c0e070381cp+1",
+            "mean_degree": "0x1.381c0e070381cp+2",
+            "cycle_rank": 106,
+            "cycle_rank_per_point": "0x1.73b9dcee773bap+0",
+            "median_nearest_edge_length": "0x1.2029b68f84ed4p-7",
+            "neighbors_at_or_below_component_median_nearest": {
+              "median": "0x1.0000000000000p+0",
+              "mean": "0x1.dcee773b9dceep-1",
+              "q25": "0x0.0p+0",
+              "q75": "0x1.0000000000000p+1"
+            },
+            "neighbors_within_1p5x_own_nearest": {
+              "median": "0x1.8000000000000p+1",
+              "mean": "0x1.9a4d269349a4dp+1",
+              "q25": "0x1.0000000000000p+1",
+              "q75": "0x1.0000000000000p+2"
+            },
+            "short_neighbour_M2": {
+              "definition": "point-level |mean exp(2i theta)| over retained neighbours within 1.5x that point's shortest original-space retained edge; theta in projection",
+              "median": "0x1.1f82231d25cecp-1",
+              "mean": "0x1.3f59832736b57p-1",
+              "q25": "0x1.50894f51e03d5p-2",
+              "q75": "0x1.0000000000000p+0"
+            },
+            "weighted_short_neighbour_M2": {
+              "definition": "point-level |sum w exp(2i theta)| / sum w over all retained neighbours; w=exp(-(length/(2*own_nearest))^2), length in original space and theta in projection",
+              "median": "0x1.596c2d5bfbea8p-2",
+              "mean": "0x1.c1f6383e823bfp-2",
+              "q25": "0x1.0d4718319a6c2p-2",
+              "q75": "0x1.3e3ab20ed16a8p-1"
+            },
+            "triangle_area_border_length": {
+              "triangle_count": 106,
+              "gomory_primitive_boundary_edge_count": 36,
+              "gomory_primitive_boundary_length": "0x1.88a68f5e842d8p-1",
+              "gomory_primitive_boundary_definition": "retained component edge with exactly one supported Delaunay triangle and retained degree > 1 at both ends; no boundary expansion",
+              "internal_triangle_area": "0x1.1f3ba8f88dcf6p-7",
+              "original_internal_triangle_area": "0x1.1f3ba8f88dcf6p-7",
+              "exterior_hull_border_edge_count": 37,
+              "exterior_hull_border_length": "0x1.8d66b1e989570p-1",
+              "area_over_gomory_boundary_length": "0x1.768a35eb88417p-7",
+              "shape_score": "0x1.86aa8e9f7d4cap+3",
+              "original_gomory_primitive_boundary_length": "0x1.88a68f5e842d8p-1",
+              "original_shape_score": "0x1.86aa8e9f7d4cap+3",
+              "shape_score_definition": "100 * sqrt(internal_triangle_area) / gomory_primitive_boundary_length",
+              "geometry_space": "UMAP triangulation plane",
+              "original_geometry_space": "standardized original feature space"
+            }
+          },
+          {
+            "component_label": 42,
+            "edge_count": 106,
+            "point_count": 44,
+            "edge_to_point_ratio": "0x1.345d1745d1746p+1",
+            "mean_degree": "0x1.345d1745d1746p+2",
+            "cycle_rank": 63,
+            "cycle_rank_per_point": "0x1.6e8ba2e8ba2e9p+0",
+            "median_nearest_edge_length": "0x1.c385fccad4a7ap-8",
+            "neighbors_at_or_below_component_median_nearest": {
+              "median": "0x1.0000000000000p+0",
+              "mean": "0x1.8ba2e8ba2e8bap-1",
+              "q25": "0x0.0p+0",
+              "q75": "0x1.0000000000000p+0"
+            },
+            "neighbors_within_1p5x_own_nearest": {
+              "median": "0x1.c000000000000p+1",
+              "mean": "0x1.cba2e8ba2e8bap+1",
+              "q25": "0x1.8000000000000p+1",
+              "q75": "0x1.0000000000000p+2"
+            },
+            "short_neighbour_M2": {
+              "definition": "point-level |mean exp(2i theta)| over retained neighbours within 1.5x that point's shortest original-space retained edge; theta in projection",
+              "median": "0x1.7341bfffdb664p-1",
+              "mean": "0x1.567dd066c729ap-1",
+              "q25": "0x1.7f0f41e369676p-2",
+              "q75": "0x1.0000000000000p+0"
+            },
+            "weighted_short_neighbour_M2": {
+              "definition": "point-level |sum w exp(2i theta)| / sum w over all retained neighbours; w=exp(-(length/(2*own_nearest))^2), length in original space and theta in projection",
+              "median": "0x1.059573dd679e2p-1",
+              "mean": "0x1.fe26885e8e980p-2",
+              "q25": "0x1.0d4ed20e6c612p-2",
+              "q75": "0x1.4a69c62437f37p-1"
+            },
+            "triangle_area_border_length": {
+              "triangle_count": 63,
+              "gomory_primitive_boundary_edge_count": 23,
+              "gomory_primitive_boundary_length": "0x1.9f6bcb3b4e18bp-2",
+              "gomory_primitive_boundary_definition": "retained component edge with exactly one supported Delaunay triangle and retained degree > 1 at both ends; no boundary expansion",
+              "internal_triangle_area": "0x1.17f2ba60a6e3ep-8",
+              "original_internal_triangle_area": "0x1.17f2ba60a6e3ep-8",
+              "exterior_hull_border_edge_count": 23,
+              "exterior_hull_border_length": "0x1.9f6bcb3b4e18bp-2",
+              "area_over_gomory_boundary_length": "0x1.5908205a50587p-7",
+              "shape_score": "0x1.01c4cc9666990p+4",
+              "original_gomory_primitive_boundary_length": "0x1.9f6bcb3b4e18bp-2",
+              "original_shape_score": "0x1.01c4cc9666990p+4",
+              "shape_score_definition": "100 * sqrt(internal_triangle_area) / gomory_primitive_boundary_length",
+              "geometry_space": "UMAP triangulation plane",
+              "original_geometry_space": "standardized original feature space"
+            }
+          },
+          {
+            "component_label": 44,
+            "edge_count": 85,
+            "point_count": 34,
+            "edge_to_point_ratio": "0x1.4000000000000p+1",
+            "mean_degree": "0x1.4000000000000p+2",
+            "cycle_rank": 52,
+            "cycle_rank_per_point": "0x1.8787878787878p+0",
+            "median_nearest_edge_length": "0x1.cfc5f6a54b884p-8",
+            "neighbors_at_or_below_component_median_nearest": {
+              "median": "0x1.0000000000000p-1",
+              "mean": "0x1.c3c3c3c3c3c3cp-1",
+              "q25": "0x0.0p+0",
+              "q75": "0x1.0000000000000p+1"
+            },
+            "neighbors_within_1p5x_own_nearest": {
+              "median": "0x1.8000000000000p+1",
+              "mean": "0x1.8000000000000p+1",
+              "q25": "0x1.0000000000000p+1",
+              "q75": "0x1.e000000000000p+1"
+            },
+            "short_neighbour_M2": {
+              "definition": "point-level |mean exp(2i theta)| over retained neighbours within 1.5x that point's shortest original-space retained edge; theta in projection",
+              "median": "0x1.7c6ac0a22b216p-1",
+              "mean": "0x1.55262ebb2b23ap-1",
+              "q25": "0x1.d40d4a9b74f7fp-2",
+              "q75": "0x1.0000000000000p+0"
+            },
+            "weighted_short_neighbour_M2": {
+              "definition": "point-level |sum w exp(2i theta)| / sum w over all retained neighbours; w=exp(-(length/(2*own_nearest))^2), length in original space and theta in projection",
+              "median": "0x1.aca50dbb3cd27p-2",
+              "mean": "0x1.be9b4180976c7p-2",
+              "q25": "0x1.300b811174346p-2",
+              "q75": "0x1.1a72f2b7231a0p-1"
+            },
+            "triangle_area_border_length": {
+              "triangle_count": 52,
+              "gomory_primitive_boundary_edge_count": 14,
+              "gomory_primitive_boundary_length": "0x1.6201f6ad93009p-2",
+              "gomory_primitive_boundary_definition": "retained component edge with exactly one supported Delaunay triangle and retained degree > 1 at both ends; no boundary expansion",
+              "internal_triangle_area": "0x1.f4d5eea8e283ap-9",
+              "original_internal_triangle_area": "0x1.f4d5eea8e283ap-9",
+              "exterior_hull_border_edge_count": 14,
+              "exterior_hull_border_length": "0x1.6201f6ad93009p-2",
+              "area_over_gomory_boundary_length": "0x1.6a2dabbebe1e0p-7",
+              "shape_score": "0x1.1e1693aef2ac7p+4",
+              "original_gomory_primitive_boundary_length": "0x1.6201f6ad93009p-2",
+              "original_shape_score": "0x1.1e1693aef2ac7p+4",
+              "shape_score_definition": "100 * sqrt(internal_triangle_area) / gomory_primitive_boundary_length",
+              "geometry_space": "UMAP triangulation plane",
+              "original_geometry_space": "standardized original feature space"
+            }
+          },
+          {
+            "component_label": 46,
+            "edge_count": 71,
+            "point_count": 30,
+            "edge_to_point_ratio": "0x1.2eeeeeeeeeeefp+1",
+            "mean_degree": "0x1.2eeeeeeeeeeefp+2",
+            "cycle_rank": 42,
+            "cycle_rank_per_point": "0x1.6666666666666p+0",
+            "median_nearest_edge_length": "0x1.b9c9eadc127c1p-8",
+            "neighbors_at_or_below_component_median_nearest": {
+              "median": "0x1.0000000000000p+0",
+              "mean": "0x1.5555555555555p-1",
+              "q25": "0x0.0p+0",
+              "q75": "0x1.0000000000000p+0"
+            },
+            "neighbors_within_1p5x_own_nearest": {
+              "median": "0x1.8000000000000p+1",
+              "mean": "0x1.6eeeeeeeeeeefp+1",
+              "q25": "0x1.0000000000000p+1",
+              "q75": "0x1.0000000000000p+2"
+            },
+            "short_neighbour_M2": {
+              "definition": "point-level |mean exp(2i theta)| over retained neighbours within 1.5x that point's shortest original-space retained edge; theta in projection",
+              "median": "0x1.c18469b58b51bp-1",
+              "mean": "0x1.6224aa357a509p-1",
+              "q25": "0x1.5c0f65938a1dep-2",
+              "q75": "0x1.0000000000000p+0"
+            },
+            "weighted_short_neighbour_M2": {
+              "definition": "point-level |sum w exp(2i theta)| / sum w over all retained neighbours; w=exp(-(length/(2*own_nearest))^2), length in original space and theta in projection",
+              "median": "0x1.bb5829fe14d26p-2",
+              "mean": "0x1.fa523133d4e3ep-2",
+              "q25": "0x1.345df789b8207p-2",
+              "q75": "0x1.5450c020f05b7p-1"
+            },
+            "triangle_area_border_length": {
+              "triangle_count": 42,
+              "gomory_primitive_boundary_edge_count": 16,
+              "gomory_primitive_boundary_length": "0x1.f9459626bfeb0p-3",
+              "gomory_primitive_boundary_definition": "retained component edge with exactly one supported Delaunay triangle and retained degree > 1 at both ends; no boundary expansion",
+              "internal_triangle_area": "0x1.110420dd0873ap-9",
+              "original_internal_triangle_area": "0x1.110420dd0873ap-9",
+              "exterior_hull_border_edge_count": 16,
+              "exterior_hull_border_length": "0x1.f9459626bfeb0p-3",
+              "area_over_gomory_boundary_length": "0x1.14a6cf151b3b0p-7",
+              "shape_score": "0x1.27fb2c2be8ec6p+4",
+              "original_gomory_primitive_boundary_length": "0x1.f9459626bfeb0p-3",
+              "original_shape_score": "0x1.27fb2c2be8ec6p+4",
+              "shape_score_definition": "100 * sqrt(internal_triangle_area) / gomory_primitive_boundary_length",
+              "geometry_space": "UMAP triangulation plane",
+              "original_geometry_space": "standardized original feature space"
+            }
+          },
+          {
+            "component_label": 43,
+            "edge_count": 56,
+            "point_count": 26,
+            "edge_to_point_ratio": "0x1.13b13b13b13b1p+1",
+            "mean_degree": "0x1.13b13b13b13b1p+2",
+            "cycle_rank": 31,
+            "cycle_rank_per_point": "0x1.313b13b13b13bp+0",
+            "median_nearest_edge_length": "0x1.b3c3d73d1b600p-8",
+            "neighbors_at_or_below_component_median_nearest": {
+              "median": "0x1.0000000000000p-1",
+              "mean": "0x1.3b13b13b13b14p-1",
+              "q25": "0x0.0p+0",
+              "q75": "0x1.0000000000000p+0"
+            },
+            "neighbors_within_1p5x_own_nearest": {
+              "median": "0x1.8000000000000p+1",
+              "mean": "0x1.6c4ec4ec4ec4fp+1",
+              "q25": "0x1.0000000000000p+1",
+              "q75": "0x1.8000000000000p+1"
+            },
+            "short_neighbour_M2": {
+              "definition": "point-level |mean exp(2i theta)| over retained neighbours within 1.5x that point's shortest original-space retained edge; theta in projection",
+              "median": "0x1.f83640ad9a64ep-1",
+              "mean": "0x1.8dd0a62b83545p-1",
+              "q25": "0x1.19f3265b9e02cp-1",
+              "q75": "0x1.0000000000000p+0"
+            },
+            "weighted_short_neighbour_M2": {
+              "definition": "point-level |sum w exp(2i theta)| / sum w over all retained neighbours; w=exp(-(length/(2*own_nearest))^2), length in original space and theta in projection",
+              "median": "0x1.c8f4121ad0654p-2",
+              "mean": "0x1.06a068f438617p-1",
+              "q25": "0x1.366c35570c2ddp-2",
+              "q75": "0x1.76d2c1f419882p-1"
+            },
+            "triangle_area_border_length": {
+              "triangle_count": 31,
+              "gomory_primitive_boundary_edge_count": 19,
+              "gomory_primitive_boundary_length": "0x1.f7794667f700cp-3",
+              "gomory_primitive_boundary_definition": "retained component edge with exactly one supported Delaunay triangle and retained degree > 1 at both ends; no boundary expansion",
+              "internal_triangle_area": "0x1.798f0f8494b60p-10",
+              "original_internal_triangle_area": "0x1.798f0f8494b5fp-10",
+              "exterior_hull_border_edge_count": 19,
+              "exterior_hull_border_length": "0x1.f7794667f700cp-3",
+              "area_over_gomory_boundary_length": "0x1.7ff3e72448838p-8",
+              "shape_score": "0x1.edff91c45f06dp+3",
+              "original_gomory_primitive_boundary_length": "0x1.f7794667f700cp-3",
+              "original_shape_score": "0x1.edff91c45f06bp+3",
+              "shape_score_definition": "100 * sqrt(internal_triangle_area) / gomory_primitive_boundary_length",
+              "geometry_space": "UMAP triangulation plane",
+              "original_geometry_space": "standardized original feature space"
+            }
+          },
+          {
+            "component_label": 71,
+            "edge_count": 37,
+            "point_count": 19,
+            "edge_to_point_ratio": "0x1.f286bca1af287p+0",
+            "mean_degree": "0x1.f286bca1af287p+1",
+            "cycle_rank": 19,
+            "cycle_rank_per_point": "0x1.0000000000000p+0",
+            "median_nearest_edge_length": "0x1.8b88b11994307p-8",
+            "neighbors_at_or_below_component_median_nearest": {
+              "median": "0x1.0000000000000p+0",
+              "mean": "0x1.0d79435e50d79p-1",
+              "q25": "0x0.0p+0",
+              "q75": "0x1.0000000000000p+0"
+            },
+            "neighbors_within_1p5x_own_nearest": {
+              "median": "0x1.0000000000000p+1",
+              "mean": "0x1.79435e50d7943p+1",
+              "q25": "0x1.0000000000000p+1",
+              "q75": "0x1.2000000000000p+2"
+            },
+            "short_neighbour_M2": {
+              "definition": "point-level |mean exp(2i theta)| over retained neighbours within 1.5x that point's shortest original-space retained edge; theta in projection",
+              "median": "0x1.0000000000000p+0",
+              "mean": "0x1.94ca4b2abd848p-1",
+              "q25": "0x1.f6c3bb75c7eacp-2",
+              "q75": "0x1.0000000000000p+0"
+            },
+            "weighted_short_neighbour_M2": {
+              "definition": "point-level |sum w exp(2i theta)| / sum w over all retained neighbours; w=exp(-(length/(2*own_nearest))^2), length in original space and theta in projection",
+              "median": "0x1.d9f7bdd526484p-2",
+              "mean": "0x1.2a7e63dba1f98p-1",
+              "q25": "0x1.393998dcbb4a8p-2",
+              "q75": "0x1.f7a2a4c10cc92p-1"
+            },
+            "triangle_area_border_length": {
+              "triangle_count": 19,
+              "gomory_primitive_boundary_edge_count": 15,
+              "gomory_primitive_boundary_length": "0x1.99075afaa353cp-3",
+              "gomory_primitive_boundary_definition": "retained component edge with exactly one supported Delaunay triangle and retained degree > 1 at both ends; no boundary expansion",
+              "internal_triangle_area": "0x1.b107c909f2a33p-11",
+              "original_internal_triangle_area": "0x1.b107c909f2a33p-11",
+              "exterior_hull_border_edge_count": 16,
+              "exterior_hull_border_length": "0x1.a563a0836ff54p-3",
+              "area_over_gomory_boundary_length": "0x1.0f05a1d770503p-8",
+              "shape_score": "0x1.cc780d673d7a1p+3",
+              "original_gomory_primitive_boundary_length": "0x1.99075afaa353cp-3",
+              "original_shape_score": "0x1.cc780d673d7a1p+3",
+              "shape_score_definition": "100 * sqrt(internal_triangle_area) / gomory_primitive_boundary_length",
+              "geometry_space": "UMAP triangulation plane",
+              "original_geometry_space": "standardized original feature space"
+            }
+          },
+          {
+            "component_label": 48,
+            "edge_count": 28,
+            "point_count": 13,
+            "edge_to_point_ratio": "0x1.13b13b13b13b1p+1",
+            "mean_degree": "0x1.13b13b13b13b1p+2",
+            "cycle_rank": 16,
+            "cycle_rank_per_point": "0x1.3b13b13b13b14p+0",
+            "median_nearest_edge_length": "0x1.6556277985dd0p-9",
+            "neighbors_at_or_below_component_median_nearest": {
+              "median": "0x1.0000000000000p+0",
+              "mean": "0x1.3b13b13b13b14p-1",
+              "q25": "0x0.0p+0",
+              "q75": "0x1.0000000000000p+0"
+            },
+            "neighbors_within_1p5x_own_nearest": {
+              "median": "0x1.0000000000000p+1",
+              "mean": "0x1.2762762762762p+1",
+              "q25": "0x1.0000000000000p+0",
+              "q75": "0x1.8000000000000p+1"
+            },
+            "short_neighbour_M2": {
+              "definition": "point-level |mean exp(2i theta)| over retained neighbours within 1.5x that point's shortest original-space retained edge; theta in projection",
+              "median": "0x1.fffffffffffffp-1",
+              "mean": "0x1.968eb6f143694p-1",
+              "q25": "0x1.f3347e4092dddp-2",
+              "q75": "0x1.0000000000000p+0"
+            },
+            "weighted_short_neighbour_M2": {
+              "definition": "point-level |sum w exp(2i theta)| / sum w over all retained neighbours; w=exp(-(length/(2*own_nearest))^2), length in original space and theta in projection",
+              "median": "0x1.6243fc7e0f0a0p-1",
+              "mean": "0x1.5a2791b609e54p-1",
+              "q25": "0x1.fac5015fa5215p-2",
+              "q75": "0x1.ee1d72d584621p-1"
+            },
+            "triangle_area_border_length": {
+              "triangle_count": 16,
+              "gomory_primitive_boundary_edge_count": 8,
+              "gomory_primitive_boundary_length": "0x1.cbb405ef7a34ep-4",
+              "gomory_primitive_boundary_definition": "retained component edge with exactly one supported Delaunay triangle and retained degree > 1 at both ends; no boundary expansion",
+              "internal_triangle_area": "0x1.4341a38291afcp-11",
+              "original_internal_triangle_area": "0x1.4341a38291afcp-11",
+              "exterior_hull_border_edge_count": 8,
+              "exterior_hull_border_length": "0x1.cbb405ef7a34ep-4",
+              "area_over_gomory_boundary_length": "0x1.6807dcf168ea1p-8",
+              "shape_score": "0x1.61fd70d25aa8cp+4",
+              "original_gomory_primitive_boundary_length": "0x1.cbb405ef7a34ep-4",
+              "original_shape_score": "0x1.61fd70d25aa8cp+4",
+              "shape_score_definition": "100 * sqrt(internal_triangle_area) / gomory_primitive_boundary_length",
+              "geometry_space": "UMAP triangulation plane",
+              "original_geometry_space": "standardized original feature space"
+            }
+          },
+          {
+            "component_label": 89,
+            "edge_count": 24,
+            "point_count": 12,
+            "edge_to_point_ratio": "0x1.0000000000000p+1",
+            "mean_degree": "0x1.0000000000000p+2",
+            "cycle_rank": 13,
+            "cycle_rank_per_point": "0x1.1555555555555p+0",
+            "median_nearest_edge_length": "0x1.7350785c2ffc3p-8",
+            "neighbors_at_or_below_component_median_nearest": {
+              "median": "0x1.0000000000000p+0",
+              "mean": "0x1.5555555555555p-1",
+              "q25": "0x0.0p+0",
+              "q75": "0x1.0000000000000p+0"
+            },
+            "neighbors_within_1p5x_own_nearest": {
+              "median": "0x1.0000000000000p+1",
+              "mean": "0x1.0000000000000p+1",
+              "q25": "0x1.c000000000000p+0",
+              "q75": "0x1.2000000000000p+1"
+            },
+            "short_neighbour_M2": {
+              "definition": "point-level |mean exp(2i theta)| over retained neighbours within 1.5x that point's shortest original-space retained edge; theta in projection",
+              "median": "0x1.95ac9dbf33f6ap-1",
+              "mean": "0x1.5f13681d6eb33p-1",
+              "q25": "0x1.9f434be7ee9aep-2",
+              "q75": "0x1.0000000000000p+0"
+            },
+            "weighted_short_neighbour_M2": {
+              "definition": "point-level |sum w exp(2i theta)| / sum w over all retained neighbours; w=exp(-(length/(2*own_nearest))^2), length in original space and theta in projection",
+              "median": "0x1.2423a0b5b57b4p-1",
+              "mean": "0x1.0e8bc02c22a91p-1",
+              "q25": "0x1.92a6e515cfd8ep-2",
+              "q75": "0x1.6ddf5761af84fp-1"
+            },
+            "triangle_area_border_length": {
+              "triangle_count": 13,
+              "gomory_primitive_boundary_edge_count": 9,
+              "gomory_primitive_boundary_length": "0x1.267caa6a6b3a1p-3",
+              "gomory_primitive_boundary_definition": "retained component edge with exactly one supported Delaunay triangle and retained degree > 1 at both ends; no boundary expansion",
+              "internal_triangle_area": "0x1.045ebb09e7d80p-10",
+              "original_internal_triangle_area": "0x1.045ebb09e7d80p-10",
+              "exterior_hull_border_edge_count": 9,
+              "exterior_hull_border_length": "0x1.267caa6a6b3a1p-3",
+              "area_over_gomory_boundary_length": "0x1.c4af08a9f89dep-8",
+              "shape_score": "0x1.5eadbf5306263p+4",
+              "original_gomory_primitive_boundary_length": "0x1.267caa6a6b3a1p-3",
+              "original_shape_score": "0x1.5eadbf5306263p+4",
+              "shape_score_definition": "100 * sqrt(internal_triangle_area) / gomory_primitive_boundary_length",
+              "geometry_space": "UMAP triangulation plane",
+              "original_geometry_space": "standardized original feature space"
+            }
+          },
+          {
+            "component_label": 73,
+            "edge_count": 11,
+            "point_count": 7,
+            "edge_to_point_ratio": "0x1.9249249249249p+0",
+            "mean_degree": "0x1.9249249249249p+1",
+            "cycle_rank": 5,
+            "cycle_rank_per_point": "0x1.6db6db6db6db7p-1",
+            "median_nearest_edge_length": "0x1.34a815482f196p-7",
+            "neighbors_at_or_below_component_median_nearest": {
+              "median": "0x1.0000000000000p+0",
+              "mean": "0x1.2492492492492p+0",
+              "q25": "0x1.0000000000000p-1",
+              "q75": "0x1.0000000000000p+1"
+            },
+            "neighbors_within_1p5x_own_nearest": {
+              "median": "0x1.8000000000000p+1",
+              "mean": "0x1.4924924924925p+1",
+              "q25": "0x1.0000000000000p+1",
+              "q75": "0x1.8000000000000p+1"
+            },
+            "short_neighbour_M2": {
+              "definition": "point-level |mean exp(2i theta)| over retained neighbours within 1.5x that point's shortest original-space retained edge; theta in projection",
+              "median": "0x1.fb0575a884143p-1",
+              "mean": "0x1.c2f72a726fd22p-1",
+              "q25": "0x1.a927783c5c556p-1",
+              "q75": "0x1.0000000000000p+0"
+            },
+            "weighted_short_neighbour_M2": {
+              "definition": "point-level |sum w exp(2i theta)| / sum w over all retained neighbours; w=exp(-(length/(2*own_nearest))^2), length in original space and theta in projection",
+              "median": "0x1.67a6b636d2f3bp-1",
+              "mean": "0x1.591142bd1a0aep-1",
+              "q25": "0x1.2146cafdea590p-1",
+              "q75": "0x1.7c8f9b98e7311p-1"
+            },
+            "triangle_area_border_length": {
+              "triangle_count": 5,
+              "gomory_primitive_boundary_edge_count": 5,
+              "gomory_primitive_boundary_length": "0x1.08f84ba90d5b0p-4",
+              "gomory_primitive_boundary_definition": "retained component edge with exactly one supported Delaunay triangle and retained degree > 1 at both ends; no boundary expansion",
+              "internal_triangle_area": "0x1.d6afc376fe098p-13",
+              "original_internal_triangle_area": "0x1.d6afc376fe098p-13",
+              "exterior_hull_border_edge_count": 6,
+              "exterior_hull_border_length": "0x1.37b12cea3154bp-4",
+              "area_over_gomory_boundary_length": "0x1.c6c0ad00a0cc8p-9",
+              "shape_score": "0x1.728a12ba395a7p+4",
+              "original_gomory_primitive_boundary_length": "0x1.08f84ba90d5b0p-4",
+              "original_shape_score": "0x1.728a12ba395a7p+4",
+              "shape_score_definition": "100 * sqrt(internal_triangle_area) / gomory_primitive_boundary_length",
+              "geometry_space": "UMAP triangulation plane",
+              "original_geometry_space": "standardized original feature space"
+            }
+          }
+        ],
+        "largest_components": [
+          {
+            "component_label": 0,
+            "edge_count": 2219,
+            "point_count": 797,
+            "edge_to_point_ratio": "0x1.64605c81c4418p+1",
+            "mean_degree": "0x1.64605c81c4418p+2",
+            "cycle_rank": 1423,
+            "cycle_rank_per_point": "0x1.c912f37918172p+0",
+            "median_nearest_edge_length": "0x1.9eebf037a53cfp-8",
+            "neighbors_at_or_below_component_median_nearest": {
+              "median": "0x1.0000000000000p+0",
+              "mean": "0x1.7b0575e1ce88dp-1",
+              "q25": "0x0.0p+0",
+              "q75": "0x1.0000000000000p+0"
+            },
+            "neighbors_within_1p5x_own_nearest": {
+              "median": "0x1.8000000000000p+1",
+              "mean": "0x1.86e7e8df8eefap+1",
+              "q25": "0x1.0000000000000p+1",
+              "q75": "0x1.0000000000000p+2"
+            },
+            "short_neighbour_M2": {
+              "definition": "point-level |mean exp(2i theta)| over retained neighbours within 1.5x that point's shortest original-space retained edge; theta in projection",
+              "median": "0x1.e8e3c215212e3p-1",
+              "mean": "0x1.7751b1baf92acp-1",
+              "q25": "0x1.b5324c6bc6d4ep-2",
+              "q75": "0x1.0000000000000p+0"
+            },
+            "weighted_short_neighbour_M2": {
+              "definition": "point-level |sum w exp(2i theta)| / sum w over all retained neighbours; w=exp(-(length/(2*own_nearest))^2), length in original space and theta in projection",
+              "median": "0x1.b11e2a379eb3ap-2",
+              "mean": "0x1.e71b8b1ee0855p-2",
+              "q25": "0x1.0ac53c0b3978ep-2",
+              "q75": "0x1.53314cded856ap-1"
+            },
+            "triangle_area_border_length": {
+              "triangle_count": 1419,
+              "gomory_primitive_boundary_edge_count": 177,
+              "gomory_primitive_boundary_length": "0x1.e605fd54fb6c4p+1",
+              "gomory_primitive_boundary_definition": "retained component edge with exactly one supported Delaunay triangle and retained degree > 1 at both ends; no boundary expansion",
+              "internal_triangle_area": "0x1.c5fbdd0384ee2p-4",
+              "original_internal_triangle_area": "0x1.c5fbdd0384ee2p-4",
+              "exterior_hull_border_edge_count": 155,
+              "exterior_hull_border_length": "0x1.9f0a904f6e12ep+1",
+              "area_over_gomory_boundary_length": "0x1.de3f7e2b3a5c7p-6",
+              "shape_score": "0x1.18923629e5bd4p+3",
+              "original_gomory_primitive_boundary_length": "0x1.e605fd54fb6c4p+1",
+              "original_shape_score": "0x1.18923629e5bd4p+3",
+              "shape_score_definition": "100 * sqrt(internal_triangle_area) / gomory_primitive_boundary_length",
+              "geometry_space": "UMAP triangulation plane",
+              "original_geometry_space": "standardized original feature space"
+            }
+          },
+          {
+            "component_label": 40,
+            "edge_count": 1596,
+            "point_count": 590,
+            "edge_to_point_ratio": "0x1.5a403789facb1p+1",
+            "mean_degree": "0x1.5a403789facb1p+2",
+            "cycle_rank": 1007,
+            "cycle_rank_per_point": "0x1.b4ef83098bb72p+0",
+            "median_nearest_edge_length": "0x1.10d97f5a0aa02p-8",
+            "neighbors_at_or_below_component_median_nearest": {
+              "median": "0x1.0000000000000p-1",
+              "mean": "0x1.76e35cdaaf4b8p-1",
+              "q25": "0x0.0p+0",
+              "q75": "0x1.0000000000000p+0"
+            },
+            "neighbors_within_1p5x_own_nearest": {
+              "median": "0x1.8000000000000p+1",
+              "mean": "0x1.736abd2dfe43bp+1",
+              "q25": "0x1.0000000000000p+1",
+              "q75": "0x1.0000000000000p+2"
+            },
+            "short_neighbour_M2": {
+              "definition": "point-level |mean exp(2i theta)| over retained neighbours within 1.5x that point's shortest original-space retained edge; theta in projection",
+              "median": "0x1.e51f2cc9ef261p-1",
+              "mean": "0x1.7d6c5d8a2e8aap-1",
+              "q25": "0x1.dead6d91c7d44p-2",
+              "q75": "0x1.0000000000000p+0"
+            },
+            "weighted_short_neighbour_M2": {
+              "definition": "point-level |sum w exp(2i theta)| / sum w over all retained neighbours; w=exp(-(length/(2*own_nearest))^2), length in original space and theta in projection",
+              "median": "0x1.bbb7565c2277ap-2",
+              "mean": "0x1.ec5813dcc70e0p-2",
+              "q25": "0x1.120d5f3905882p-2",
+              "q75": "0x1.5bd2168f9897ap-1"
+            },
+            "triangle_area_border_length": {
+              "triangle_count": 1000,
+              "gomory_primitive_boundary_edge_count": 180,
+              "gomory_primitive_boundary_length": "0x1.4882814d8a071p+1",
+              "gomory_primitive_boundary_definition": "retained component edge with exactly one supported Delaunay triangle and retained degree > 1 at both ends; no boundary expansion",
+              "internal_triangle_area": "0x1.f71efc65c18bcp-6",
+              "original_internal_triangle_area": "0x1.f71efc65c18bcp-6",
+              "exterior_hull_border_edge_count": 93,
+              "exterior_hull_border_length": "0x1.4e963e6628320p+0",
+              "area_over_gomory_boundary_length": "0x1.88120a4e94011p-7",
+              "shape_score": "0x1.b4fc837e971e7p+2",
+              "original_gomory_primitive_boundary_length": "0x1.4882814d8a071p+1",
+              "original_shape_score": "0x1.b4fc837e971e7p+2",
+              "shape_score_definition": "100 * sqrt(internal_triangle_area) / gomory_primitive_boundary_length",
+              "geometry_space": "UMAP triangulation plane",
+              "original_geometry_space": "standardized original feature space"
+            }
+          },
+          {
+            "component_label": 66,
+            "edge_count": 1285,
+            "point_count": 484,
+            "edge_to_point_ratio": "0x1.53d5af9a723f8p+1",
+            "mean_degree": "0x1.53d5af9a723f8p+2",
+            "cycle_rank": 802,
+            "cycle_rank_per_point": "0x1.a832c6e043b3dp+0",
+            "median_nearest_edge_length": "0x1.f072e27310e25p-8",
+            "neighbors_at_or_below_component_median_nearest": {
+              "median": "0x1.0000000000000p-1",
+              "mean": "0x1.5f34e47ef130bp-1",
+              "q25": "0x0.0p+0",
+              "q75": "0x1.0000000000000p+0"
+            },
+            "neighbors_within_1p5x_own_nearest": {
+              "median": "0x1.8000000000000p+1",
+              "mean": "0x1.61d9ead7cd392p+1",
+              "q25": "0x1.0000000000000p+1",
+              "q75": "0x1.8000000000000p+1"
+            },
+            "short_neighbour_M2": {
+              "definition": "point-level |mean exp(2i theta)| over retained neighbours within 1.5x that point's shortest original-space retained edge; theta in projection",
+              "median": "0x1.f32d603971e0ep-1",
+              "mean": "0x1.7b532837b566cp-1",
+              "q25": "0x1.eb32b0e89a228p-2",
+              "q75": "0x1.0000000000000p+0"
+            },
+            "weighted_short_neighbour_M2": {
+              "definition": "point-level |sum w exp(2i theta)| / sum w over all retained neighbours; w=exp(-(length/(2*own_nearest))^2), length in original space and theta in projection",
+              "median": "0x1.c0f5f61f1b77ap-2",
+              "mean": "0x1.e6b30194775c3p-2",
+              "q25": "0x1.07e172f155acap-2",
+              "q75": "0x1.549834a6d43cep-1"
+            },
+            "triangle_area_border_length": {
+              "triangle_count": 802,
+              "gomory_primitive_boundary_edge_count": 164,
+              "gomory_primitive_boundary_length": "0x1.fd9cc709271e2p+1",
+              "gomory_primitive_boundary_definition": "retained component edge with exactly one supported Delaunay triangle and retained degree > 1 at both ends; no boundary expansion",
+              "internal_triangle_area": "0x1.55edc43b254fap-4",
+              "original_internal_triangle_area": "0x1.55edc43b254f9p-4",
+              "exterior_hull_border_edge_count": 164,
+              "exterior_hull_border_length": "0x1.fd9cc709271e2p+1",
+              "area_over_gomory_boundary_length": "0x1.5787df185d167p-6",
+              "shape_score": "0x1.d072e1426a788p+2",
+              "original_gomory_primitive_boundary_length": "0x1.fd9cc709271e2p+1",
+              "original_shape_score": "0x1.d072e1426a788p+2",
+              "shape_score_definition": "100 * sqrt(internal_triangle_area) / gomory_primitive_boundary_length",
+              "geometry_space": "UMAP triangulation plane",
+              "original_geometry_space": "standardized original feature space"
+            }
+          },
+          {
+            "component_label": 67,
+            "edge_count": 751,
+            "point_count": 291,
+            "edge_to_point_ratio": "0x1.4a56368aff1edp+1",
+            "mean_degree": "0x1.4a56368aff1edp+2",
+            "cycle_rank": 461,
+            "cycle_rank_per_point": "0x1.958da2bfc7b29p+0",
+            "median_nearest_edge_length": "0x1.f60802d8766fcp-8",
+            "neighbors_at_or_below_component_median_nearest": {
+              "median": "0x1.0000000000000p+0",
+              "mean": "0x1.4e4ba80709ad5p-1",
+              "q25": "0x0.0p+0",
+              "q75": "0x1.0000000000000p+0"
+            },
+            "neighbors_within_1p5x_own_nearest": {
+              "median": "0x1.8000000000000p+1",
+              "mean": "0x1.652b1b457f8f6p+1",
+              "q25": "0x1.0000000000000p+1",
+              "q75": "0x1.8000000000000p+1"
+            },
+            "short_neighbour_M2": {
+              "definition": "point-level |mean exp(2i theta)| over retained neighbours within 1.5x that point's shortest original-space retained edge; theta in projection",
+              "median": "0x1.cefbc08d4ae4dp-1",
+              "mean": "0x1.734c256571f73p-1",
+              "q25": "0x1.a3d8ac63ed2c2p-2",
+              "q75": "0x1.0000000000000p+0"
+            },
+            "weighted_short_neighbour_M2": {
+              "definition": "point-level |sum w exp(2i theta)| / sum w over all retained neighbours; w=exp(-(length/(2*own_nearest))^2), length in original space and theta in projection",
+              "median": "0x1.be529a398ece6p-2",
+              "mean": "0x1.f8f25d2c5394bp-2",
+              "q25": "0x1.0ee22b2f857a9p-2",
+              "q75": "0x1.5a07b9f618f68p-1"
+            },
+            "triangle_area_border_length": {
+              "triangle_count": 459,
+              "gomory_primitive_boundary_edge_count": 121,
+              "gomory_primitive_boundary_length": "0x1.4e73efb1cdd23p+1",
+              "gomory_primitive_boundary_definition": "retained component edge with exactly one supported Delaunay triangle and retained degree > 1 at both ends; no boundary expansion",
+              "internal_triangle_area": "0x1.68e25a0370f70p-5",
+              "original_internal_triangle_area": "0x1.68e25a0370f70p-5",
+              "exterior_hull_border_edge_count": 114,
+              "exterior_hull_border_length": "0x1.3356342c6fc46p+1",
+              "area_over_gomory_boundary_length": "0x1.143b363f916d5p-6",
+              "shape_score": "0x1.010c3f8dfd84cp+3",
+              "original_gomory_primitive_boundary_length": "0x1.4e73efb1cdd23p+1",
+              "original_shape_score": "0x1.010c3f8dfd84cp+3",
+              "shape_score_definition": "100 * sqrt(internal_triangle_area) / gomory_primitive_boundary_length",
+              "geometry_space": "UMAP triangulation plane",
+              "original_geometry_space": "standardized original feature space"
+            }
+          },
+          {
+            "component_label": 39,
+            "edge_count": 585,
+            "point_count": 224,
+            "edge_to_point_ratio": "0x1.4e49249249249p+1",
+            "mean_degree": "0x1.4e49249249249p+2",
+            "cycle_rank": 362,
+            "cycle_rank_per_point": "0x1.9db6db6db6db7p+0",
+            "median_nearest_edge_length": "0x1.93ed920ff198ap-8",
+            "neighbors_at_or_below_component_median_nearest": {
+              "median": "0x1.0000000000000p+0",
+              "mean": "0x1.7249249249249p-1",
+              "q25": "0x0.0p+0",
+              "q75": "0x1.0000000000000p+0"
+            },
+            "neighbors_within_1p5x_own_nearest": {
+              "median": "0x1.8000000000000p+1",
+              "mean": "0x1.75b6db6db6db7p+1",
+              "q25": "0x1.0000000000000p+1",
+              "q75": "0x1.0000000000000p+2"
+            },
+            "short_neighbour_M2": {
+              "definition": "point-level |mean exp(2i theta)| over retained neighbours within 1.5x that point's shortest original-space retained edge; theta in projection",
+              "median": "0x1.df532fd1887fcp-1",
+              "mean": "0x1.7cb27cf2a014fp-1",
+              "q25": "0x1.047075a669068p-1",
+              "q75": "0x1.0000000000000p+0"
+            },
+            "weighted_short_neighbour_M2": {
+              "definition": "point-level |sum w exp(2i theta)| / sum w over all retained neighbours; w=exp(-(length/(2*own_nearest))^2), length in original space and theta in projection",
+              "median": "0x1.d45c7bced860ap-2",
+              "mean": "0x1.00c4b51ad580ap-1",
+              "q25": "0x1.37376cbc47721p-2",
+              "q75": "0x1.693c1b70d9872p-1"
+            },
+            "triangle_area_border_length": {
+              "triangle_count": 361,
+              "gomory_primitive_boundary_edge_count": 87,
+              "gomory_primitive_boundary_length": "0x1.d4735a0d0f460p+0",
+              "gomory_primitive_boundary_definition": "retained component edge with exactly one supported Delaunay triangle and retained degree > 1 at both ends; no boundary expansion",
+              "internal_triangle_area": "0x1.8fc3950051630p-6",
+              "original_internal_triangle_area": "0x1.8fc3950051630p-6",
+              "exterior_hull_border_edge_count": 83,
+              "exterior_hull_border_length": "0x1.bb956bf63f8f9p+0",
+              "area_over_gomory_boundary_length": "0x1.b4ed8f17d2660p-7",
+              "shape_score": "0x1.11291b6e23bbep+3",
+              "original_gomory_primitive_boundary_length": "0x1.d4735a0d0f460p+0",
+              "original_shape_score": "0x1.11291b6e23bbep+3",
+              "shape_score_definition": "100 * sqrt(internal_triangle_area) / gomory_primitive_boundary_length",
+              "geometry_space": "UMAP triangulation plane",
+              "original_geometry_space": "standardized original feature space"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "stage": "_candidate_vertex_cut_mask",
+      "seconds": 1.0253681019999021,
+      "output": [
+        {
+          "dtype": "bool",
+          "shape": [
+            10780
+          ],
+          "sha256": "83819b52625cde162aac27c98e5438b6c9fad48cfbaae16a65033916a027f8de"
+        },
+        {
+          "enabled": true,
+          "mode": "points",
+          "max_cut_points": 4,
+          "min_component_points": 10,
+          "min_partition_fraction": "0x1.999999999999ap-3",
+          "candidate_count": 10,
+          "centrality_samples": 16,
+          "component_count": 52,
+          "cut_component_count": 4,
+          "pruned_edge_count": 54,
+          "largest_components": [
+            {
+              "component_label": 0,
+              "point_count": 797,
+              "edge_count": 2219,
+              "minimum_side_points": 160,
+              "eligible": false,
+              "candidate_point_count": 0,
+              "tested_subset_count": 0,
+              "accepted_cut_points": [],
+              "pruned_edge_count": 0
+            },
+            {
+              "component_label": 40,
+              "point_count": 590,
+              "edge_count": 1596,
+              "minimum_side_points": 118,
+              "eligible": false,
+              "candidate_point_count": 0,
+              "tested_subset_count": 0,
+              "accepted_cut_points": [],
+              "pruned_edge_count": 0
+            },
+            {
+              "component_label": 66,
+              "point_count": 484,
+              "edge_count": 1285,
+              "minimum_side_points": 97,
+              "eligible": false,
+              "candidate_point_count": 0,
+              "tested_subset_count": 0,
+              "accepted_cut_points": [],
+              "pruned_edge_count": 0
+            },
+            {
+              "component_label": 67,
+              "point_count": 291,
+              "edge_count": 751,
+              "minimum_side_points": 59,
+              "eligible": false,
+              "candidate_point_count": 0,
+              "tested_subset_count": 0,
+              "accepted_cut_points": [],
+              "pruned_edge_count": 0
+            },
+            {
+              "component_label": 39,
+              "point_count": 224,
+              "edge_count": 585,
+              "minimum_side_points": 45,
+              "eligible": false,
+              "candidate_point_count": 0,
+              "tested_subset_count": 0,
+              "accepted_cut_points": [],
+              "pruned_edge_count": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "stage": "_assign_anomalies_cost_gate",
+      "seconds": 0.07864189699989765,
+      "output": [
+        {
+          "dtype": "int64",
+          "shape": [
+            3600
+          ],
+          "sha256": "46f2aea4a0fbe257e5a21c22a112725e1bbb3cfcb08e90c6498aa281d096beab"
+        },
+        {
+          "mode": "original-space cost-gate density Dijkstra",
+          "penalty_power": "0x1.0000000000000p-1",
+          "reach": "0x1.e000000000000p+3",
+          "density_power": "0x1.0000000000000p-1",
+          "density_clip": false,
+          "n_anomalies_in": 187,
+          "n_anomalies_out": 5,
+          "n_claims": 182,
+          "grown_mask": {
+            "dtype": "bool",
+            "shape": [
+              10780
+            ],
+            "sha256": "074189657791d9614190eaf51b43bf47a867b31a9643cbc34617b2e301437f57"
+          }
+        }
+      ]
+    }
+  ],
+  "source_sha256": {
+    "deltric.py": "960b582176c73131dcb5ce8bebb34ad738e1970488db795e83e10f1a2a61d6f9",
+    "hdbscan_comparison.py": "5eef980395f5662c9fb030a70bc91c02b1b5872e3c143cbf87ee3aa7d34de47e",
+    "plot_seed_component_metrics.py": "e21f9a84fb1e5b988468a25a0fe137211c13ae43004d2b8d4e5015bb68852925",
+    "plot_seed_component_recomputed_growth.py": "8f7cd319da0382138d291ff706405997b8134b2581c280bb6afade93b420b06d",
+    "review_datasets_tmp.py": "eec742c5df2365cb24ae41c79d9433e638e2bb50c4e4996951ffe65f6bd2ed6e",
+    "utils_component_growth.py": "7a7dede84091324110962304e63eed06118f99f8b502836c27f70836ba6e2fb7",
+    "utils_pruning.py": "5c50ce05d9bfe263a21866f4cc34c5101b4c6eb710b6b779d8d96419372b4959"
+  }
+}

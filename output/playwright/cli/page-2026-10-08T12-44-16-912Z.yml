@@ -1,0 +1,326 @@
+- generic [active] [ref=e1]:
+  - banner [ref=e2]:
+    - button "Toggle datasets" [ref=e3] [cursor=pointer]: ☰
+    - link "DelTriC Lab home" [ref=e4] [cursor=pointer]:
+      - /url: /
+      - generic [ref=e12]: DelTriC / Reassignment lab
+    - generic [ref=e13]:
+      - button "How to explore" [ref=e14] [cursor=pointer]
+      - button "Export evidence ↗" [ref=e15] [cursor=pointer]
+      - button "Toggle inspector" [ref=e16] [cursor=pointer]: ◫
+  - main [ref=e17]:
+    - complementary [ref=e18]:
+      - generic [ref=e19]:
+        - generic [ref=e20]: YOUR DATA
+        - heading "Datasets 21 ready" [level=2] [ref=e21]
+      - generic [ref=e22]:
+        - generic [ref=e23]: ⌕
+        - searchbox "Find a dataset" [ref=e24]
+      - generic [ref=e25]:
+        - combobox "Dataset filter" [ref=e26]:
+          - option "Recorded cases" [selected]
+          - option "Gaia"
+          - option "All development data"
+          - option "F1 regressions"
+        - combobox "Dataset sorting" [ref=e27]:
+          - option "Gaia first" [selected]
+          - option "Worst Δ F1"
+          - option "Name"
+          - option "Smallest"
+      - generic [ref=e28]:
+        - button "ASTRONOMY ● Gaia · ic 2391 293 pts · 7D Δ F1 +0.000" [ref=e29] [cursor=pointer]:
+          - generic [ref=e30]:
+            - generic [ref=e31]: ASTRONOMY
+            - generic [ref=e32]: ●
+          - generic [ref=e33]: Gaia · ic 2391
+          - generic [ref=e34]:
+            - generic [ref=e35]: 293 pts · 7D
+            - generic [ref=e36]: Δ F1 +0.000
+        - button "ASTRONOMY ● Gaia · melotte 22 1,127 pts · 7D Δ F1 -0.131" [ref=e37] [cursor=pointer]:
+          - generic [ref=e38]:
+            - generic [ref=e39]: ASTRONOMY
+            - generic [ref=e40]: ●
+          - generic [ref=e41]: Gaia · melotte 22
+          - generic [ref=e42]:
+            - generic [ref=e43]: 1,127 pts · 7D
+            - generic [ref=e44]: Δ F1 -0.131
+        - button "ASTRONOMY ● Gaia · ngc 2516 1,834 pts · 7D Δ F1 -0.373" [ref=e45] [cursor=pointer]:
+          - generic [ref=e46]:
+            - generic [ref=e47]: ASTRONOMY
+            - generic [ref=e48]: ●
+          - generic [ref=e49]: Gaia · ngc 2516
+          - generic [ref=e50]:
+            - generic [ref=e51]: 1,834 pts · 7D
+            - generic [ref=e52]: Δ F1 -0.373
+        - button "ASTRONOMY ● Gaia · ngc 2632 881 pts · 7D Δ F1 -0.477" [ref=e53] [cursor=pointer]:
+          - generic [ref=e54]:
+            - generic [ref=e55]: ASTRONOMY
+            - generic [ref=e56]: ●
+          - generic [ref=e57]: Gaia · ngc 2632
+          - generic [ref=e58]:
+            - generic [ref=e59]: 881 pts · 7D
+            - generic [ref=e60]: Δ F1 -0.477
+        - button "ASTRONOMY ● Gaia · ngc 6705 1,338 pts · 7D Δ F1 -0.015" [ref=e61] [cursor=pointer]:
+          - generic [ref=e62]:
+            - generic [ref=e63]: ASTRONOMY
+            - generic [ref=e64]: ●
+          - generic [ref=e65]: Gaia · ngc 6705
+          - generic [ref=e66]:
+            - generic [ref=e67]: 1,338 pts · 7D
+            - generic [ref=e68]: Δ F1 -0.015
+        - button "ASTRONOMY ● Gaia · vela puppis 20,000 pts · 5D Δ F1 -0.166" [ref=e69] [cursor=pointer]:
+          - generic [ref=e70]:
+            - generic [ref=e71]: ASTRONOMY
+            - generic [ref=e72]: ●
+          - generic [ref=e73]: Gaia · vela puppis
+          - generic [ref=e74]:
+            - generic [ref=e75]: 20,000 pts · 5D
+            - generic [ref=e76]: Δ F1 -0.166
+        - button "DEVELOPMENT DATA ● 11 v2 moons 2d 2500 anom10 2,778 pts · 2D Δ F1 +0.130" [ref=e77] [cursor=pointer]:
+          - generic [ref=e78]:
+            - generic [ref=e79]: DEVELOPMENT DATA
+            - generic [ref=e80]: ●
+          - generic [ref=e81]: 11 v2 moons 2d 2500 anom10
+          - generic [ref=e82]:
+            - generic [ref=e83]: 2,778 pts · 2D
+            - generic [ref=e84]: Δ F1 +0.130
+        - button "ANOMALY BENCHMARK ● adbench speech 3,686 pts · 400D Δ F1 +0.000" [ref=e85] [cursor=pointer]:
+          - generic [ref=e86]:
+            - generic [ref=e87]: ANOMALY BENCHMARK
+            - generic [ref=e88]: ●
+          - generic [ref=e89]: adbench speech
+          - generic [ref=e90]:
+            - generic [ref=e91]: 3,686 pts · 400D
+            - generic [ref=e92]: Δ F1 +0.000
+        - button "DEVELOPMENT DATA ● blobs informative subspace d100 n500 anom10 556 pts · 100D Δ F1 -0.784" [ref=e93] [cursor=pointer]:
+          - generic [ref=e94]:
+            - generic [ref=e95]: DEVELOPMENT DATA
+            - generic [ref=e96]: ●
+          - generic [ref=e97]: blobs informative subspace d100 n500 anom10
+          - generic [ref=e98]:
+            - generic [ref=e99]: 556 pts · 100D
+            - generic [ref=e100]: Δ F1 -0.784
+        - button "DEVELOPMENT DATA ● blobs informative subspace d50 n500 anom10 556 pts · 50D Δ F1 -0.804" [ref=e101] [cursor=pointer]:
+          - generic [ref=e102]:
+            - generic [ref=e103]: DEVELOPMENT DATA
+            - generic [ref=e104]: ●
+          - generic [ref=e105]: blobs informative subspace d50 n500 anom10
+          - generic [ref=e106]:
+            - generic [ref=e107]: 556 pts · 50D
+            - generic [ref=e108]: Δ F1 -0.804
+        - button "DEVELOPMENT DATA ● blobs meeples d5 n2000 2,000 pts · 5D Δ F1 -0.112" [ref=e109] [cursor=pointer]:
+          - generic [ref=e110]:
+            - generic [ref=e111]: DEVELOPMENT DATA
+            - generic [ref=e112]: ●
+          - generic [ref=e113]: blobs meeples d5 n2000
+          - generic [ref=e114]:
+            - generic [ref=e115]: 2,000 pts · 5D
+            - generic [ref=e116]: Δ F1 -0.112
+        - button "DEVELOPMENT DATA ● blobs meeples d5 n500 500 pts · 5D Δ F1 -0.071" [ref=e117] [cursor=pointer]:
+          - generic [ref=e118]:
+            - generic [ref=e119]: DEVELOPMENT DATA
+            - generic [ref=e120]: ●
+          - generic [ref=e121]: blobs meeples d5 n500
+          - generic [ref=e122]:
+            - generic [ref=e123]: 500 pts · 5D
+            - generic [ref=e124]: Δ F1 -0.071
+        - button "DEVELOPMENT DATA ● blobs meeples d50 n500 500 pts · 50D Δ F1 +0.000" [ref=e125] [cursor=pointer]:
+          - generic [ref=e126]:
+            - generic [ref=e127]: DEVELOPMENT DATA
+            - generic [ref=e128]: ●
+          - generic [ref=e129]: blobs meeples d50 n500
+          - generic [ref=e130]:
+            - generic [ref=e131]: 500 pts · 50D
+            - generic [ref=e132]: Δ F1 +0.000
+        - button "DEVELOPMENT DATA ● blobs varied density d2 n2000 anom10 2,222 pts · 2D Δ F1 +0.205" [ref=e133] [cursor=pointer]:
+          - generic [ref=e134]:
+            - generic [ref=e135]: DEVELOPMENT DATA
+            - generic [ref=e136]: ●
+          - generic [ref=e137]: blobs varied density d2 n2000 anom10
+          - generic [ref=e138]:
+            - generic [ref=e139]: 2,222 pts · 2D
+            - generic [ref=e140]: Δ F1 +0.205
+        - button "DEVELOPMENT DATA ● blobs with noise d2 n500 500 pts · 2D Δ F1 +0.000" [ref=e141] [cursor=pointer]:
+          - generic [ref=e142]:
+            - generic [ref=e143]: DEVELOPMENT DATA
+            - generic [ref=e144]: ●
+          - generic [ref=e145]: blobs with noise d2 n500
+          - generic [ref=e146]:
+            - generic [ref=e147]: 500 pts · 2D
+            - generic [ref=e148]: Δ F1 +0.000
+        - button "DEVELOPMENT DATA ● nested spheres d2 n2000 2,000 pts · 2D Δ F1 —" [ref=e149] [cursor=pointer]:
+          - generic [ref=e150]:
+            - generic [ref=e151]: DEVELOPMENT DATA
+            - generic [ref=e152]: ●
+          - generic [ref=e153]: nested spheres d2 n2000
+          - generic [ref=e154]:
+            - generic [ref=e155]: 2,000 pts · 2D
+            - generic [ref=e156]: Δ F1 —
+        - button "DEVELOPMENT DATA ● nested spheres d5 n2000 2,000 pts · 5D Δ F1 —" [ref=e157] [cursor=pointer]:
+          - generic [ref=e158]:
+            - generic [ref=e159]: DEVELOPMENT DATA
+            - generic [ref=e160]: ●
+          - generic [ref=e161]: nested spheres d5 n2000
+          - generic [ref=e162]:
+            - generic [ref=e163]: 2,000 pts · 5D
+            - generic [ref=e164]: Δ F1 —
+        - button "DEVELOPMENT DATA ● other/square 1,000 pts · 2D Δ F1 —" [ref=e165] [cursor=pointer]:
+          - generic [ref=e166]:
+            - generic [ref=e167]: DEVELOPMENT DATA
+            - generic [ref=e168]: ●
+          - generic [ref=e169]: other/square
+          - generic [ref=e170]:
+            - generic [ref=e171]: 1,000 pts · 2D
+            - generic [ref=e172]: Δ F1 —
+        - button "ANOMALY BENCHMARK ● adbench waveform 3,443 pts · 21D Δ F1 -0.017" [ref=e173] [cursor=pointer]:
+          - generic [ref=e174]:
+            - generic [ref=e175]: ANOMALY BENCHMARK
+            - generic [ref=e176]: ●
+          - generic [ref=e177]: adbench waveform
+          - generic [ref=e178]:
+            - generic [ref=e179]: 3,443 pts · 21D
+            - generic [ref=e180]: Δ F1 -0.017
+        - button "TEXT EMBEDDINGS ● text support tickets qwen3emb06b 800 pts · 1024D Δ F1 -0.585" [ref=e181] [cursor=pointer]:
+          - generic [ref=e182]:
+            - generic [ref=e183]: TEXT EMBEDDINGS
+            - generic [ref=e184]: ●
+          - generic [ref=e185]: text support tickets qwen3emb06b
+          - generic [ref=e186]:
+            - generic [ref=e187]: 800 pts · 1024D
+            - generic [ref=e188]: Δ F1 -0.585
+        - button "DEVELOPMENT DATA ● varied 2d 5c 2,500 pts · 2D Δ F1 —" [ref=e189] [cursor=pointer]:
+          - generic [ref=e190]:
+            - generic [ref=e191]: DEVELOPMENT DATA
+            - generic [ref=e192]: ●
+          - generic [ref=e193]: varied 2d 5c
+          - generic [ref=e194]:
+            - generic [ref=e195]: 2,500 pts · 2D
+            - generic [ref=e196]: Δ F1 —
+      - generic [ref=e199]:
+        - text: Everything stays on your laptop.
+        - generic [ref=e200]: Cases · experiments · notes · views
+    - generic [ref=e201]:
+      - generic [ref=e202]:
+        - generic [ref=e203]:
+          - generic [ref=e204]: ANOMALY REASSIGNMENT / INVESTIGATE
+          - heading "Gaia · ngc 2632" [level=1] [ref=e205]
+          - generic [ref=e206]: Follow the evidence, one claim at a time. · loading evidence…
+        - button "↻ Record fresh case" [disabled] [ref=e207]
+      - generic [ref=e208]:
+        - button "Explore" [disabled] [ref=e209]
+        - button "Cost anatomy" [disabled] [ref=e210]
+        - button "Experiments 0" [disabled] [ref=e211]
+        - button "Notebook 0" [disabled] [ref=e212]
+        - generic [ref=e213]: Recorded default
+      - generic:
+        - generic:
+          - generic:
+            - generic: View
+            - combobox "View" [disabled]:
+              - option "Graph projection" [selected]
+              - option "PCA"
+          - generic:
+            - button "▣ Single" [disabled]
+            - button "◫ Split" [disabled]
+          - generic:
+            - checkbox "Linked views" [checked] [disabled]
+            - text: Linked views
+          - button "−" [disabled]
+          - button "+" [disabled]
+          - button "Fit all" [disabled]
+          - button "Focus selection" [disabled]
+          - button "⛶ Focus mode" [disabled]
+          - button "↓ PNG" [disabled]
+        - generic:
+          - generic: LAYERS
+          - generic:
+            - checkbox "Graph edges" [disabled]
+            - text: Graph edges
+          - generic:
+            - checkbox "Claim paths" [disabled]
+            - text: Claim paths
+          - generic:
+            - checkbox "Frontier" [checked] [disabled]
+            - text: Frontier
+          - generic:
+            - checkbox "Changed points" [checked] [disabled]
+            - text: Changed points
+          - generic:
+            - checkbox "Selected path" [checked] [disabled]
+            - text: Selected path
+          - combobox "Point filter" [disabled]:
+            - option "All points" [selected]
+            - option "True anomalies"
+            - option "Absorbed anomalies"
+            - option "Unassigned now"
+            - option "Claimed so far"
+            - option "True normals"
+        - generic:
+          - generic:
+            - text: Inspect a source cluster
+            - combobox "Source cluster focus" [disabled]:
+              - option "All source clusters" [selected]
+        - generic:
+          - generic:
+            - generic:
+              - combobox "Left plot labels" [disabled]:
+                - option "Current frame" [selected]
+                - option "Before reassignment"
+                - option "Ground truth"
+                - option "Recorded default"
+                - option "Active run final"
+              - combobox "Left plot coloring" [disabled]:
+                - option "Cluster colors" [selected]
+                - option "Anomaly outcomes"
+                - option "Truth colors"
+            - generic "Interactive point cloud. Scroll to zoom; drag to pan; click a point to inspect; shift-drag to select a region."
+            - generic: Scroll to zoom · drag to pan · click to inspect · shift-drag to select
+            - generic: Graph topology projection · costs in original standardized features
+        - generic:
+          - generic: Unassigned
+          - generic: Normal claimed
+          - generic:
+            - generic: ×
+            - text: Anomaly absorbed
+          - generic: Eligible frontier
+        - generic:
+          - generic:
+            - generic:
+              - generic: REPLAY
+              - strong: No case loaded
+            - generic:
+              - combobox "Replay scope" [disabled]:
+                - option "Reassignment" [selected]
+                - option "Full pipeline"
+              - button "First harm ↗" [disabled]
+              - combobox "Playback speed" [disabled]:
+                - option "1 claim / step"
+                - option "5 claims / step" [selected]
+                - option "20 claims / step"
+                - option "100 claims / step"
+          - generic:
+            - button "|◀" [disabled]
+            - button "‹" [disabled]
+            - button "Play replay" [disabled]: ▶
+            - button "›" [disabled]
+            - slider "Replay timeline" [disabled]: "0"
+            - button "▶|" [disabled]
+          - generic:
+            - generic "Quality across claim order"
+            - generic: Quality over claims · ARI lines sampled · cards exact at visible frame
+      - generic [ref=e214]:
+        - generic [ref=e215]: Opening gaia_ngc_2632…
+        - generic [ref=e216]: Workspace saved locally
+    - complementary [ref=e217]:
+      - generic [ref=e218]:
+        - generic [ref=e219]: FOLLOW THE EVIDENCE
+        - heading "Point inspector" [level=2] [ref=e220]
+        - generic [ref=e221]:
+          - spinbutton "Point ID" [ref=e222]
+          - button "Find →" [ref=e223] [cursor=pointer]
+      - generic [ref=e225]:
+        - generic [ref=e226]: ◎
+        - heading "Start with a point" [level=3] [ref=e227]
+        - paragraph [ref=e228]: Click an absorbed anomaly, an unassigned point, or any place that makes you curious.
+        - paragraph [ref=e229]: Its winning path, hop costs, and competing proposals will appear here.
+        - button "Inspect first absorbed anomaly →" [ref=e230] [cursor=pointer]
