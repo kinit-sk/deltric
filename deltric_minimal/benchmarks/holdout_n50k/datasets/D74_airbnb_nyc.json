@@ -1,0 +1,47 @@
+{
+  "name": "D74_airbnb_nyc",
+  "split": "holdout",
+  "source_split_master": "holdout",
+  "path": "/mnt/home/maseke423/data_hunt/built/holdout/D74_airbnb_nyc.npz",
+  "n": 29918,
+  "d": 12,
+  "k_clusters": 4,
+  "clusters": [
+    "Entire home/apt",
+    "Private room",
+    "Hotel room",
+    "Shared room"
+  ],
+  "n_anomaly": 99,
+  "contamination": 0.0033090447222407916,
+  "label_encoding": {
+    "y": "-1 anomaly, 0..k-1 cluster (ordered by size)",
+    "source_y": "original label"
+  },
+  "preprocessing": "Published/derived features, no scaling; evaluator standardizes per dataset.",
+  "npz_sha256": "7c885c3a130c906fd7523b68cbcbaba87282a4d26f059707a612aec7e81b192a",
+  "source": "Inside Airbnb NYC listings 2026-09-14 (https://data.insideairbnb.com/united-states/ny/new-york-city/2026-09-14/visualisations/listings.csv)",
+  "license": "CC BY 4.0",
+  "recipe": "All listings. Labels: room_type (k=4). Price is NOT a feature.",
+  "features": [
+    "latitude",
+    "longitude",
+    "minimum_nights",
+    "number_of_reviews",
+    "reviews_per_month",
+    "calculated_host_listings_count",
+    "availability_365",
+    "number_of_reviews_ltm",
+    "days_since_last_review",
+    "neighbourhood_group_code",
+    "neighbourhood_code",
+    "license_present"
+  ],
+  "anomaly_origin": "-1 = price >= 3075 USD (p99.5): luxury or mispriced listings.",
+  "caveats": [
+    "neighbourhood/neighbourhood_group coded as ordinal category codes (alphabetical).",
+    "days_since_last_review filled with 99999 when no reviews.",
+    "Anomaly rows keep their room_type as source_y but are assigned -1."
+  ],
+  "source_sha256": "ed899342b4183c259d1e780d78655a9e01f1f00706bc0abf70bb2188caad2f29"
+}

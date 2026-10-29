@@ -1,0 +1,29 @@
+{
+  "id": "D13",
+  "slug": "pima_diabetes",
+  "split": "holdout",
+  "master_split": "holdout",
+  "n": 768,
+  "d": 8,
+  "k": 1,
+  "anomaly_count": 268,
+  "anomaly_rate": 0.34896,
+  "cluster_sizes": [
+    500
+  ],
+  "construction_recipe": "ODDS/ADBench Pima 768 x 8; y==1 (diabetes positive, 268) -> -1; negatives -> cluster 0.",
+  "anomaly_origin": "natural",
+  "caveats": [
+    "Zeros in glucose/bp/skin/insulin/bmi are missing-value sentinels; kept as published, not imputed. Treat as missing for geometry."
+  ],
+  "source_urls": [
+    "https://raw.githubusercontent.com/Minqi824/ADBench/main/adbench/datasets/Classical/29_Pima.npz"
+  ],
+  "raw_sha256": {
+    "29_Pima.npz": "215454bb263a2f040945c9ea7bd7f06f1e89a61a3143bdb6f196e3887e801a7d"
+  },
+  "npz_sha256": "b67a9325323abf28a10833aeaf301c32e47e1904c2065447a2125892aa0bbef5",
+  "npz_file": "D13_pima_diabetes.npz",
+  "seed": 42,
+  "format": "X float64 (n,d); y int64 (-1 anomaly, 0..k-1 clusters by size); source_y original label"
+}

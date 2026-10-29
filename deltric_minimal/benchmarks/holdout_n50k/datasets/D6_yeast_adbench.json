@@ -1,0 +1,38 @@
+{
+  "id": "D6",
+  "slug": "yeast_adbench",
+  "split": "holdout",
+  "master_split": "holdout",
+  "n": 1484,
+  "d": 8,
+  "k": 8,
+  "anomaly_count": 507,
+  "anomaly_rate": 0.34164,
+  "cluster_sizes": [
+    429,
+    244,
+    163,
+    51,
+    35,
+    30,
+    20,
+    5
+  ],
+  "construction_recipe": "ADBench 47_yeast.npz X (standardized) with UCI 110 labels (row-aligned; verified == ADBench y). Anomaly = CYT+ME1 (507). 8 remaining sites are clusters.",
+  "anomaly_origin": "constructed (class grouping)",
+  "caveats": [
+    "The majority class CYT is the anomaly; semantically weak."
+  ],
+  "source_urls": [
+    "https://archive.ics.uci.edu/static/public/110/yeast.zip",
+    "https://raw.githubusercontent.com/Minqi824/ADBench/main/adbench/datasets/Classical/47_yeast.npz"
+  ],
+  "raw_sha256": {
+    "47_yeast.npz": "bbb15c873d78a4f6a589f46d0f75814595e2282d2ae7ce7779c750f276c3770d",
+    "yeast_uci110.zip": "8fe9a4490edfa67532f1dee7ec11f1804437ad43f9f8b7536e32d5be8bce0bb5"
+  },
+  "npz_sha256": "3c280cfcd6432fc769fd694aecd3734731e70d90ab62b7048201c5a69c07c099",
+  "npz_file": "D6_yeast_adbench.npz",
+  "seed": 42,
+  "format": "X float64 (n,d); y int64 (-1 anomaly, 0..k-1 clusters by size); source_y original label"
+}

@@ -1,0 +1,53 @@
+{
+  "name": "D58_dbpedia14",
+  "split": "holdout",
+  "path": "/mnt/home/maseke423/data_hunt/built/holdout/D58_dbpedia14.npz",
+  "n": 630000,
+  "d": 768,
+  "k_clusters": 12,
+  "clusters": [
+    "Album",
+    "Artist",
+    "Athlete",
+    "Building",
+    "Company",
+    "EducationalInstitution",
+    "Film",
+    "MeanOfTransportation",
+    "NaturalPlace",
+    "OfficeHolder",
+    "Plant",
+    "Village"
+  ],
+  "anomaly_classes": [
+    "Animal",
+    "WrittenWork"
+  ],
+  "n_anomaly": 90000,
+  "contamination": 0.14285714285714285,
+  "duplicate_feature_rows": 3,
+  "label_encoding": {
+    "y": "-1 anomaly, 0..k-1 cluster (ordered by size)",
+    "source_y": "original class label"
+  },
+  "preprocessing": "Published features, no scaling; evaluator standardizes per dataset.",
+  "built_on": "2026-10-08",
+  "builder": "~/data_hunt/scripts/worker_d54_61/build.py",
+  "source_url": "https://huggingface.co/datasets/fancyzhx/dbpedia_14 (train + test parquet, 560k + 70k)",
+  "source_license": "CC-BY-SA 3.0 (+ GFDL) per DBpedia-14 card (Zhang et al. 2015); unverified on HF card, verify before redistribution",
+  "documentation": "https://huggingface.co/datasets/fancyzhx/dbpedia_14",
+  "features": "all-mpnet-base-v2 embeddings (768-d) of title + '. ' + content, computed locally on perun (GPU)",
+  "construction": "All 630,000 docs (train 560k + test 70k; 14 classes). Constructed anomaly: two classes held out as -1 (Animal, WrittenWork; 14.3%); remaining 12 classes are clusters ordered by size (balanced; ties broken by label name).",
+  "anomaly_origin": "constructed: held-out ontology classes Animal and WrittenWork",
+  "embedding_model": "sentence-transformers/all-mpnet-base-v2",
+  "embedding_max_seq_length": 384,
+  "notes": [
+    "Holding out 2 of 14 classes (14.3%, top of the 7-14% range) is a fixed choice, not randomized.",
+    "Scale stress test (n=630k); npz is large (~3.9 GB float64)."
+  ],
+  "sha256": "b92273fdc1f238af62211e9eed8ae5a21b292ea9ec79a4371fa263caaee74cbb",
+  "source_sha256": {
+    "train-00000-of-00001.parquet": "0640e4664a99cc94c47db1d7b2e01c14455d5bbecb8183ad1f93bde59f3f28ee",
+    "test-00000-of-00001.parquet": "05fed41640e97f93ffd442757f6a84170348cf0c7500ecbda9e95ddcd928c631"
+  }
+}

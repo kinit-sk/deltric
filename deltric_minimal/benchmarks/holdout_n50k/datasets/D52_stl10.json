@@ -1,0 +1,48 @@
+{
+  "id": "D52",
+  "name": "D52_stl10",
+  "split": "holdout",
+  "split_source": "master table of DATASET_HUNT_2026-10-08.md",
+  "path": "/mnt/home/maseke423/data_hunt/built/holdout/D52_stl10.npz",
+  "n": 13000,
+  "d": 27648,
+  "dtype": "float64",
+  "k_clusters": 9,
+  "clusters": [
+    "airplane",
+    "bird",
+    "car",
+    "cat",
+    "deer",
+    "dog",
+    "horse",
+    "monkey",
+    "truck"
+  ],
+  "anomaly_classes": [
+    "ship"
+  ],
+  "n_anomaly": 1300,
+  "contamination": 0.1,
+  "duplicate_feature_rows": 0,
+  "label_encoding": {
+    "y": "-1 anomaly, 0..k-1 cluster (ordered by size)",
+    "source_y": "original class label"
+  },
+  "sha256": "70900df6b9526643aa986f06a29b6e70edc66da38d37e93407a8c25c01bba0e1",
+  "source_sha256": {
+    "stl10_binary.tar.gz": "f31fd99273a1acb8609c8db427cebb1de3f71de77758cdc0e22956e1289b9866"
+  },
+  "built": "2026-10-08",
+  "builder": "~/data_hunt/scripts/worker_d45_53/build_d45_53.py",
+  "source": [
+    "https://ai.stanford.edu/~acoates/stl10/stl10_binary.tar.gz"
+  ],
+  "documentation": "https://cs.stanford.edu/~acoates/stl10/",
+  "citation": "Coates, Lee, Ng (2011), An Analysis of Single-Layer Networks in Unsupervised Feature Learning",
+  "license": "unverified (Stanford STL-10 page)",
+  "features": "96x96 RGB, flattened H,W,C order",
+  "anomaly_origin": "constructed",
+  "construction": "Labeled train (5,000) + test (8,000) = 13,000 rows; the 100,000 unlabeled images are not used. Nine classes are clusters; one class (1,300 rows = 10%) held out as anomaly, chosen with a seeded tie-break (all classes equal size).",
+  "preprocessing": "uint8 /255; STL column-major storage transposed to (C,H,W) then HWC."
+}

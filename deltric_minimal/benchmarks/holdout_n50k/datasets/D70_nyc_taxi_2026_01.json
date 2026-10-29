@@ -1,0 +1,53 @@
+{
+  "name": "D70_nyc_taxi_2026_01",
+  "split": "holdout",
+  "source_split_master": "holdout",
+  "path": "/mnt/home/maseke423/data_hunt/built/holdout/D70_nyc_taxi_2026_01.npz",
+  "n": 3479751,
+  "d": 16,
+  "k_clusters": 6,
+  "clusters": [
+    "Manhattan",
+    "Queens",
+    "Brooklyn",
+    "Bronx",
+    "Staten Island",
+    "EWR"
+  ],
+  "n_anomaly": 17399,
+  "contamination": 0.005000070407336617,
+  "label_encoding": {
+    "y": "-1 anomaly, 0..k-1 cluster (ordered by size)",
+    "source_y": "original label"
+  },
+  "preprocessing": "Published/derived features, no scaling; evaluator standardizes per dataset.",
+  "npz_sha256": "35f8fcd607a1b05d868ea5348e0d2685f090bd24a8e4e13a399bdd415dfa81ca",
+  "source": "NYC TLC Yellow Taxi trip records 2026-01 (https://d37ci6vzurychx.cloudfront.net/trip-data/yellow_tripdata_2026-01.parquet) + taxi_zone_lookup.csv",
+  "license": "NYC Open Data Terms of Use",
+  "recipe": "Rows kept: pickup borough known (not Unknown), fare>0, trip_distance>0.1 mi, duration>0. Labels: pickup borough (k=6 incl. EWR).",
+  "features": [
+    "passenger_count",
+    "trip_distance",
+    "duration_min",
+    "fare_amount",
+    "extra",
+    "mta_tax",
+    "tip_amount",
+    "tolls_amount",
+    "improvement_surcharge",
+    "total_amount",
+    "congestion_surcharge",
+    "Airport_fee",
+    "RatecodeID",
+    "payment_type",
+    "pickup_hour",
+    "pickup_dow"
+  ],
+  "anomaly_origin": "-1 = fare_per_mile >= 40.0094 (top 0.5% of cleaned rows): real overcharge/broken-meter trips.",
+  "caveats": [
+    "Features include fare and distance that define the anomaly score: partly circular by design.",
+    "PULocationID/DOLocationID omitted (zone-ID leakage of the borough label); zone centroids not in the lookup.",
+    "Single month; no scaling; NaN passenger_count/Airport_fee/RatecodeID median-imputed."
+  ],
+  "source_sha256": "8b3933fe6f0d7b6d8826613c0dd724edc680ff7c49e2bd4c7635c05102728637"
+}

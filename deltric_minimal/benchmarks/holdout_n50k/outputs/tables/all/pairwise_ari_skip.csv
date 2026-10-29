@@ -1,0 +1,5 @@
+,deltric,hdbscan,umap_hdbscan,optics
+deltric,0,13,10,15
+hdbscan,13,0,9,20
+umap_hdbscan,10,9,0,10
+optics,15,20,10,0

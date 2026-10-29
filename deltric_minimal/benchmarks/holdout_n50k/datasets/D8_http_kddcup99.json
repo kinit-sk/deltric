@@ -1,0 +1,29 @@
+{
+  "id": "D8",
+  "slug": "http_kddcup99",
+  "split": "holdout",
+  "master_split": "holdout",
+  "n": 567498,
+  "d": 3,
+  "k": 1,
+  "anomaly_count": 2211,
+  "anomaly_rate": 0.0039,
+  "cluster_sizes": [
+    565287
+  ],
+  "construction_recipe": "ODDS http (KDDCUP99 'http' slice) 567,497 x 3; y==1 -> -1, normal -> cluster 0.",
+  "anomaly_origin": "natural (labelled attacks in a simulated-traffic dataset)",
+  "caveats": [
+    "DARPA-simulated traffic via KDDCUP99; included at Martin's call; single normal cluster."
+  ],
+  "source_urls": [
+    "https://raw.githubusercontent.com/Minqi824/ADBench/main/adbench/datasets/Classical/16_http.npz"
+  ],
+  "raw_sha256": {
+    "16_http.npz": "9d98710091551587f4740cfc851a6b064fff6319a337c2dc77ee6da4bcc2e02c"
+  },
+  "npz_sha256": "b9f622a9a2c60e9d627c2eb0b569dddcc4eb5fe87a1b1fe61b2a484ba906ca3d",
+  "npz_file": "D8_http_kddcup99.npz",
+  "seed": 42,
+  "format": "X float64 (n,d); y int64 (-1 anomaly, 0..k-1 clusters by size); source_y original label"
+}

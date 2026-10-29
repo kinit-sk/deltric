@@ -1,0 +1,45 @@
+{
+  "name": "D57_bbc_sport",
+  "split": "holdout",
+  "path": "/mnt/home/maseke423/data_hunt/built/holdout/D57_bbc_sport.npz",
+  "n": 737,
+  "d": 100,
+  "k_clusters": 4,
+  "clusters": [
+    "football",
+    "rugby",
+    "cricket",
+    "athletics"
+  ],
+  "anomaly_classes": [
+    "tennis"
+  ],
+  "n_anomaly": 100,
+  "contamination": 0.13568521031207598,
+  "duplicate_feature_rows": 15,
+  "label_encoding": {
+    "y": "-1 anomaly, 0..k-1 cluster (ordered by size)",
+    "source_y": "original class label"
+  },
+  "preprocessing": "Published features, no scaling; evaluator standardizes per dataset.",
+  "built_on": "2026-10-08",
+  "builder": "~/data_hunt/scripts/worker_d54_61/build.py",
+  "features": "TF-IDF (english stopwords, min_df=2, max_df=0.95, sublinear tf) + TruncatedSVD to 100 dims, random_state=0",
+  "embedding_model": null,
+  "n_files": 737,
+  "tfidf_vocab_size": 7278,
+  "svd_explained_variance_ratio_sum": 0.36107596545494003,
+  "source_url": "http://mlg.ucd.ie/files/datasets/bbcsport-fulltext.zip (linked from the UCD MLG BBC Sport page)",
+  "source_license": "BBC copyright; non-commercial research use",
+  "documentation": "http://mlg.ucd.ie/datasets/bbc.html",
+  "construction": "All 737 articles; 5 folders (athletics, cricket, football, rugby, tennis). Anomaly = smallest folder (tennis) at natural rate; clusters = other 4 by size.",
+  "anomaly_origin": "natural_rare_class: smallest natural sport folder held out",
+  "notes": [
+    "Direct zip URL was not verbatim on the page; bbcsport-fulltext.zip resolved (HTTP 200) and was used.",
+    "TF-IDF-100 per shared rule."
+  ],
+  "sha256": "8c6eecd5e09934ccbce9e033dc9626e2deac608f91d5e69513cc9b34fdd363f6",
+  "source_sha256": {
+    "bbcsport-fulltext.zip": "3c9a8cec47cc153ae1b05de1a995e224e4ccfb0aa644d9f1334ecc155b623561"
+  }
+}

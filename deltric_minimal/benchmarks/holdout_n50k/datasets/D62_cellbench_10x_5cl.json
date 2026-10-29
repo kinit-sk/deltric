@@ -1,0 +1,46 @@
+{
+  "id": "D62",
+  "name": "D62_cellbench_10x_5cl",
+  "split": "holdout",
+  "path": "/mnt/home/maseke423/data_hunt/built/holdout/D62_cellbench_10x_5cl.npz",
+  "n": 3822,
+  "d": 50,
+  "dtype": "float64",
+  "k_clusters": 4,
+  "clusters": [
+    "A549",
+    "H838",
+    "H2228",
+    "HCC827"
+  ],
+  "anomaly_classes": [
+    "H1975"
+  ],
+  "n_anomaly": 434,
+  "anomaly_rate": 0.11355311355311355,
+  "label_encoding": {
+    "y": "-1 anomaly, 0..k-1 cluster (ordered by size)",
+    "source_y": "original class label"
+  },
+  "source_sha256": [
+    "ad90bfcfc45230c348ef5e274445f23a0073114bab6cb58e6ef478b402d18221",
+    "ea139734c1634f1a3dfb70df6df5da47d1fb8732fe27951b410435d2382c6abd"
+  ],
+  "sha256": "ff81741dfe6c31def87fb7304ca5279189beecc10966ad27d925006c232c2d11",
+  "built": "2026-10-08",
+  "source": "CellBench (Tian et al. 2019, Nat Methods) sc_10x_5cl: GEO GSM3618014; github LuyiTian/CellBench_data data/csv/sc_10x_5cl.{count,metadata}.csv.gz",
+  "source_url": "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM3618nnn/GSM3618014/suppl/GSM3618014_gene_count.csv.gz",
+  "construction": "5 human lung-adenocarcinoma cell lines, 10X Chromium. Kept demuxlet singlets (demuxlet_cls == SNG; removed DBL/AMB). Then QC: genes in >=3 cells, cells with >=200 genes; normalize_total 1e4, log1p, top 2000 HVG (seurat flavor), scale (clip 10), PCA 50 comps, random_state 0.",
+  "anomaly_origin": "Smallest recovered cell line by singlet count (H1975); true per-cell cell_line label from demuxlet/CellBench metadata.",
+  "qc": {
+    "n_cells_in": 3822,
+    "n_genes_in": 11786,
+    "mt_frac_median": 0.062481146305799484,
+    "n_cells_qc": 3822,
+    "n_genes_qc": 11786,
+    "n_hvg": 2000
+  },
+  "features": "50 PCs of the scaled 2000-HVG log-normalized matrix",
+  "notes": "Exact n differs from the hunt-doc estimate (~4-6k): 3,918 cells in release, 3,822 singlets retained. Cell-line labels are biological ground truth (not clustering).",
+  "license": "none stated (GEO/GitHub)"
+}

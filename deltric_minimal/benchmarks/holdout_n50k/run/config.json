@@ -1,0 +1,22 @@
+{
+ "data_dir": "/mnt/project/perun2601346/deltric_data_hunt/built/holdout",
+ "out": "results/holdout_n50k",
+ "n_max": 50000,
+ "jobs": 64,
+ "prep_jobs": 4,
+ "timeout_hours": 12.0,
+ "methods": [
+  "deltric",
+  "hdbscan",
+  "umap_hdbscan",
+  "kmeans",
+  "genie",
+  "optics",
+  "birch"
+ ],
+ "exclude": [],
+ "only": [],
+ "seed": 0,
+ "python": "3.10.20 (main, Jun 23 2026, 15:20:26) [Clang 22.1.3 ]",
+ "started": "2026-10-27 15:23:57"
+}

@@ -1,0 +1,29 @@
+{
+  "id": "D17",
+  "slug": "vertebral_column",
+  "split": "holdout",
+  "master_split": "holdout",
+  "n": 240,
+  "d": 6,
+  "k": 1,
+  "anomaly_count": 30,
+  "anomaly_rate": 0.125,
+  "cluster_sizes": [
+    210
+  ],
+  "construction_recipe": "UCI 212 vertebral column (2C) 310 rows; normal (NO, 100) downsampled to 30 (12.5%, seed 42) -> 240 rows. Anomaly = normal spines; cluster = abnormal (AB).",
+  "anomaly_origin": "constructed (inverted semantics)",
+  "caveats": [
+    "Inverted semantics: anomalies are the healthy class."
+  ],
+  "source_urls": [
+    "https://archive.ics.uci.edu/static/public/212/vertebral+column.zip"
+  ],
+  "raw_sha256": {
+    "vertebral_column_uci212.zip": "899ed1d137ceb4c36d59fa35f3cbab39ec3b78fd3ca1fdaf2fae155459c1372f"
+  },
+  "npz_sha256": "be6d8c5bdfa807423e95f4d18ce534843b5e02b32238516031f2484466461494",
+  "npz_file": "D17_vertebral_column.npz",
+  "seed": 42,
+  "format": "X float64 (n,d); y int64 (-1 anomaly, 0..k-1 clusters by size); source_y original label"
+}

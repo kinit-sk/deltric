@@ -1,0 +1,55 @@
+{
+  "name": "D78_blte_ethereum",
+  "split": "holdout",
+  "source_split_master": "holdout",
+  "path": "/mnt/home/maseke423/data_hunt/built/holdout/D78_blte_ethereum.npz",
+  "n": 73033,
+  "d": 23,
+  "k_clusters": 1,
+  "clusters": [
+    "0"
+  ],
+  "n_anomaly": 168,
+  "contamination": 0.002300329987813728,
+  "label_encoding": {
+    "y": "-1 anomaly, 0..k-1 cluster (ordered by size)",
+    "source_y": "original label"
+  },
+  "preprocessing": "Published/derived features, no scaling; evaluator standardizes per dataset.",
+  "npz_sha256": "f66c4521031aac2bcb9c43c2b4de685b849d3360b7ffb5126e19cfd168e8c30a",
+  "source": "BLTE multiclass v2 Ethereum addresses (https://raw.githubusercontent.com/salam-ammari/graph-neural-network-based-fraudulent-address-classification-in-ethereum-network/main/BLTE_multiclass_v2.csv)",
+  "license": "unverified",
+  "recipe": "All 73,033 addresses. Labels: attack_encoded (0 normal, 1 phishing, 2 scamming); Address, Scam, attack, attack_encoded dropped from features.",
+  "features": [
+    "all_degree",
+    "in_degree",
+    "out_degree",
+    "unique in_degree",
+    "unique out_degree",
+    "Avg amount incoming",
+    "Avg amount outgoing",
+    "Total amount incoming",
+    "Total amount outgoing",
+    "Max amount incoming",
+    "Max amount outgoing",
+    "Min amount incoming",
+    "Min amount outgoing",
+    "Avg time incoming",
+    "Avg time outgoing",
+    "Total transaction time",
+    "Active Duration",
+    "Clustering coefficient",
+    "Mean time interval",
+    "Max time interval",
+    "Min time interval",
+    "Avg gas price",
+    "Avg gas limit"
+  ],
+  "anomaly_origin": "-1 = phishing (1) + scamming (2) addresses, 168 rows (0.23%).",
+  "caveats": [
+    "Assumed encoding 1=phishing, 2=scamming (from class counts 69/99 in notes).",
+    "The 'Scam' column is excluded because it is the anomaly flag itself.",
+    "Non-numeric cells coerced to 0."
+  ],
+  "source_sha256": "02e376ddd98ba595372f19731fe5e51bbc90bf897b2a52b3c8bb98e786423b11"
+}

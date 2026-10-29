@@ -1,0 +1,29 @@
+{
+  "id": "D19",
+  "slug": "oil_spill_openml311",
+  "split": "holdout",
+  "master_split": "holdout",
+  "n": 937,
+  "d": 49,
+  "k": 1,
+  "anomaly_count": 41,
+  "anomaly_rate": 0.04376,
+  "cluster_sizes": [
+    896
+  ],
+  "construction_recipe": "OpenML 311 oil spill arff, 937 x 48 numeric features (class attribute excluded). Anomaly = arff class value 1 (expert-labelled spills, 41 rows); -1 is the non-spill majority.",
+  "anomaly_origin": "natural_rare_class",
+  "caveats": [
+    "Arff class '-1' used as anomaly; confirm count is 41 (doc says 41, 4.4%) before trusting."
+  ],
+  "source_urls": [
+    "https://openml.org/data/v1/download/52215/oil_spill.arff"
+  ],
+  "raw_sha256": {
+    "oil_spill.arff": "072cad5c283637460b00283b708873de259bd17454cd4583ac1e450000531e41"
+  },
+  "npz_sha256": "7a18d7b85c1472badb02cf2fade93013b1c289f763af37d31f0301892446c9f1",
+  "npz_file": "D19_oil_spill_openml311.npz",
+  "seed": 42,
+  "format": "X float64 (n,d); y int64 (-1 anomaly, 0..k-1 clusters by size); source_y original label"
+}

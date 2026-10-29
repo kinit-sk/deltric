@@ -1,0 +1,39 @@
+{
+  "id": "D2",
+  "slug": "mnist_clustbench_digits",
+  "split": "holdout",
+  "master_split": "holdout",
+  "n": 65048,
+  "d": 784,
+  "k": 9,
+  "anomaly_count": 1951,
+  "anomaly_rate": 0.02999,
+  "cluster_sizes": [
+    7877,
+    7293,
+    7141,
+    6990,
+    6958,
+    6876,
+    6825,
+    6824,
+    6313
+  ],
+  "construction_recipe": "clustbench MNIST digits 70k x 784; label '10' downsampled so it is 3% of the final set (seed 42); other 9 digits kept in full.",
+  "anomaly_origin": "constructed (downsampled digit class)",
+  "caveats": [
+    "Anomaly is an imposed downsampling of one class; no natural anomaly."
+  ],
+  "source_urls": [
+    "https://github.com/gagolews/clustering-data-v1/raw/v1.1.0/mnist/digits.data.gz",
+    "https://github.com/gagolews/clustering-data-v1/raw/v1.1.0/mnist/digits.labels0.gz"
+  ],
+  "raw_sha256": {
+    "digits.data.gz": "31b6e1c56f2da1c03e1d7d70c0ebaaa95ab9db6dca5286ee88af8554e961f5cf",
+    "digits.labels0.gz": "806b62bf85f35432534bf06a5857164d10342cb4122c1c6a3c836c4c105aa2c8"
+  },
+  "npz_sha256": "96e279cfccfcddef20bb7adfae6d2bbd9c0fbee14321e422d3d443a6668f88ea",
+  "npz_file": "D2_mnist_clustbench_digits.npz",
+  "seed": 42,
+  "format": "X float64 (n,d); y int64 (-1 anomaly, 0..k-1 clusters by size); source_y original label"
+}

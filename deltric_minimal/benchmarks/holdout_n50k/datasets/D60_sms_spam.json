@@ -1,0 +1,41 @@
+{
+  "name": "D60_sms_spam",
+  "split": "holdout",
+  "path": "/mnt/home/maseke423/data_hunt/built/holdout/D60_sms_spam.npz",
+  "n": 5574,
+  "d": 100,
+  "k_clusters": 1,
+  "clusters": [
+    "ham"
+  ],
+  "anomaly_classes": [
+    "spam"
+  ],
+  "n_anomaly": 747,
+  "contamination": 0.1340150699677072,
+  "duplicate_feature_rows": 634,
+  "label_encoding": {
+    "y": "-1 anomaly, 0..k-1 cluster (ordered by size)",
+    "source_y": "original class label"
+  },
+  "preprocessing": "Published features, no scaling; evaluator standardizes per dataset.",
+  "built_on": "2026-10-08",
+  "builder": "~/data_hunt/scripts/worker_d54_61/build.py",
+  "source_url": "https://archive.ics.uci.edu/ml/machine-learning-databases/00228/smsspamcollection.zip",
+  "source_license": "CC BY 4.0 (UCI SMS Spam Collection, Almeida & Gomez Hidalgo)",
+  "documentation": "https://archive.ics.uci.edu/dataset/228/sms+spam+collection",
+  "features": "TF-IDF (english stopwords, min_df=2, max_df=0.95, sublinear tf) + TruncatedSVD to 100 dims, random_state=0",
+  "construction": "All 5,574 messages; anomaly = spam (747, natural rate); single cluster = ham (k=1).",
+  "anomaly_origin": "natural: spam messages as -1; clusters are ham only",
+  "embedding_model": null,
+  "notes": [
+    "k=1 by construction, so this is weak as a clustering benchmark; use as an anomaly/geometry stress test.",
+    "Adversarial spam vocabulary (short messages, numbers, URLs) is the point."
+  ],
+  "tfidf_vocab_size": 3474,
+  "svd_explained_variance_ratio_sum": 0.2827430845958121,
+  "sha256": "8da44336341aa7079ce30c5c3cd406483b23d3928e016e6e44f6b71a2961267b",
+  "source_sha256": {
+    "SMSSpamCollection": "7d039a24a6083ed9ef0f806ebad56bbb976e3aeb8de05669173bfdc4996c239d"
+  }
+}

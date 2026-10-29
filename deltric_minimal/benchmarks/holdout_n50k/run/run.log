@@ -1,0 +1,729 @@
+53 datasets, 7 methods, n_max=50000, jobs=64
+prepared {'name': 'D12_seismic_bumps', 'prepared': 'results/holdout_n50k/prepared/D12_seismic_bumps.npz', 'n_orig': 2584, 'n': 2584, 'd': 11}
+prepared {'name': 'D13_pima_diabetes', 'prepared': 'results/holdout_n50k/prepared/D13_pima_diabetes.npz', 'n_orig': 768, 'n': 768, 'd': 8}
+prepared {'name': 'D14_breastw_wisconsin_original', 'prepared': 'results/holdout_n50k/prepared/D14_breastw_wisconsin_original.npz', 'n_orig': 683, 'n': 683, 'd': 9}
+prepared {'name': 'D10_mnist_odds_100px', 'prepared': 'results/holdout_n50k/prepared/D10_mnist_odds_100px.npz', 'n_orig': 7603, 'n': 7603, 'd': 100}
+prepared {'name': 'D15_lymphography', 'prepared': 'results/holdout_n50k/prepared/D15_lymphography.npz', 'n_orig': 148, 'n': 148, 'd': 18}
+prepared {'name': 'D16_wine_cultivars', 'prepared': 'results/holdout_n50k/prepared/D16_wine_cultivars.npz', 'n_orig': 129, 'n': 129, 'd': 13}
+prepared {'name': 'D17_vertebral_column', 'prepared': 'results/holdout_n50k/prepared/D17_vertebral_column.npz', 'n_orig': 240, 'n': 240, 'd': 6}
+prepared {'name': 'D19_oil_spill_openml311', 'prepared': 'results/holdout_n50k/prepared/D19_oil_spill_openml311.npz', 'n_orig': 937, 'n': 937, 'd': 49}
+prepared {'name': 'D20_wall_following', 'prepared': 'results/holdout_n50k/prepared/D20_wall_following.npz', 'n_orig': 5456, 'n': 5456, 'd': 24}
+prepared {'name': 'D22_landsat_full_uci146', 'prepared': 'results/holdout_n50k/prepared/D22_landsat_full_uci146.npz', 'n_orig': 6435, 'n': 6435, 'd': 36}
+prepared {'name': 'D23a_wine_quality_red', 'prepared': 'results/holdout_n50k/prepared/D23a_wine_quality_red.npz', 'n_orig': 1599, 'n': 1599, 'd': 11}
+prepared {'name': 'D23b_wine_quality_white', 'prepared': 'results/holdout_n50k/prepared/D23b_wine_quality_white.npz', 'n_orig': 4898, 'n': 4898, 'd': 11}
+prepared {'name': 'D24_dermatology', 'prepared': 'results/holdout_n50k/prepared/D24_dermatology.npz', 'n_orig': 366, 'n': 366, 'd': 34}
+prepared {'name': 'D34_daphnet', 'prepared': 'results/holdout_n50k/prepared/D34_daphnet.npz', 'n_orig': 1917887, 'n': 50000, 'd': 9}
+prepared {'name': 'D30_hai', 'prepared': 'results/holdout_n50k/prepared/D30_hai.npz', 'n_orig': 402005, 'n': 50000, 'd': 79}
+prepared {'name': 'D2_mnist_clustbench_digits', 'prepared': 'results/holdout_n50k/prepared/D2_mnist_clustbench_digits.npz', 'n_orig': 65048, 'n': 50000, 'd': 784}
+prepared {'name': 'D43_litnet2020', 'prepared': 'results/holdout_n50k/prepared/D43_litnet2020.npz', 'n_orig': 2000000, 'n': 50000, 'd': 36}
+prepared {'name': 'D46_mnist_test', 'prepared': 'results/holdout_n50k/prepared/D46_mnist_test.npz', 'n_orig': 10000, 'n': 10000, 'd': 784}
+prepared {'name': 'D38_wisdm', 'prepared': 'results/holdout_n50k/prepared/D38_wisdm.npz', 'n_orig': 4706950, 'n': 50000, 'd': 9}
+prepared {'name': 'D44_boun_ddos', 'prepared': 'results/holdout_n50k/prepared/D44_boun_ddos.npz', 'n_orig': 17382940, 'n': 50000, 'd': 7}
+prepared {'name': 'D4_landsat_adbench', 'prepared': 'results/holdout_n50k/prepared/D4_landsat_adbench.npz', 'n_orig': 6435, 'n': 6435, 'd': 36}
+prepared {'name': 'D50_caltech101', 'prepared': 'results/holdout_n50k/prepared/D50_caltech101.npz', 'n_orig': 9144, 'n': 9144, 'd': 12288}
+prepared {'name': 'D48_cifar100', 'prepared': 'results/holdout_n50k/prepared/D48_cifar100.npz', 'n_orig': 60000, 'n': 50000, 'd': 3072}
+prepared {'name': 'D53_orl_att', 'prepared': 'results/holdout_n50k/prepared/D53_orl_att.npz', 'n_orig': 400, 'n': 400, 'd': 10304}
+prepared {'name': 'D55_reuters21578', 'prepared': 'results/holdout_n50k/prepared/D55_reuters21578.npz', 'n_orig': 8772, 'n': 8772, 'd': 768}
+prepared {'name': 'D57_bbc_sport', 'prepared': 'results/holdout_n50k/prepared/D57_bbc_sport.npz', 'n_orig': 737, 'n': 737, 'd': 100}
+prepared {'name': 'D29_exathlon', 'prepared': 'results/holdout_n50k/prepared/D29_exathlon.npz', 'n_orig': 2113277, 'n': 50000, 'd': 225}
+prepared {'name': 'D51_caltech256', 'prepared': 'results/holdout_n50k/prepared/D51_caltech256.npz', 'n_orig': 30607, 'n': 30607, 'd': 12288}
+prepared {'name': 'D60_sms_spam', 'prepared': 'results/holdout_n50k/prepared/D60_sms_spam.npz', 'n_orig': 5574, 'n': 5574, 'd': 100}
+prepared {'name': 'D59_huffpost', 'prepared': 'results/holdout_n50k/prepared/D59_huffpost.npz', 'n_orig': 200853, 'n': 50000, 'd': 768}
+prepared {'name': 'D62_cellbench_10x_5cl', 'prepared': 'results/holdout_n50k/prepared/D62_cellbench_10x_5cl.npz', 'n_orig': 3822, 'n': 3822, 'd': 50}
+prepared {'name': 'D66_gtex_v8', 'prepared': 'results/holdout_n50k/prepared/D66_gtex_v8.npz', 'n_orig': 17382, 'n': 17382, 'd': 50}
+prepared {'name': 'D67_allen_visp_alm', 'prepared': 'results/holdout_n50k/prepared/D67_allen_visp_alm.npz', 'n_orig': 22939, 'n': 22939, 'd': 50}
+prepared {'name': 'D68_tabula_muris_droplet', 'prepared': 'results/holdout_n50k/prepared/D68_tabula_muris_droplet.npz', 'n_orig': 54837, 'n': 50000, 'd': 50}
+prepared {'name': 'D6_yeast_adbench', 'prepared': 'results/holdout_n50k/prepared/D6_yeast_adbench.npz', 'n_orig': 1484, 'n': 1484, 'd': 8}
+prepared {'name': 'D52_stl10', 'prepared': 'results/holdout_n50k/prepared/D52_stl10.npz', 'n_orig': 13000, 'n': 13000, 'd': 27648}
+prepared {'name': 'D69_tabula_sapiens_v2', 'prepared': 'results/holdout_n50k/prepared/D69_tabula_sapiens_v2.npz', 'n_orig': 1033200, 'n': 50000, 'd': 50}
+prepared {'name': 'D70_nyc_taxi_2026_01', 'prepared': 'results/holdout_n50k/prepared/D70_nyc_taxi_2026_01.npz', 'n_orig': 3479751, 'n': 50000, 'd': 16}
+prepared {'name': 'D71_chicago_crime', 'prepared': 'results/holdout_n50k/prepared/D71_chicago_crime.npz', 'n_orig': 8553570, 'n': 50000, 'd': 11}
+prepared {'name': 'D74_airbnb_nyc', 'prepared': 'results/holdout_n50k/prepared/D74_airbnb_nyc.npz', 'n_orig': 29918, 'n': 29918, 'd': 12}
+prepared {'name': 'D75_intel_berkeley', 'prepared': 'results/holdout_n50k/prepared/D75_intel_berkeley.npz', 'n_orig': 2219799, 'n': 50000, 'd': 7}
+prepared {'name': 'D78_blte_ethereum', 'prepared': 'results/holdout_n50k/prepared/D78_blte_ethereum.npz', 'n_orig': 73033, 'n': 50000, 'd': 23}
+prepared {'name': 'D7_satellite_adbench', 'prepared': 'results/holdout_n50k/prepared/D7_satellite_adbench.npz', 'n_orig': 6435, 'n': 6435, 'd': 36}
+prepared {'name': 'D81_uci_default_credit_card', 'prepared': 'results/holdout_n50k/prepared/D81_uci_default_credit_card.npz', 'n_orig': 30000, 'n': 30000, 'd': 23}
+prepared {'name': 'D82_uci_taiwan_bankruptcy', 'prepared': 'results/holdout_n50k/prepared/D82_uci_taiwan_bankruptcy.npz', 'n_orig': 6819, 'n': 6819, 'd': 95}
+prepared {'name': 'D86_kepler_koi', 'prepared': 'results/holdout_n50k/prepared/D86_kepler_koi.npz', 'n_orig': 9564, 'n': 9564, 'd': 34}
+prepared {'name': 'D87_galaxy_zoo1_schawinski', 'prepared': 'results/holdout_n50k/prepared/D87_galaxy_zoo1_schawinski.npz', 'n_orig': 47675, 'n': 47675, 'd': 5}
+prepared {'name': 'D88_wisdm_v11_actitracker', 'prepared': 'results/holdout_n50k/prepared/D88_wisdm_v11_actitracker.npz', 'n_orig': 5348, 'n': 5348, 'd': 20}
+prepared {'name': 'D8_http_kddcup99', 'prepared': 'results/holdout_n50k/prepared/D8_http_kddcup99.npz', 'n_orig': 567498, 'n': 50000, 'd': 3}
+prepared {'name': 'D9_smtp_kddcup99', 'prepared': 'results/holdout_n50k/prepared/D9_smtp_kddcup99.npz', 'n_orig': 95156, 'n': 50000, 'd': 3}
+prepared {'name': 'D72_nyc_311_requests', 'prepared': 'results/holdout_n50k/prepared/D72_nyc_311_requests.npz', 'n_orig': 22440348, 'n': 50000, 'd': 10}
+prepared {'name': 'D58_dbpedia14', 'prepared': 'results/holdout_n50k/prepared/D58_dbpedia14.npz', 'n_orig': 630000, 'n': 50000, 'd': 768}
+prepared {'name': 'D73_nyc_parking_violations', 'prepared': 'results/holdout_n50k/prepared/D73_nyc_parking_violations.npz', 'n_orig': 142848602, 'n': 50000, 'd': 11}
+[1/371 0.01h] D43_litnet2020                     birch         ok              17.9s ARI=-0.004 F1=0.000 RSS=0.2G
+[2/371 0.01h] D68_tabula_muris_droplet           genie         ok              20.7s ARI=0.386 F1=0.000 RSS=0.2G
+[3/371 0.01h] D69_tabula_sapiens_v2              genie         ok              21.4s ARI=0.187 F1=0.000 RSS=0.2G
+[4/371 0.01h] D43_litnet2020                     genie         ok              26.2s ARI=0.012 F1=0.000 RSS=0.2G
+[5/371 0.01h] D30_hai                            genie         ok              38.7s ARI=-0.018 F1=0.000 RSS=0.2G
+[6/371 0.01h] D46_mnist_test                     genie         ok              44.4s ARI=0.206 F1=0.000 RSS=0.3G
+[7/371 0.03h] D68_tabula_muris_droplet           birch         ok              94.1s ARI=0.398 F1=0.000 RSS=14.9G
+[8/371 0.03h] D55_reuters21578                   birch         ok              56.1s ARI=0.399 F1=0.000 RSS=0.9G
+[9/371 0.03h] D43_litnet2020                     hdbscan       ok             107.2s ARI=0.021 F1=0.002 RSS=0.2G
+[10/371 0.03h] D78_blte_ethereum                  genie         ok              12.5s ARI=0.001 F1=0.000 RSS=0.2G
+[11/371 0.03h] D46_mnist_test                     birch         ok              89.2s ARI=0.473 F1=0.000 RSS=1.1G
+[12/371 0.03h] D78_blte_ethereum                  birch         ok               1.9s ARI=0.046 F1=0.000 RSS=0.2G
+[13/371 0.03h] D55_reuters21578                   genie         ok              90.7s ARI=0.343 F1=0.000 RSS=0.3G
+[14/371 0.03h] D46_mnist_test                     hdbscan       ok             115.1s ARI=0.049 F1=0.199 RSS=0.2G
+[15/371 0.03h] D70_nyc_taxi_2026_01               genie         ok               2.0s ARI=0.068 F1=0.000 RSS=0.2G
+[16/371 0.03h] D70_nyc_taxi_2026_01               birch         ok               3.6s ARI=0.594 F1=0.000 RSS=0.4G
+[17/371 0.04h] D69_tabula_sapiens_v2              birch         ok             139.1s ARI=0.231 F1=0.000 RSS=17.5G
+[18/371 0.04h] D78_blte_ethereum                  hdbscan       ok             103.3s ARI=-0.001 F1=0.026 RSS=0.2G
+[19/371 0.04h] D71_chicago_crime                  genie         ok               2.4s ARI=0.050 F1=0.000 RSS=0.2G
+[20/371 0.04h] D70_nyc_taxi_2026_01               hdbscan       ok              42.6s ARI=-0.001 F1=0.023 RSS=0.2G
+
+common subset: 0/9 datasets
+all_finished   deltric       n=0   ARI=nan ARI_real=nan F1=nan mean_s=nan
+all_finished   hdbscan       n=4   ARI=0.017 ARI_real=0.020 F1=0.062 mean_s=92.0
+all_finished   umap_hdbscan  n=0   ARI=nan ARI_real=nan F1=nan mean_s=nan
+all_finished   kmeans        n=0   ARI=nan ARI_real=nan F1=nan mean_s=nan
+all_finished   genie         n=9   ARI=0.137 ARI_real=0.161 F1=0.000 mean_s=28.8
+all_finished   optics        n=0   ARI=nan ARI_real=nan F1=nan mean_s=nan
+all_finished   birch         n=7   ARI=0.305 ARI_real=0.331 F1=0.000 mean_s=57.4
+common_subset  deltric       n=0   ARI=nan ARI_real=nan F1=nan mean_s=nan
+common_subset  hdbscan       n=0   ARI=nan ARI_real=nan F1=nan mean_s=nan
+common_subset  umap_hdbscan  n=0   ARI=nan ARI_real=nan F1=nan mean_s=nan
+common_subset  kmeans        n=0   ARI=nan ARI_real=nan F1=nan mean_s=nan
+common_subset  genie         n=0   ARI=nan ARI_real=nan F1=nan mean_s=nan
+common_subset  optics        n=0   ARI=nan ARI_real=nan F1=nan mean_s=nan
+common_subset  birch         n=0   ARI=nan ARI_real=nan F1=nan mean_s=nan
+[21/371 0.04h] D48_cifar100                       umap_hdbscan  ok             149.2s ARI=-0.000 F1=0.027 RSS=5.5G
+[22/371 0.04h] D71_chicago_crime                  hdbscan       ok              19.3s ARI=0.071 F1=0.007 RSS=0.2G
+[23/371 0.05h] D73_nyc_parking_violations         genie         ok               2.1s ARI=0.141 F1=0.000 RSS=0.2G
+[24/371 0.05h] D71_chicago_crime                  birch         ok               9.6s ARI=0.052 F1=0.000 RSS=1.9G
+[25/371 0.05h] D50_caltech101                     umap_hdbscan  ok              59.0s ARI=-0.009 F1=0.023 RSS=4.0G
+[26/371 0.05h] D73_nyc_parking_violations         birch         ok              13.6s ARI=0.085 F1=0.000 RSS=2.5G
+[27/371 0.05h] D73_nyc_parking_violations         hdbscan       ok              31.4s ARI=0.274 F1=0.073 RSS=0.2G
+[28/371 0.05h] D67_allen_visp_alm                 genie         ok               8.5s ARI=0.270 F1=0.000 RSS=0.2G
+[29/371 0.06h] D51_caltech256                     umap_hdbscan  ok             198.8s ARI=0.000 F1=0.011 RSS=12.5G
+[30/371 0.06h] D30_hai                            birch         ok             211.3s ARI=0.001 F1=0.000 RSS=18.3G
+[31/371 0.06h] D72_nyc_311_requests               genie         ok               1.7s ARI=0.011 F1=0.000 RSS=0.2G
+[32/371 0.06h] D52_stl10                          umap_hdbscan  ok             207.9s ARI=0.004 F1=0.148 RSS=11.7G
+[33/371 0.06h] D72_nyc_311_requests               birch         ok               1.4s ARI=0.017 F1=0.000 RSS=0.2G
+[34/371 0.06h] D67_allen_visp_alm                 birch         ok              35.2s ARI=0.471 F1=0.000 RSS=4.1G
+[35/371 0.06h] D55_reuters21578                   hdbscan       ok             201.7s ARI=0.186 F1=0.184 RSS=0.2G
+[36/371 0.06h] D72_nyc_311_requests               hdbscan       ok              17.5s ARI=-0.001 F1=0.026 RSS=0.2G
+[37/371 0.06h] D34_daphnet                        genie         ok               2.6s ARI=0.241 F1=0.000 RSS=0.2G
+[38/371 0.06h] D34_daphnet                        birch         ok               3.5s ARI=0.219 F1=0.000 RSS=0.4G
+[39/371 0.06h] D38_wisdm                          genie         ok               2.6s ARI=0.052 F1=0.000 RSS=0.2G
+[40/371 0.06h] D34_daphnet                        hdbscan       ok              14.3s ARI=0.028 F1=0.206 RSS=0.2G
+
+common subset: 0/18 datasets
+all_finished   deltric       n=0   ARI=nan ARI_real=nan F1=nan mean_s=nan
+all_finished   hdbscan       n=9   ARI=0.070 ARI_real=0.081 F1=0.083 mean_s=72.5
+all_finished   umap_hdbscan  n=4   ARI=-0.001 ARI_real=-0.003 F1=0.052 mean_s=153.7
+all_finished   kmeans        n=0   ARI=nan ARI_real=nan F1=nan mean_s=nan
+all_finished   genie         n=14  ARI=0.139 ARI_real=0.159 F1=0.000 mean_s=19.7
+all_finished   optics        n=0   ARI=nan ARI_real=nan F1=nan mean_s=nan
+all_finished   birch         n=13  ARI=0.229 ARI_real=0.248 F1=0.000 mean_s=52.0
+common_subset  deltric       n=0   ARI=nan ARI_real=nan F1=nan mean_s=nan
+common_subset  hdbscan       n=0   ARI=nan ARI_real=nan F1=nan mean_s=nan
+common_subset  umap_hdbscan  n=0   ARI=nan ARI_real=nan F1=nan mean_s=nan
+common_subset  kmeans        n=0   ARI=nan ARI_real=nan F1=nan mean_s=nan
+common_subset  genie         n=0   ARI=nan ARI_real=nan F1=nan mean_s=nan
+common_subset  optics        n=0   ARI=nan ARI_real=nan F1=nan mean_s=nan
+common_subset  birch         n=0   ARI=nan ARI_real=nan F1=nan mean_s=nan
+[41/371 0.07h] D38_wisdm                          birch         ok              12.3s ARI=0.042 F1=0.000 RSS=2.1G
+[42/371 0.07h] D38_wisdm                          hdbscan       ok              19.6s ARI=0.021 F1=0.085 RSS=0.2G
+[43/371 0.07h] D50_caltech101                     deltric       ok             253.5s ARI=-0.005 F1=0.000 RSS=16.5G
+[44/371 0.07h] D29_exathlon                       genie         ok             258.2s ARI=0.122 F1=0.000 RSS=0.3G
+[45/371 0.07h] D68_tabula_muris_droplet           hdbscan       ok             260.9s ARI=0.306 F1=0.026 RSS=0.2G
+[46/371 0.08h] D67_allen_visp_alm                 hdbscan       ok             110.9s ARI=0.006 F1=0.120 RSS=0.2G
+[47/371 0.09h] D69_tabula_sapiens_v2              hdbscan       ok             315.3s ARI=0.106 F1=0.362 RSS=0.2G
+[48/371 0.09h] D29_exathlon                       deltric       ok             194.9s ARI=0.004 F1=0.145 RSS=2.2G
+[49/371 0.09h] D81_uci_default_credit_card        genie         ok               4.9s ARI=0.011 F1=0.000 RSS=0.2G
+[50/371 0.09h] D58_dbpedia14                      kmeans        ok              42.3s ARI=0.679 F1=0.000 RSS=1.3G
+[51/371 0.09h] D29_exathlon                       birch         ok             324.9s ARI=-0.000 F1=0.000 RSS=14.5G
+[52/371 0.09h] D2_mnist_clustbench_digits         umap_hdbscan  ok              85.8s ARI=0.367 F1=0.005 RSS=1.9G
+[53/371 0.09h] D44_boun_ddos                      genie         ok               1.7s ARI=0.007 F1=0.000 RSS=0.2G
+[54/371 0.09h] D44_boun_ddos                      hdbscan       ok              11.3s ARI=0.001 F1=0.000 RSS=0.2G
+[55/371 0.09h] D44_boun_ddos                      birch         ok               1.6s ARI=-0.004 F1=0.000 RSS=0.2G
+[56/371 0.10h] D58_dbpedia14                      umap_hdbscan  ok              78.6s ARI=0.303 F1=0.175 RSS=1.8G
+[57/371 0.10h] D59_huffpost                       umap_hdbscan  ok              82.5s ARI=-0.001 F1=0.000 RSS=1.8G
+[58/371 0.10h] D81_uci_default_credit_card        birch         ok              18.6s ARI=-0.010 F1=0.000 RSS=2.8G
+[59/371 0.10h] D75_intel_berkeley                 genie         ok               1.7s ARI=0.011 F1=0.000 RSS=0.2G
+[60/371 0.10h] D75_intel_berkeley                 birch         ok               1.7s ARI=0.005 F1=0.000 RSS=0.2G
+
+common subset: 0/25 datasets
+all_finished   deltric       n=2   ARI=-0.001 ARI_real=-0.004 F1=0.072 mean_s=224.2
+all_finished   hdbscan       n=14  ARI=0.076 ARI_real=0.088 F1=0.096 mean_s=97.9
+all_finished   umap_hdbscan  n=7   ARI=0.095 ARI_real=0.101 F1=0.056 mean_s=123.1
+all_finished   kmeans        n=1   ARI=0.679 ARI_real=0.802 F1=0.000 mean_s=42.3
+all_finished   genie         n=18  ARI=0.117 ARI_real=0.124 F1=0.000 mean_s=30.2
+all_finished   optics        n=0   ARI=nan ARI_real=nan F1=nan mean_s=nan
+all_finished   birch         n=18  ARI=0.168 ARI_real=0.182 F1=0.000 mean_s=57.5
+common_subset  deltric       n=0   ARI=nan ARI_real=nan F1=nan mean_s=nan
+common_subset  hdbscan       n=0   ARI=nan ARI_real=nan F1=nan mean_s=nan
+common_subset  umap_hdbscan  n=0   ARI=nan ARI_real=nan F1=nan mean_s=nan
+common_subset  kmeans        n=0   ARI=nan ARI_real=nan F1=nan mean_s=nan
+common_subset  genie         n=0   ARI=nan ARI_real=nan F1=nan mean_s=nan
+common_subset  optics        n=0   ARI=nan ARI_real=nan F1=nan mean_s=nan
+common_subset  birch         n=0   ARI=nan ARI_real=nan F1=nan mean_s=nan
+[61/371 0.10h] D8_http_kddcup99                   genie         ok               1.5s ARI=0.002 F1=0.000 RSS=0.2G
+[62/371 0.10h] D75_intel_berkeley                 hdbscan       ok              10.3s ARI=0.001 F1=0.000 RSS=0.2G
+[63/371 0.10h] D8_http_kddcup99                   birch         ok               1.4s ARI=-0.004 F1=0.000 RSS=0.2G
+[64/371 0.10h] D8_http_kddcup99                   hdbscan       ok              10.8s ARI=0.006 F1=0.001 RSS=0.2G
+[65/371 0.10h] D9_smtp_kddcup99                   genie         ok               1.5s ARI=-0.000 F1=0.000 RSS=0.2G
+[66/371 0.10h] D9_smtp_kddcup99                   hdbscan       ok              10.9s ARI=-0.000 F1=0.002 RSS=0.2G
+[67/371 0.10h] D9_smtp_kddcup99                   birch         ok               1.6s ARI=-0.000 F1=0.000 RSS=0.2G
+[68/371 0.10h] D2_mnist_clustbench_digits         deltric       ok             364.1s ARI=0.450 F1=0.006 RSS=6.2G
+[69/371 0.10h] D67_allen_visp_alm                 optics        ok             182.9s ARI=0.001 F1=0.016 RSS=0.2G
+[70/371 0.10h] D87_galaxy_zoo1_schawinski         genie         ok               1.6s ARI=-0.006 F1=0.000 RSS=0.2G
+[71/371 0.10h] D87_galaxy_zoo1_schawinski         birch         ok               2.0s ARI=0.035 F1=0.000 RSS=0.5G
+[72/371 0.10h] D81_uci_default_credit_card        hdbscan       ok              56.3s ARI=0.006 F1=0.307 RSS=0.2G
+[73/371 0.11h] D87_galaxy_zoo1_schawinski         hdbscan       ok              11.8s ARI=-0.000 F1=0.007 RSS=0.2G
+[74/371 0.11h] D59_huffpost                       kmeans        ok             121.8s ARI=0.196 F1=0.000 RSS=1.3G
+[75/371 0.11h] D55_reuters21578                   optics        ok             356.0s ARI=0.085 F1=0.121 RSS=0.2G
+[76/371 0.11h] D2_mnist_clustbench_digits         kmeans        ok             138.2s ARI=0.320 F1=0.000 RSS=1.3G
+[77/371 0.11h] D66_gtex_v8                        genie         ok               3.8s ARI=0.573 F1=0.000 RSS=0.2G
+[78/371 0.11h] D71_chicago_crime                  optics        ok             237.9s ARI=-0.001 F1=0.005 RSS=0.2G
+[79/371 0.11h] D74_airbnb_nyc                     genie         ok               1.7s ARI=0.048 F1=0.000 RSS=0.2G
+[80/371 0.11h] D46_mnist_test                     optics        ok             393.5s ARI=-0.000 F1=0.184 RSS=0.3G
+
+common subset: 0/30 datasets
+all_finished   deltric       n=3   ARI=0.149 ARI_real=0.145 F1=0.050 mean_s=270.8
+all_finished   hdbscan       n=19  ARI=0.057 ARI_real=0.065 F1=0.087 mean_s=77.4
+all_finished   umap_hdbscan  n=7   ARI=0.095 ARI_real=0.101 F1=0.056 mean_s=123.1
+all_finished   kmeans        n=3   ARI=0.398 ARI_real=0.446 F1=0.000 mean_s=100.7
+all_finished   genie         n=23  ARI=0.118 ARI_real=0.124 F1=0.000 mean_s=24.0
+all_finished   optics        n=4   ARI=0.021 ARI_real=0.025 F1=0.081 mean_s=292.6
+all_finished   birch         n=21  ARI=0.145 ARI_real=0.158 F1=0.000 mean_s=49.6
+common_subset  deltric       n=0   ARI=nan ARI_real=nan F1=nan mean_s=nan
+common_subset  hdbscan       n=0   ARI=nan ARI_real=nan F1=nan mean_s=nan
+common_subset  umap_hdbscan  n=0   ARI=nan ARI_real=nan F1=nan mean_s=nan
+common_subset  kmeans        n=0   ARI=nan ARI_real=nan F1=nan mean_s=nan
+common_subset  genie         n=0   ARI=nan ARI_real=nan F1=nan mean_s=nan
+common_subset  optics        n=0   ARI=nan ARI_real=nan F1=nan mean_s=nan
+common_subset  birch         n=0   ARI=nan ARI_real=nan F1=nan mean_s=nan
+[81/371 0.11h] D74_airbnb_nyc                     hdbscan       ok               7.5s ARI=0.006 F1=0.004 RSS=0.2G
+[82/371 0.11h] D73_nyc_parking_violations         optics        ok             231.8s ARI=0.002 F1=0.028 RSS=0.2G
+[83/371 0.11h] D74_airbnb_nyc                     birch         ok               2.7s ARI=0.039 F1=0.000 RSS=1.0G
+[84/371 0.11h] D66_gtex_v8                        birch         ok              15.4s ARI=0.707 F1=0.000 RSS=2.4G
+[85/371 0.11h] D59_huffpost                       deltric       ok             403.5s ARI=0.003 F1=0.000 RSS=6.1G
+[86/371 0.12h] D66_gtex_v8                        hdbscan       ok              44.5s ARI=0.346 F1=0.017 RSS=0.2G
+[87/371 0.12h] D29_exathlon                       kmeans        ok               2.8s ARI=0.109 F1=0.000 RSS=0.4G
+[88/371 0.12h] D53_orl_att                        deltric       ok              25.1s ARI=0.032 F1=0.000 RSS=1.0G
+[89/371 0.12h] D10_mnist_odds_100px               genie         ok               2.5s ARI=-0.051 F1=0.000 RSS=0.2G
+[90/371 0.12h] D46_mnist_test                     deltric       ok              57.0s ARI=0.518 F1=0.028 RSS=1.7G
+[91/371 0.12h] D72_nyc_311_requests               optics        ok             219.3s ARI=-0.006 F1=0.029 RSS=0.2G
+[92/371 0.12h] D10_mnist_odds_100px               birch         ok               3.9s ARI=0.000 F1=0.000 RSS=0.6G
+[93/371 0.12h] D34_daphnet                        optics        ok             214.0s ARI=-0.005 F1=0.130 RSS=0.2G
+[94/371 0.12h] D82_uci_taiwan_bankruptcy          genie         ok               2.2s ARI=0.001 F1=0.000 RSS=0.2G
+[95/371 0.12h] D10_mnist_odds_100px               hdbscan       ok              13.4s ARI=0.097 F1=0.096 RSS=0.2G
+[96/371 0.12h] D82_uci_taiwan_bankruptcy          birch         ok               3.6s ARI=-0.035 F1=0.000 RSS=0.5G
+[97/371 0.13h] D82_uci_taiwan_bankruptcy          hdbscan       ok              15.5s ARI=-0.040 F1=0.071 RSS=0.2G
+[98/371 0.13h] D70_nyc_taxi_2026_01               optics        ok             337.9s ARI=-0.042 F1=0.013 RSS=0.2G
+[99/371 0.13h] D50_caltech101                     birch         ok             453.0s ARI=0.103 F1=0.000 RSS=5.0G
+[100/371 0.13h] D38_wisdm                          optics        ok             226.0s ARI=0.008 F1=0.079 RSS=0.2G
+
+common subset: 0/33 datasets
+all_finished   deltric       n=6   ARI=0.167 ARI_real=0.175 F1=0.030 mean_s=216.3
+all_finished   hdbscan       n=23  ARI=0.065 ARI_real=0.069 F1=0.080 mean_s=67.4
+all_finished   umap_hdbscan  n=7   ARI=0.095 ARI_real=0.101 F1=0.056 mean_s=123.1
+all_finished   kmeans        n=4   ARI=0.326 ARI_real=0.335 F1=0.000 mean_s=76.2
+all_finished   genie         n=25  ARI=0.107 ARI_real=0.114 F1=0.000 mean_s=22.3
+all_finished   optics        n=9   ARI=0.005 ARI_real=0.010 F1=0.067 mean_s=266.6
+all_finished   birch         n=26  ARI=0.149 ARI_real=0.160 F1=0.000 mean_s=58.4
+common_subset  deltric       n=0   ARI=nan ARI_real=nan F1=nan mean_s=nan
+common_subset  hdbscan       n=0   ARI=nan ARI_real=nan F1=nan mean_s=nan
+common_subset  umap_hdbscan  n=0   ARI=nan ARI_real=nan F1=nan mean_s=nan
+common_subset  kmeans        n=0   ARI=nan ARI_real=nan F1=nan mean_s=nan
+common_subset  genie         n=0   ARI=nan ARI_real=nan F1=nan mean_s=nan
+common_subset  optics        n=0   ARI=nan ARI_real=nan F1=nan mean_s=nan
+common_subset  birch         n=0   ARI=nan ARI_real=nan F1=nan mean_s=nan
+[101/371 0.13h] D86_kepler_koi                     hdbscan       ok               3.4s ARI=0.162 F1=0.690 RSS=0.2G
+[102/371 0.13h] D86_kepler_koi                     genie         ok               1.9s ARI=0.222 F1=0.000 RSS=0.2G
+[103/371 0.13h] D10_mnist_odds_100px               optics        ok              32.6s ARI=0.059 F1=0.162 RSS=0.2G
+[104/371 0.13h] D86_kepler_koi                     birch         ok               2.9s ARI=-0.002 F1=0.000 RSS=0.6G
+[105/371 0.13h] D46_mnist_test                     kmeans        ok              15.7s ARI=0.326 F1=0.000 RSS=0.3G
+[106/371 0.13h] D60_sms_spam                       genie         ok               2.0s ARI=-0.006 F1=0.000 RSS=0.2G
+[107/371 0.13h] D60_sms_spam                       birch         ok               2.2s ARI=-0.017 F1=0.000 RSS=0.3G
+[108/371 0.13h] D60_sms_spam                       hdbscan       ok               8.6s ARI=-0.020 F1=0.241 RSS=0.2G
+[109/371 0.13h] D81_uci_default_credit_card        optics        ok             152.6s ARI=0.065 F1=0.315 RSS=0.2G
+[110/371 0.13h] D55_reuters21578                   deltric       ok             101.2s ARI=0.303 F1=0.000 RSS=1.5G
+[111/371 0.13h] D82_uci_taiwan_bankruptcy          optics        ok              36.5s ARI=0.006 F1=0.062 RSS=0.2G
+[112/371 0.13h] D55_reuters21578                   kmeans        ok               9.1s ARI=0.355 F1=0.000 RSS=0.3G
+[113/371 0.13h] D60_sms_spam                       optics        ok              15.0s ARI=0.074 F1=0.200 RSS=0.2G
+[114/371 0.13h] D30_hai                            kmeans        ok               1.7s ARI=-0.001 F1=0.000 RSS=0.2G
+[115/371 0.14h] D86_kepler_koi                     optics        ok              27.5s ARI=0.011 F1=0.665 RSS=0.2G
+[116/371 0.14h] D46_mnist_test                     umap_hdbscan  ok              42.0s ARI=0.449 F1=0.010 RSS=0.7G
+[117/371 0.14h] D29_exathlon                       umap_hdbscan  ok              82.2s ARI=0.002 F1=0.072 RSS=1.0G
+[118/371 0.14h] D74_airbnb_nyc                     optics        ok             100.1s ARI=0.013 F1=0.005 RSS=0.2G
+[119/371 0.14h] D53_orl_att                        genie         ok               2.4s ARI=0.547 F1=0.000 RSS=0.2G
+[120/371 0.14h] D53_orl_att                        hdbscan       ok               4.6s ARI=0.033 F1=0.115 RSS=0.2G
+
+common subset: 1/35 datasets
+all_finished   deltric       n=7   ARI=0.186 ARI_real=0.192 F1=0.025 mean_s=199.9
+all_finished   hdbscan       n=26  ARI=0.064 ARI_real=0.064 F1=0.111 mean_s=60.3
+all_finished   umap_hdbscan  n=9   ARI=0.124 ARI_real=0.133 F1=0.052 mean_s=109.6
+all_finished   kmeans        n=7   ARI=0.283 ARI_real=0.291 F1=0.000 mean_s=47.4
+all_finished   genie         n=28  ARI=0.123 ARI_real=0.126 F1=0.000 mean_s=20.1
+all_finished   optics        n=15  ARI=0.018 ARI_real=0.006 F1=0.134 mean_s=184.2
+all_finished   birch         n=28  ARI=0.137 ARI_real=0.149 F1=0.000 mean_s=54.4
+common_subset  deltric       n=1   ARI=0.518 ARI_real=0.574 F1=0.028 mean_s=57.0
+common_subset  hdbscan       n=1   ARI=0.049 ARI_real=0.061 F1=0.199 mean_s=115.1
+common_subset  umap_hdbscan  n=1   ARI=0.449 ARI_real=0.488 F1=0.010 mean_s=42.0
+common_subset  kmeans        n=1   ARI=0.326 ARI_real=0.346 F1=0.000 mean_s=15.7
+common_subset  genie         n=1   ARI=0.206 ARI_real=0.260 F1=0.000 mean_s=44.4
+common_subset  optics        n=1   ARI=-0.000 ARI_real=-0.000 F1=0.184 mean_s=393.5
+common_subset  birch         n=1   ARI=0.473 ARI_real=0.532 F1=0.000 mean_s=89.2
+[121/371 0.14h] D53_orl_att                        birch         ok               1.9s ARI=0.655 F1=0.000 RSS=0.3G
+[122/371 0.14h] D22_landsat_full_uci146            hdbscan       ok               1.9s ARI=0.096 F1=0.048 RSS=0.2G
+[123/371 0.14h] D22_landsat_full_uci146            genie         ok               1.6s ARI=0.593 F1=0.000 RSS=0.2G
+[124/371 0.14h] D68_tabula_muris_droplet           optics        ok             499.6s ARI=0.021 F1=0.024 RSS=0.2G
+[125/371 0.14h] D22_landsat_full_uci146            birch         ok               1.9s ARI=0.498 F1=0.000 RSS=0.4G
+[126/371 0.14h] D53_orl_att                        optics        ok               7.3s ARI=0.065 F1=0.160 RSS=0.2G
+[127/371 0.14h] D4_landsat_adbench                 hdbscan       ok               2.0s ARI=0.105 F1=0.108 RSS=0.2G
+[128/371 0.14h] D22_landsat_full_uci146            optics        ok               5.4s ARI=0.006 F1=0.181 RSS=0.2G
+[129/371 0.14h] D4_landsat_adbench                 genie         ok               1.6s ARI=0.532 F1=0.000 RSS=0.2G
+[130/371 0.14h] D4_landsat_adbench                 birch         ok               2.0s ARI=0.370 F1=0.000 RSS=0.4G
+[131/371 0.14h] D43_litnet2020                     optics        ok             504.6s ARI=0.016 F1=0.003 RSS=0.2G
+[132/371 0.14h] D7_satellite_adbench               hdbscan       ok               1.9s ARI=0.006 F1=0.260 RSS=0.2G
+[133/371 0.14h] D7_satellite_adbench               genie         ok               1.5s ARI=0.488 F1=0.000 RSS=0.2G
+[134/371 0.14h] D66_gtex_v8                        optics        ok             121.6s ARI=0.016 F1=0.004 RSS=0.2G
+[135/371 0.14h] D8_http_kddcup99                   optics        ok             158.8s ARI=0.003 F1=0.000 RSS=0.2G
+[136/371 0.14h] D7_satellite_adbench               birch         ok               2.0s ARI=0.251 F1=0.000 RSS=0.4G
+[137/371 0.14h] D4_landsat_adbench                 optics        ok               5.9s ARI=0.007 F1=0.343 RSS=0.2G
+[138/371 0.14h] D55_reuters21578                   umap_hdbscan  ok              39.3s ARI=0.419 F1=0.188 RSS=0.7G
+[139/371 0.14h] D68_tabula_muris_droplet           kmeans        ok               3.9s ARI=0.504 F1=0.000 RSS=0.2G
+[140/371 0.14h] D7_satellite_adbench               optics        ok               8.0s ARI=-0.004 F1=0.463 RSS=0.2G
+
+common subset: 2/38 datasets
+all_finished   deltric       n=7   ARI=0.186 ARI_real=0.192 F1=0.025 mean_s=199.9
+all_finished   hdbscan       n=29  ARI=0.064 ARI_real=0.068 F1=0.114 mean_s=54.3
+all_finished   umap_hdbscan  n=10  ARI=0.153 ARI_real=0.162 F1=0.066 mean_s=102.5
+all_finished   kmeans        n=8   ARI=0.311 ARI_real=0.319 F1=0.000 mean_s=41.9
+all_finished   genie         n=31  ARI=0.163 ARI_real=0.185 F1=0.000 mean_s=18.3
+all_finished   optics        n=23  ARI=0.017 ARI_real=0.010 F1=0.139 mean_s=177.2
+all_finished   birch         n=32  ARI=0.176 ARI_real=0.194 F1=0.000 mean_s=47.9
+common_subset  deltric       n=2   ARI=0.411 ARI_real=0.434 F1=0.014 mean_s=79.1
+common_subset  hdbscan       n=2   ARI=0.117 ARI_real=0.144 F1=0.191 mean_s=158.4
+common_subset  umap_hdbscan  n=2   ARI=0.434 ARI_real=0.456 F1=0.099 mean_s=40.7
+common_subset  kmeans        n=2   ARI=0.340 ARI_real=0.349 F1=0.000 mean_s=12.4
+common_subset  genie         n=2   ARI=0.275 ARI_real=0.297 F1=0.000 mean_s=67.5
+common_subset  optics        n=2   ARI=0.042 ARI_real=0.050 F1=0.152 mean_s=374.7
+common_subset  birch         n=2   ARI=0.436 ARI_real=0.464 F1=0.000 mean_s=72.6
+[141/371 0.14h] D69_tabula_sapiens_v2              kmeans        ok               4.2s ARI=0.302 F1=0.000 RSS=0.2G
+[142/371 0.14h] D44_boun_ddos                      optics        ok             183.4s ARI=0.001 F1=0.000 RSS=0.2G
+[143/371 0.15h] D9_smtp_kddcup99                   optics        ok             164.2s ARI=0.000 F1=0.000 RSS=0.2G
+[144/371 0.15h] D53_orl_att                        kmeans        ok               5.4s ARI=0.563 F1=0.000 RSS=0.2G
+[145/371 0.15h] D69_tabula_sapiens_v2              deltric       ok             129.4s ARI=0.367 F1=0.002 RSS=0.9G
+[146/371 0.15h] D10_mnist_odds_100px               deltric       ok              41.4s ARI=0.393 F1=0.149 RSS=0.6G
+[147/371 0.15h] D87_galaxy_zoo1_schawinski         optics        ok             164.6s ARI=0.001 F1=0.036 RSS=0.2G
+[148/371 0.15h] D53_orl_att                        umap_hdbscan  ok              21.8s ARI=0.194 F1=0.103 RSS=0.5G
+[149/371 0.15h] D68_tabula_muris_droplet           deltric       ok             146.1s ARI=0.622 F1=0.010 RSS=0.9G
+[150/371 0.15h] D82_uci_taiwan_bankruptcy          deltric       ok              37.4s ARI=0.069 F1=0.142 RSS=0.6G
+[151/371 0.15h] D67_allen_visp_alm                 deltric       ok              67.2s ARI=0.334 F1=0.092 RSS=0.7G
+[152/371 0.15h] D43_litnet2020                     kmeans        ok               1.5s ARI=0.048 F1=0.000 RSS=0.2G
+[153/371 0.15h] D30_hai                            umap_hdbscan  ok              71.8s ARI=0.001 F1=0.037 RSS=0.8G
+[154/371 0.15h] D75_intel_berkeley                 optics        ok             209.7s ARI=0.000 F1=0.011 RSS=0.2G
+[155/371 0.15h] D62_cellbench_10x_5cl              hdbscan       ok               1.7s ARI=0.161 F1=0.234 RSS=0.2G
+[156/371 0.15h] D62_cellbench_10x_5cl              genie         ok               1.5s ARI=0.926 F1=0.000 RSS=0.2G
+[157/371 0.16h] D66_gtex_v8                        deltric       ok              72.8s ARI=0.703 F1=0.000 RSS=0.6G
+[158/371 0.16h] D62_cellbench_10x_5cl              birch         ok               1.8s ARI=0.981 F1=0.000 RSS=0.2G
+[159/371 0.16h] D20_wall_following                 hdbscan       ok               1.7s ARI=0.017 F1=0.131 RSS=0.2G
+[160/371 0.16h] D62_cellbench_10x_5cl              optics        ok               6.9s ARI=0.001 F1=0.201 RSS=0.2G
+
+common subset: 3/40 datasets
+all_finished   deltric       n=13  ARI=0.292 ARI_real=0.281 F1=0.044 mean_s=145.7
+all_finished   hdbscan       n=31  ARI=0.066 ARI_real=0.071 F1=0.118 mean_s=50.9
+all_finished   umap_hdbscan  n=12  ARI=0.144 ARI_real=0.152 F1=0.067 mean_s=93.2
+all_finished   kmeans        n=11  ARI=0.309 ARI_real=0.338 F1=0.000 mean_s=31.5
+all_finished   genie         n=32  ARI=0.186 ARI_real=0.211 F1=0.000 mean_s=17.8
+all_finished   optics        n=28  ARI=0.014 ARI_real=0.008 F1=0.123 mean_s=171.6
+all_finished   birch         n=33  ARI=0.200 ARI_real=0.218 F1=0.000 mean_s=46.5
+common_subset  deltric       n=3   ARI=0.285 ARI_real=0.301 F1=0.009 mean_s=61.1
+common_subset  hdbscan       n=3   ARI=0.089 ARI_real=0.108 F1=0.166 mean_s=107.1
+common_subset  umap_hdbscan  n=3   ARI=0.354 ARI_real=0.373 F1=0.101 mean_s=34.4
+common_subset  kmeans        n=3   ARI=0.414 ARI_real=0.432 F1=0.000 mean_s=10.1
+common_subset  genie         n=3   ARI=0.365 ARI_real=0.397 F1=0.000 mean_s=45.8
+common_subset  optics        n=3   ARI=0.050 ARI_real=0.056 F1=0.155 mean_s=252.3
+common_subset  birch         n=3   ARI=0.509 ARI_real=0.536 F1=0.000 mean_s=49.1
+[161/371 0.16h] D58_dbpedia14                      deltric       ok             561.6s ARI=0.574 F1=0.000 RSS=6.1G
+[162/371 0.16h] D20_wall_following                 genie         ok               1.5s ARI=0.039 F1=0.000 RSS=0.2G
+[163/371 0.16h] D20_wall_following                 birch         ok               1.3s ARI=0.052 F1=0.000 RSS=0.2G
+[164/371 0.16h] D78_blte_ethereum                  kmeans        ok               1.2s ARI=0.000 F1=0.000 RSS=0.2G
+[165/371 0.16h] D20_wall_following                 optics        ok               4.2s ARI=0.001 F1=0.131 RSS=0.2G
+[166/371 0.16h] D30_hai                            deltric       ok             174.7s ARI=0.001 F1=0.402 RSS=1.2G
+[167/371 0.16h] D88_wisdm_v11_actitracker          hdbscan       ok               1.3s ARI=-0.020 F1=nan RSS=0.2G
+[168/371 0.16h] D81_uci_default_credit_card        deltric       ok              87.4s ARI=0.010 F1=0.017 RSS=0.6G
+[169/371 0.16h] D88_wisdm_v11_actitracker          genie         ok               1.5s ARI=0.218 F1=nan RSS=0.2G
+[170/371 0.16h] D69_tabula_sapiens_v2              umap_hdbscan  ok              61.3s ARI=0.275 F1=0.202 RSS=0.7G
+[171/371 0.16h] D88_wisdm_v11_actitracker          birch         ok               1.2s ARI=0.304 F1=nan RSS=0.2G
+[172/371 0.16h] D60_sms_spam                       deltric       ok              52.7s ARI=-0.026 F1=0.000 RSS=0.6G
+[173/371 0.16h] D88_wisdm_v11_actitracker          optics        ok               3.5s ARI=0.007 F1=nan RSS=0.2G
+[174/371 0.16h] D67_allen_visp_alm                 kmeans        ok               9.0s ARI=0.498 F1=0.000 RSS=0.2G
+[175/371 0.16h] D78_blte_ethereum                  optics        ok             482.9s ARI=-0.001 F1=0.018 RSS=0.2G
+[176/371 0.16h] D70_nyc_taxi_2026_01               kmeans        ok               1.6s ARI=0.278 F1=0.000 RSS=0.2G
+[177/371 0.16h] D66_gtex_v8                        kmeans        ok               3.0s ARI=0.693 F1=0.000 RSS=0.2G
+[178/371 0.16h] D30_hai                            hdbscan       ok             585.8s ARI=0.227 F1=0.049 RSS=0.2G
+[179/371 0.17h] D70_nyc_taxi_2026_01               deltric       ok             117.5s ARI=-0.001 F1=0.021 RSS=0.7G
+[180/371 0.17h] D81_uci_default_credit_card        kmeans        ok               1.4s ARI=-0.004 F1=0.000 RSS=0.2G
+
+common subset: 3/41 datasets
+all_finished   deltric       n=18  ARI=0.242 ARI_real=0.238 F1=0.056 mean_s=160.4
+all_finished   hdbscan       n=33  ARI=0.068 ARI_real=0.066 F1=0.116 mean_s=65.6
+all_finished   umap_hdbscan  n=13  ARI=0.154 ARI_real=0.179 F1=0.077 mean_s=90.8
+all_finished   kmeans        n=16  ARI=0.304 ARI_real=0.324 F1=0.000 mean_s=22.7
+all_finished   genie         n=34  ARI=0.183 ARI_real=0.205 F1=0.000 mean_s=16.9
+all_finished   optics        n=31  ARI=0.013 ARI_real=0.008 F1=0.120 mean_s=170.8
+all_finished   birch         n=35  ARI=0.199 ARI_real=0.215 F1=0.000 mean_s=43.9
+common_subset  deltric       n=3   ARI=0.285 ARI_real=0.301 F1=0.009 mean_s=61.1
+common_subset  hdbscan       n=3   ARI=0.089 ARI_real=0.108 F1=0.166 mean_s=107.1
+common_subset  umap_hdbscan  n=3   ARI=0.354 ARI_real=0.373 F1=0.101 mean_s=34.4
+common_subset  kmeans        n=3   ARI=0.414 ARI_real=0.432 F1=0.000 mean_s=10.1
+common_subset  genie         n=3   ARI=0.365 ARI_real=0.397 F1=0.000 mean_s=45.8
+common_subset  optics        n=3   ARI=0.050 ARI_real=0.056 F1=0.155 mean_s=252.3
+common_subset  birch         n=3   ARI=0.509 ARI_real=0.536 F1=0.000 mean_s=49.1
+[181/371 0.17h] D86_kepler_koi                     deltric       ok              44.1s ARI=0.075 F1=0.080 RSS=0.5G
+[182/371 0.17h] D68_tabula_muris_droplet           umap_hdbscan  ok              88.4s ARI=0.653 F1=0.017 RSS=0.7G
+[183/371 0.17h] D10_mnist_odds_100px               kmeans        ok               1.2s ARI=0.093 F1=0.000 RSS=0.2G
+[184/371 0.17h] D71_chicago_crime                  kmeans        ok               3.5s ARI=0.045 F1=0.000 RSS=0.2G
+[185/371 0.17h] D72_nyc_311_requests               deltric       ok              96.6s ARI=0.002 F1=0.021 RSS=0.7G
+[186/371 0.17h] D73_nyc_parking_violations         kmeans        ok               5.2s ARI=0.076 F1=0.000 RSS=0.2G
+[187/371 0.17h] D78_blte_ethereum                  deltric       ok             158.5s ARI=-0.001 F1=0.043 RSS=0.7G
+[188/371 0.17h] D82_uci_taiwan_bankruptcy          kmeans        ok               1.1s ARI=-0.021 F1=0.000 RSS=0.2G
+[189/371 0.17h] D22_landsat_full_uci146            deltric       ok              39.4s ARI=0.443 F1=0.003 RSS=0.5G
+[190/371 0.17h] D4_landsat_adbench                 deltric       ok              38.6s ARI=0.417 F1=0.001 RSS=0.5G
+[191/371 0.17h] D67_allen_visp_alm                 umap_hdbscan  ok              47.1s ARI=0.387 F1=0.021 RSS=0.6G
+[192/371 0.17h] D7_satellite_adbench               deltric       ok              38.5s ARI=0.332 F1=0.010 RSS=0.5G
+[193/371 0.17h] D23b_wine_quality_white            hdbscan       ok               1.2s ARI=0.012 F1=0.047 RSS=0.2G
+[194/371 0.17h] D44_boun_ddos                      deltric       ok              88.6s ARI=0.001 F1=0.000 RSS=0.7G
+[195/371 0.17h] D62_cellbench_10x_5cl              deltric       ok              32.9s ARI=0.950 F1=0.000 RSS=0.5G
+[196/371 0.17h] D23b_wine_quality_white            genie         ok               1.4s ARI=0.022 F1=0.000 RSS=0.2G
+[197/371 0.17h] D23b_wine_quality_white            birch         ok               1.4s ARI=0.055 F1=0.000 RSS=0.2G
+[198/371 0.17h] D34_daphnet                        kmeans        ok               1.2s ARI=0.134 F1=0.000 RSS=0.2G
+[199/371 0.17h] D23b_wine_quality_white            optics        ok               3.7s ARI=0.003 F1=0.012 RSS=0.2G
+[200/371 0.17h] D72_nyc_311_requests               kmeans        ok               5.5s ARI=0.017 F1=0.000 RSS=0.2G
+
+common subset: 5/42 datasets
+all_finished   deltric       n=26  ARI=0.253 ARI_real=0.268 F1=0.045 mean_s=131.7
+all_finished   hdbscan       n=34  ARI=0.067 ARI_real=0.064 F1=0.114 mean_s=63.7
+all_finished   umap_hdbscan  n=15  ARI=0.203 ARI_real=0.224 F1=0.069 mean_s=87.7
+all_finished   kmeans        n=22  ARI=0.237 ARI_real=0.250 F1=0.000 mean_s=17.3
+all_finished   genie         n=35  ARI=0.178 ARI_real=0.200 F1=0.000 mean_s=16.4
+all_finished   optics        n=32  ARI=0.013 ARI_real=0.008 F1=0.116 mean_s=165.6
+all_finished   birch         n=36  ARI=0.195 ARI_real=0.210 F1=0.000 mean_s=42.7
+common_subset  deltric       n=5   ARI=0.362 ARI_real=0.373 F1=0.026 mean_s=79.3
+common_subset  hdbscan       n=5   ARI=0.116 ARI_real=0.128 F1=0.129 mean_s=138.6
+common_subset  umap_hdbscan  n=5   ARI=0.420 ARI_real=0.433 F1=0.068 mean_s=47.7
+common_subset  kmeans        n=5   ARI=0.449 ARI_real=0.463 F1=0.000 mean_s=8.6
+common_subset  genie         n=5   ARI=0.350 ARI_real=0.372 F1=0.000 mean_s=33.3
+common_subset  optics        n=5   ARI=0.034 ARI_real=0.038 F1=0.101 mean_s=287.9
+common_subset  birch         n=5   ARI=0.479 ARI_real=0.497 F1=0.000 mean_s=55.3
+[201/371 0.17h] D60_sms_spam                       kmeans        ok               1.1s ARI=-0.065 F1=0.000 RSS=0.2G
+[202/371 0.17h] D38_wisdm                          kmeans        ok               2.7s ARI=0.055 F1=0.000 RSS=0.2G
+[203/371 0.17h] D87_galaxy_zoo1_schawinski         deltric       ok              81.3s ARI=-0.002 F1=0.039 RSS=0.7G
+[204/371 0.17h] D44_boun_ddos                      kmeans        ok               1.1s ARI=0.003 F1=0.000 RSS=0.2G
+[205/371 0.17h] D66_gtex_v8                        umap_hdbscan  ok              46.7s ARI=0.669 F1=0.028 RSS=0.5G
+[206/371 0.18h] D73_nyc_parking_violations         deltric       ok             124.0s ARI=0.482 F1=0.022 RSS=0.7G
+[207/371 0.18h] D75_intel_berkeley                 deltric       ok              99.1s ARI=0.008 F1=0.000 RSS=0.7G
+[208/371 0.18h] D75_intel_berkeley                 kmeans        ok               4.9s ARI=0.007 F1=0.000 RSS=0.2G
+[209/371 0.18h] D8_http_kddcup99                   kmeans        ok               1.0s ARI=0.025 F1=0.000 RSS=0.2G
+[210/371 0.18h] D81_uci_default_credit_card        umap_hdbscan  ok              47.0s ARI=0.012 F1=0.184 RSS=0.6G
+[211/371 0.18h] D10_mnist_odds_100px               umap_hdbscan  ok              36.3s ARI=0.438 F1=0.027 RSS=0.5G
+[212/371 0.18h] D9_smtp_kddcup99                   kmeans        ok               1.1s ARI=0.001 F1=0.000 RSS=0.2G
+[213/371 0.18h] D87_galaxy_zoo1_schawinski         kmeans        ok               1.5s ARI=0.022 F1=0.000 RSS=0.2G
+[214/371 0.18h] D74_airbnb_nyc                     kmeans        ok               1.3s ARI=0.024 F1=0.000 RSS=0.2G
+[215/371 0.18h] D50_caltech101                     kmeans        ok             536.9s ARI=0.078 F1=0.000 RSS=3.5G
+[216/371 0.18h] D86_kepler_koi                     kmeans        ok               1.1s ARI=-0.009 F1=0.000 RSS=0.2G
+[217/371 0.18h] D70_nyc_taxi_2026_01               umap_hdbscan  ok              68.0s ARI=0.004 F1=0.010 RSS=0.7G
+[218/371 0.18h] D82_uci_taiwan_bankruptcy          umap_hdbscan  ok              35.5s ARI=-0.014 F1=0.000 RSS=0.5G
+[219/371 0.18h] D74_airbnb_nyc                     deltric       ok             104.1s ARI=0.002 F1=0.001 RSS=0.6G
+[220/371 0.18h] D22_landsat_full_uci146            kmeans        ok               1.2s ARI=0.529 F1=0.000 RSS=0.2G
+
+common subset: 10/42 datasets
+all_finished   deltric       n=30  ARI=0.235 ARI_real=0.248 F1=0.041 mean_s=127.8
+all_finished   hdbscan       n=34  ARI=0.067 ARI_real=0.064 F1=0.114 mean_s=63.7
+all_finished   umap_hdbscan  n=20  ARI=0.208 ARI_real=0.202 F1=0.064 mean_s=77.5
+all_finished   kmeans        n=33  ARI=0.178 ARI_real=0.191 F1=0.000 mean_s=28.3
+all_finished   genie         n=35  ARI=0.178 ARI_real=0.200 F1=0.000 mean_s=16.4
+all_finished   optics        n=32  ARI=0.013 ARI_real=0.008 F1=0.116 mean_s=165.6
+all_finished   birch         n=36  ARI=0.195 ARI_real=0.210 F1=0.000 mean_s=42.7
+common_subset  deltric       n=10  ARI=0.298 ARI_real=0.257 F1=0.046 mean_s=75.3
+common_subset  hdbscan       n=10  ARI=0.099 ARI_real=0.099 F1=0.116 mean_s=86.5
+common_subset  umap_hdbscan  n=10  ARI=0.321 ARI_real=0.284 F1=0.059 mean_s=47.2
+common_subset  kmeans        n=10  ARI=0.328 ARI_real=0.328 F1=0.000 mean_s=5.1
+common_subset  genie         n=10  ARI=0.235 ARI_real=0.250 F1=0.000 mean_s=18.2
+common_subset  optics        n=10  ARI=0.028 ARI_real=0.017 F1=0.106 mean_s=212.1
+common_subset  birch         n=10  ARI=0.365 ARI_real=0.380 F1=0.000 mean_s=32.1
+[221/371 0.18h] D20_wall_following                 deltric       ok              42.8s ARI=0.011 F1=0.000 RSS=0.5G
+[222/371 0.18h] D60_sms_spam                       umap_hdbscan  ok              36.1s ARI=-0.002 F1=0.193 RSS=0.5G
+[223/371 0.18h] D38_wisdm                          deltric       ok             136.6s ARI=0.036 F1=0.000 RSS=0.7G
+[224/371 0.18h] D73_nyc_parking_violations         umap_hdbscan  ok              57.2s ARI=0.173 F1=0.076 RSS=0.7G
+[225/371 0.18h] D4_landsat_adbench                 kmeans        ok               1.2s ARI=0.515 F1=0.000 RSS=0.2G
+[226/371 0.18h] D7_satellite_adbench               kmeans        ok               1.0s ARI=0.390 F1=0.000 RSS=0.2G
+[227/371 0.18h] D62_cellbench_10x_5cl              kmeans        ok               1.0s ARI=0.776 F1=0.000 RSS=0.2G
+[228/371 0.18h] D34_daphnet                        deltric       ok             143.2s ARI=0.009 F1=0.131 RSS=0.7G
+[229/371 0.18h] D12_seismic_bumps                  hdbscan       ok               1.1s ARI=0.059 F1=0.256 RSS=0.2G
+[230/371 0.19h] D12_seismic_bumps                  genie         ok               1.3s ARI=-0.001 F1=0.000 RSS=0.2G
+[231/371 0.19h] D12_seismic_bumps                  optics        ok               2.0s ARI=0.003 F1=0.118 RSS=0.2G
+[232/371 0.19h] D12_seismic_bumps                  birch         ok               1.1s ARI=0.002 F1=0.000 RSS=0.2G
+[233/371 0.19h] D88_wisdm_v11_actitracker          deltric       ok              43.3s ARI=0.028 F1=nan RSS=0.5G
+[234/371 0.19h] D20_wall_following                 kmeans        ok               1.1s ARI=0.052 F1=0.000 RSS=0.2G
+[235/371 0.19h] D57_bbc_sport                      hdbscan       ok               1.0s ARI=0.032 F1=0.253 RSS=0.2G
+[236/371 0.19h] D57_bbc_sport                      deltric       ok              23.8s ARI=0.010 F1=0.000 RSS=0.4G
+[237/371 0.19h] D57_bbc_sport                      genie         ok               1.3s ARI=0.161 F1=0.000 RSS=0.2G
+[238/371 0.19h] D71_chicago_crime                  deltric       ok             167.2s ARI=0.029 F1=0.000 RSS=0.7G
+[239/371 0.19h] D57_bbc_sport                      optics        ok               1.3s ARI=0.043 F1=0.251 RSS=0.2G
+[240/371 0.19h] D57_bbc_sport                      birch         ok               1.1s ARI=0.512 F1=0.000 RSS=0.2G
+
+common subset: 12/44 datasets
+all_finished   deltric       n=36  ARI=0.200 ARI_real=0.211 F1=0.039 mean_s=121.9
+all_finished   hdbscan       n=36  ARI=0.065 ARI_real=0.062 F1=0.122 mean_s=60.2
+all_finished   umap_hdbscan  n=22  ARI=0.196 ARI_real=0.192 F1=0.071 mean_s=74.7
+all_finished   kmeans        n=37  ARI=0.206 ARI_real=0.235 F1=0.000 mean_s=25.4
+all_finished   genie         n=37  ARI=0.173 ARI_real=0.190 F1=0.000 mean_s=15.6
+all_finished   optics        n=34  ARI=0.014 ARI_real=0.009 F1=0.120 mean_s=155.9
+all_finished   birch         n=38  ARI=0.198 ARI_real=0.211 F1=0.000 mean_s=40.5
+common_subset  deltric       n=12  ARI=0.287 ARI_real=0.254 F1=0.040 mean_s=77.5
+common_subset  hdbscan       n=12  ARI=0.104 ARI_real=0.106 F1=0.123 mean_s=75.5
+common_subset  umap_hdbscan  n=12  ARI=0.282 ARI_real=0.251 F1=0.071 mean_s=47.1
+common_subset  kmeans        n=12  ARI=0.275 ARI_real=0.280 F1=0.000 mean_s=4.8
+common_subset  genie         n=12  ARI=0.207 ARI_real=0.220 F1=0.000 mean_s=15.5
+common_subset  optics        n=12  ARI=0.029 ARI_real=0.014 F1=0.107 mean_s=197.3
+common_subset  birch         n=12  ARI=0.310 ARI_real=0.324 F1=0.000 mean_s=28.1
+[241/371 0.19h] D86_kepler_koi                     umap_hdbscan  ok              35.6s ARI=0.199 F1=0.031 RSS=0.5G
+[242/371 0.19h] D88_wisdm_v11_actitracker          kmeans        ok               1.1s ARI=0.328 F1=nan RSS=0.2G
+[243/371 0.19h] D72_nyc_311_requests               umap_hdbscan  ok              58.9s ARI=-0.003 F1=0.027 RSS=0.6G
+[244/371 0.19h] D19_oil_spill_openml311            hdbscan       ok               1.1s ARI=0.002 F1=0.056 RSS=0.2G
+[245/371 0.19h] D19_oil_spill_openml311            birch         ok               1.0s ARI=0.002 F1=0.000 RSS=0.2G
+[246/371 0.19h] D19_oil_spill_openml311            genie         ok               1.2s ARI=-0.002 F1=0.000 RSS=0.2G
+[247/371 0.19h] D19_oil_spill_openml311            optics        ok               1.3s ARI=-0.050 F1=0.093 RSS=0.2G
+[248/371 0.19h] D23a_wine_quality_red              hdbscan       ok               1.0s ARI=-0.002 F1=0.024 RSS=0.2G
+[249/371 0.19h] D23a_wine_quality_red              genie         ok               1.3s ARI=0.042 F1=0.000 RSS=0.2G
+[250/371 0.19h] D23a_wine_quality_red              optics        ok               1.7s ARI=-0.006 F1=0.038 RSS=0.2G
+[251/371 0.19h] D23a_wine_quality_red              birch         ok               1.0s ARI=0.066 F1=0.000 RSS=0.2G
+[252/371 0.19h] D57_bbc_sport                      kmeans        ok               1.0s ARI=0.039 F1=0.000 RSS=0.2G
+[253/371 0.19h] D38_wisdm                          umap_hdbscan  ok              59.9s ARI=0.028 F1=0.068 RSS=0.7G
+[254/371 0.19h] D23b_wine_quality_white            kmeans        ok               1.1s ARI=0.044 F1=0.000 RSS=0.2G
+[255/371 0.19h] D22_landsat_full_uci146            umap_hdbscan  ok              34.1s ARI=0.103 F1=0.000 RSS=0.5G
+[256/371 0.19h] D6_yeast_adbench                   hdbscan       ok               1.0s ARI=0.013 F1=0.008 RSS=0.2G
+[257/371 0.19h] D50_caltech101                     genie         ok             682.8s ARI=-0.006 F1=0.000 RSS=2.6G
+[258/371 0.19h] D23b_wine_quality_white            deltric       ok              37.2s ARI=-0.006 F1=0.067 RSS=0.5G
+[259/371 0.19h] D6_yeast_adbench                   genie         ok               1.3s ARI=0.160 F1=0.000 RSS=0.2G
+[260/371 0.19h] D19_oil_spill_openml311            deltric       ok              23.2s ARI=-0.005 F1=0.000 RSS=0.4G
+
+common subset: 16/47 datasets
+all_finished   deltric       n=38  ARI=0.189 ARI_real=0.199 F1=0.039 mean_s=117.1
+all_finished   hdbscan       n=39  ARI=0.061 ARI_real=0.058 F1=0.115 mean_s=55.7
+all_finished   umap_hdbscan  n=26  ARI=0.179 ARI_real=0.170 F1=0.065 mean_s=70.4
+all_finished   kmeans        n=40  ARI=0.201 ARI_real=0.228 F1=0.000 mean_s=23.5
+all_finished   genie         n=41  ARI=0.161 ARI_real=0.177 F1=0.000 mean_s=30.8
+all_finished   optics        n=36  ARI=0.011 ARI_real=0.009 F1=0.117 mean_s=147.3
+all_finished   birch         n=40  ARI=0.190 ARI_real=0.202 F1=0.000 mean_s=38.6
+common_subset  deltric       n=16  ARI=0.250 ARI_real=0.230 F1=0.037 mean_s=77.9
+common_subset  hdbscan       n=16  ARI=0.095 ARI_real=0.092 F1=0.145 mean_s=59.2
+common_subset  umap_hdbscan  n=16  ARI=0.232 ARI_real=0.202 F1=0.061 mean_s=47.1
+common_subset  kmeans        n=16  ARI=0.243 ARI_real=0.253 F1=0.000 mean_s=4.3
+common_subset  genie         n=16  ARI=0.210 ARI_real=0.218 F1=0.000 mean_s=12.1
+common_subset  optics        n=16  ARI=0.023 ARI_real=0.010 F1=0.140 mean_s=177.9
+common_subset  birch         n=16  ARI=0.267 ARI_real=0.280 F1=0.000 mean_s=22.2
+[261/371 0.19h] D6_yeast_adbench                   optics        ok               1.7s ARI=0.013 F1=0.500 RSS=0.2G
+[262/371 0.19h] D6_yeast_adbench                   birch         ok               1.1s ARI=0.140 F1=0.000 RSS=0.2G
+[263/371 0.19h] D19_oil_spill_openml311            kmeans        ok               1.2s ARI=0.000 F1=0.000 RSS=0.2G
+[264/371 0.19h] D62_cellbench_10x_5cl              umap_hdbscan  ok              26.2s ARI=0.894 F1=0.183 RSS=0.5G
+[265/371 0.19h] D12_seismic_bumps                  kmeans        ok               0.9s ARI=0.172 F1=0.000 RSS=0.2G
+[266/371 0.19h] D4_landsat_adbench                 umap_hdbscan  ok              35.2s ARI=0.130 F1=0.034 RSS=0.5G
+[267/371 0.19h] D23a_wine_quality_red              kmeans        ok               1.0s ARI=0.065 F1=0.000 RSS=0.2G
+[268/371 0.19h] D13_pima_diabetes                  hdbscan       ok               0.9s ARI=0.000 F1=0.517 RSS=0.2G
+[269/371 0.19h] D87_galaxy_zoo1_schawinski         umap_hdbscan  ok              58.9s ARI=0.002 F1=0.035 RSS=0.6G
+[270/371 0.19h] D13_pima_diabetes                  genie         ok               1.3s ARI=0.043 F1=0.000 RSS=0.2G
+[271/371 0.19h] D7_satellite_adbench               umap_hdbscan  ok              34.2s ARI=0.196 F1=0.025 RSS=0.5G
+[272/371 0.19h] D13_pima_diabetes                  optics        ok               1.3s ARI=-0.022 F1=0.521 RSS=0.2G
+[273/371 0.19h] D13_pima_diabetes                  birch         ok               1.0s ARI=0.118 F1=0.000 RSS=0.2G
+[274/371 0.19h] D24_dermatology                    hdbscan       ok               1.1s ARI=0.239 F1=0.308 RSS=0.2G
+[275/371 0.19h] D12_seismic_bumps                  deltric       ok              27.0s ARI=0.053 F1=0.221 RSS=0.5G
+[276/371 0.19h] D24_dermatology                    genie         ok               1.4s ARI=0.741 F1=0.000 RSS=0.2G
+[277/371 0.19h] D24_dermatology                    optics        ok               1.1s ARI=0.232 F1=0.061 RSS=0.2G
+[278/371 0.19h] D24_dermatology                    birch         ok               1.0s ARI=0.902 F1=0.000 RSS=0.2G
+[279/371 0.19h] D6_yeast_adbench                   kmeans        ok               1.0s ARI=0.161 F1=0.000 RSS=0.2G
+[280/371 0.19h] D14_breastw_wisconsin_original     hdbscan       ok               1.0s ARI=-0.028 F1=0.658 RSS=0.2G
+
+common subset: 20/50 datasets
+all_finished   deltric       n=39  ARI=0.185 ARI_real=0.194 F1=0.044 mean_s=114.8
+all_finished   hdbscan       n=42  ARI=0.061 ARI_real=0.082 F1=0.143 mean_s=51.7
+all_finished   umap_hdbscan  n=30  ARI=0.196 ARI_real=0.196 F1=0.065 mean_s=66.2
+all_finished   kmeans        n=44  ARI=0.191 ARI_real=0.214 F1=0.000 mean_s=21.5
+all_finished   genie         n=43  ARI=0.172 ARI_real=0.186 F1=0.000 mean_s=29.5
+all_finished   optics        n=39  ARI=0.016 ARI_real=0.015 F1=0.136 mean_s=136.1
+all_finished   birch         n=43  ARI=0.203 ARI_real=0.214 F1=0.000 mean_s=35.9
+common_subset  deltric       n=20  ARI=0.285 ARI_real=0.288 F1=0.032 mean_s=71.9
+common_subset  hdbscan       n=20  ARI=0.090 ARI_real=0.091 F1=0.146 mean_s=48.3
+common_subset  umap_hdbscan  n=20  ARI=0.246 ARI_real=0.234 F1=0.063 mean_s=45.4
+common_subset  kmeans        n=20  ARI=0.280 ARI_real=0.322 F1=0.000 mean_s=3.6
+common_subset  genie         n=20  ARI=0.265 ARI_real=0.300 F1=0.000 mean_s=10.0
+common_subset  optics        n=20  ARI=0.019 ARI_real=0.009 F1=0.164 mean_s=151.6
+common_subset  birch         n=20  ARI=0.296 ARI_real=0.317 F1=0.000 mean_s=18.2
+[281/371 0.20h] D23a_wine_quality_red              deltric       ok              23.1s ARI=0.039 F1=0.000 RSS=0.4G
+[282/371 0.20h] D14_breastw_wisconsin_original     genie         ok               1.4s ARI=0.792 F1=0.000 RSS=0.2G
+[283/371 0.20h] D57_bbc_sport                      umap_hdbscan  ok              21.0s ARI=0.389 F1=0.031 RSS=0.4G
+[284/371 0.20h] D14_breastw_wisconsin_original     optics        ok               1.3s ARI=-0.038 F1=0.694 RSS=0.2G
+[285/371 0.20h] D14_breastw_wisconsin_original     birch         ok               1.1s ARI=0.858 F1=0.000 RSS=0.2G
+[286/371 0.20h] D24_dermatology                    kmeans        ok               1.0s ARI=0.708 F1=0.000 RSS=0.2G
+[287/371 0.20h] D20_wall_following                 umap_hdbscan  ok              36.1s ARI=0.010 F1=0.089 RSS=0.5G
+[288/371 0.20h] D8_http_kddcup99                   deltric       ok             170.7s ARI=0.000 F1=0.022 RSS=0.7G
+[289/371 0.20h] D6_yeast_adbench                   deltric       ok              23.1s ARI=0.070 F1=0.033 RSS=0.4G
+[290/371 0.20h] D13_pima_diabetes                  kmeans        ok               1.0s ARI=0.116 F1=0.000 RSS=0.2G
+[291/371 0.20h] D44_boun_ddos                      umap_hdbscan  ok              81.0s ARI=0.000 F1=0.000 RSS=0.6G
+[292/371 0.20h] D24_dermatology                    deltric       ok              22.4s ARI=0.847 F1=0.000 RSS=0.4G
+[293/371 0.20h] D14_breastw_wisconsin_original     kmeans        ok               1.0s ARI=0.836 F1=0.000 RSS=0.2G
+[294/371 0.20h] D15_lymphography                   kmeans        ok               1.0s ARI=0.087 F1=0.000 RSS=0.2G
+[295/371 0.20h] D88_wisdm_v11_actitracker          umap_hdbscan  ok              33.4s ARI=0.026 F1=nan RSS=0.5G
+[296/371 0.20h] D75_intel_berkeley                 umap_hdbscan  ok              80.0s ARI=0.001 F1=0.009 RSS=0.7G
+[297/371 0.20h] D43_litnet2020                     deltric       ok             273.8s ARI=0.000 F1=0.002 RSS=0.8G
+[298/371 0.20h] D17_vertebral_column               kmeans        ok               1.0s ARI=0.025 F1=0.000 RSS=0.2G
+[299/371 0.20h] D17_vertebral_column               hdbscan       ok               1.0s ARI=-0.026 F1=0.226 RSS=0.2G
+[300/371 0.20h] D17_vertebral_column               optics        ok               1.0s ARI=0.061 F1=0.196 RSS=0.2G
+
+common subset: 25/52 datasets
+all_finished   deltric       n=44  ARI=0.186 ARI_real=0.195 F1=0.040 mean_s=113.4
+all_finished   hdbscan       n=43  ARI=0.059 ARI_real=0.080 F1=0.145 mean_s=50.6
+all_finished   umap_hdbscan  n=35  ARI=0.180 ARI_real=0.179 F1=0.061 mean_s=63.9
+all_finished   kmeans        n=49  ARI=0.208 ARI_real=0.208 F1=0.000 mean_s=19.4
+all_finished   genie         n=44  ARI=0.186 ARI_real=0.182 F1=0.000 mean_s=28.8
+all_finished   optics        n=41  ARI=0.016 ARI_real=0.014 F1=0.152 mean_s=129.5
+all_finished   birch         n=44  ARI=0.218 ARI_real=0.209 F1=0.000 mean_s=35.1
+common_subset  deltric       n=25  ARI=0.230 ARI_real=0.233 F1=0.026 mean_s=69.4
+common_subset  hdbscan       n=25  ARI=0.073 ARI_real=0.075 F1=0.138 mean_s=39.6
+common_subset  umap_hdbscan  n=25  ARI=0.214 ARI_real=0.202 F1=0.058 mean_s=46.4
+common_subset  kmeans        n=25  ARI=0.241 ARI_real=0.274 F1=0.000 mean_s=3.3
+common_subset  genie         n=25  ARI=0.230 ARI_real=0.250 F1=0.000 mean_s=8.3
+common_subset  optics        n=25  ARI=0.017 ARI_real=0.010 F1=0.153 mean_s=137.3
+common_subset  birch         n=25  ARI=0.271 ARI_real=0.284 F1=0.000 mean_s=14.8
+[301/371 0.20h] D17_vertebral_column               genie         ok               1.3s ARI=0.121 F1=0.000 RSS=0.2G
+[302/371 0.20h] D17_vertebral_column               birch         ok               1.0s ARI=0.035 F1=0.000 RSS=0.2G
+[303/371 0.20h] D74_airbnb_nyc                     umap_hdbscan  ok              74.4s ARI=0.002 F1=0.003 RSS=0.6G
+[304/371 0.20h] D19_oil_spill_openml311            umap_hdbscan  ok              23.1s ARI=-0.002 F1=0.240 RSS=0.4G
+[305/371 0.20h] D16_wine_cultivars                 kmeans        ok               1.0s ARI=0.745 F1=0.000 RSS=0.2G
+[306/371 0.20h] D15_lymphography                   hdbscan       ok               1.0s ARI=0.000 F1=0.078 RSS=0.2G
+[307/371 0.20h] D13_pima_diabetes                  deltric       ok              21.6s ARI=0.016 F1=0.000 RSS=0.4G
+[308/371 0.20h] D12_seismic_bumps                  umap_hdbscan  ok              23.4s ARI=0.110 F1=0.088 RSS=0.4G
+[309/371 0.20h] D15_lymphography                   optics        ok               1.0s ARI=-0.022 F1=0.088 RSS=0.2G
+[310/371 0.20h] D14_breastw_wisconsin_original     deltric       ok              21.6s ARI=0.017 F1=0.780 RSS=0.4G
+[311/371 0.20h] D15_lymphography                   genie         ok               1.4s ARI=0.060 F1=0.000 RSS=0.2G
+[312/371 0.20h] D16_wine_cultivars                 hdbscan       ok               1.0s ARI=0.180 F1=0.238 RSS=0.2G
+[313/371 0.20h] D15_lymphography                   birch         ok               1.0s ARI=0.064 F1=0.000 RSS=0.2G
+[314/371 0.20h] D16_wine_cultivars                 optics        ok               1.0s ARI=0.112 F1=0.082 RSS=0.2G
+[315/371 0.20h] D16_wine_cultivars                 birch         ok               1.0s ARI=0.681 F1=0.000 RSS=0.2G
+[316/371 0.20h] D16_wine_cultivars                 genie         ok               1.2s ARI=0.563 F1=0.000 RSS=0.2G
+[317/371 0.20h] D23a_wine_quality_red              umap_hdbscan  ok              22.9s ARI=0.019 F1=0.015 RSS=0.4G
+[318/371 0.20h] D23b_wine_quality_white            umap_hdbscan  ok              33.8s ARI=-0.000 F1=0.012 RSS=0.5G
+[319/371 0.20h] D34_daphnet                        umap_hdbscan  ok              97.9s ARI=0.009 F1=0.196 RSS=0.7G
+[320/371 0.20h] D71_chicago_crime                  umap_hdbscan  ok             121.4s ARI=0.037 F1=0.004 RSS=0.7G
+
+common subset: 32/53 datasets
+all_finished   deltric       n=46  ARI=0.179 ARI_real=0.187 F1=0.055 mean_s=109.4
+all_finished   hdbscan       n=45  ARI=0.061 ARI_real=0.082 F1=0.145 mean_s=48.4
+all_finished   umap_hdbscan  n=42  ARI=0.154 ARI_real=0.151 F1=0.065 mean_s=62.7
+all_finished   kmeans        n=50  ARI=0.219 ARI_real=0.218 F1=0.000 mean_s=19.0
+all_finished   genie         n=47  ARI=0.190 ARI_real=0.186 F1=0.000 mean_s=27.1
+all_finished   optics        n=43  ARI=0.017 ARI_real=0.014 F1=0.149 mean_s=123.6
+all_finished   birch         n=47  ARI=0.221 ARI_real=0.210 F1=0.000 mean_s=33.0
+common_subset  deltric       n=32  ARI=0.184 ARI_real=0.184 F1=0.034 mean_s=70.6
+common_subset  hdbscan       n=32  ARI=0.062 ARI_real=0.064 F1=0.126 mean_s=32.4
+common_subset  umap_hdbscan  n=32  ARI=0.173 ARI_real=0.160 F1=0.063 mean_s=48.6
+common_subset  kmeans        n=32  ARI=0.203 ARI_real=0.225 F1=0.000 mean_s=2.9
+common_subset  genie         n=32  ARI=0.192 ARI_real=0.210 F1=0.000 mean_s=6.9
+common_subset  optics        n=32  ARI=0.012 ARI_real=0.009 F1=0.132 mean_s=124.8
+common_subset  birch         n=32  ARI=0.226 ARI_real=0.237 F1=0.000 mean_s=12.2
+[321/371 0.20h] D6_yeast_adbench                   umap_hdbscan  ok              21.5s ARI=0.013 F1=0.000 RSS=0.4G
+[322/371 0.20h] D24_dermatology                    umap_hdbscan  ok              21.5s ARI=0.853 F1=0.000 RSS=0.4G
+[323/371 0.20h] D16_wine_cultivars                 deltric       ok              20.2s ARI=0.679 F1=0.000 RSS=0.4G
+[324/371 0.20h] D15_lymphography                   deltric       ok              21.1s ARI=0.023 F1=0.000 RSS=0.4G
+[325/371 0.20h] D13_pima_diabetes                  umap_hdbscan  ok              20.6s ARI=0.016 F1=0.015 RSS=0.4G
+[326/371 0.20h] D17_vertebral_column               deltric       ok              21.6s ARI=-0.007 F1=0.000 RSS=0.4G
+[327/371 0.20h] D15_lymphography                   umap_hdbscan  ok              19.5s ARI=0.043 F1=0.125 RSS=0.4G
+[328/371 0.20h] D14_breastw_wisconsin_original     umap_hdbscan  ok              20.5s ARI=0.122 F1=0.131 RSS=0.4G
+[329/371 0.20h] D17_vertebral_column               umap_hdbscan  ok              20.2s ARI=0.008 F1=0.088 RSS=0.4G
+[330/371 0.20h] D16_wine_cultivars                 umap_hdbscan  ok              19.6s ARI=0.656 F1=0.000 RSS=0.4G
+[331/371 0.21h] D78_blte_ethereum                  umap_hdbscan  ok             205.4s ARI=-0.000 F1=0.010 RSS=0.6G
+[332/371 0.22h] D8_http_kddcup99                   umap_hdbscan  ok             154.2s ARI=0.001 F1=0.000 RSS=0.6G
+[333/371 0.22h] D69_tabula_sapiens_v2              optics        ok             787.1s ARI=-0.006 F1=0.357 RSS=0.2G
+[334/371 0.22h] D30_hai                            optics        ok             789.4s ARI=0.066 F1=0.033 RSS=0.2G
+[335/371 0.22h] D52_stl10                          deltric       ok             800.6s ARI=0.000 F1=0.000 RSS=51.9G
+[336/371 0.23h] D43_litnet2020                     umap_hdbscan  ok             292.9s ARI=0.001 F1=0.001 RSS=0.6G
+[337/371 0.24h] D29_exathlon                       hdbscan       ok             848.5s ARI=0.008 F1=0.122 RSS=0.3G
+[338/371 0.25h] D9_smtp_kddcup99                   deltric       ok             353.0s ARI=-0.000 F1=0.010 RSS=0.7G
+[339/371 0.25h] D9_smtp_kddcup99                   umap_hdbscan  ok             262.2s ARI=0.000 F1=0.000 RSS=0.6G
+[340/371 0.28h] D58_dbpedia14                      genie         ok             990.9s ARI=0.322 F1=0.000 RSS=1.0G
+
+common subset: 45/53 datasets
+all_finished   deltric       n=51  ARI=0.175 ARI_real=0.184 F1=0.050 mean_s=122.6
+all_finished   hdbscan       n=46  ARI=0.060 ARI_real=0.080 F1=0.145 mean_s=65.8
+all_finished   umap_hdbscan  n=53  ARI=0.154 ARI_real=0.152 F1=0.058 mean_s=69.7
+all_finished   kmeans        n=50  ARI=0.219 ARI_real=0.218 F1=0.000 mean_s=19.0
+all_finished   genie         n=48  ARI=0.193 ARI_real=0.190 F1=0.000 mean_s=47.1
+all_finished   optics        n=45  ARI=0.018 ARI_real=0.013 F1=0.151 mean_s=153.1
+all_finished   birch         n=47  ARI=0.221 ARI_real=0.210 F1=0.000 mean_s=33.0
+common_subset  deltric       n=45  ARI=0.175 ARI_real=0.185 F1=0.053 mean_s=81.6
+common_subset  hdbscan       n=45  ARI=0.061 ARI_real=0.082 F1=0.145 mean_s=48.4
+common_subset  umap_hdbscan  n=45  ARI=0.167 ARI_real=0.163 F1=0.058 mean_s=61.1
+common_subset  kmeans        n=45  ARI=0.212 ARI_real=0.211 F1=0.000 mean_s=2.4
+common_subset  genie         n=45  ARI=0.196 ARI_real=0.194 F1=0.000 mean_s=7.4
+common_subset  optics        n=45  ARI=0.018 ARI_real=0.013 F1=0.151 mean_s=153.1
+common_subset  birch         n=45  ARI=0.229 ARI_real=0.217 F1=0.000 mean_s=17.1
+[341/371 0.28h] D59_huffpost                       genie         ok             991.9s ARI=-0.001 F1=0.000 RSS=1.0G
+[342/371 0.28h] D52_stl10                          kmeans        ok             997.5s ARI=0.059 F1=0.000 RSS=10.8G
+[343/371 0.28h] D2_mnist_clustbench_digits         genie         ok            1014.7s ARI=0.131 F1=0.000 RSS=1.0G
+[344/371 0.29h] D48_cifar100                       deltric       ok            1043.0s ARI=0.000 F1=0.000 RSS=22.6G
+[345/371 0.33h] D58_dbpedia14                      birch         ok            1199.7s ARI=0.615 F1=0.000 RSS=20.1G
+[346/371 0.33h] D59_huffpost                       birch         ok            1204.1s ARI=0.169 F1=0.000 RSS=20.1G
+[347/371 0.34h] D2_mnist_clustbench_digits         birch         ok            1220.3s ARI=0.392 F1=0.000 RSS=20.3G
+[348/371 0.39h] D52_stl10                          birch         ok            1380.9s ARI=0.063 F1=0.000 RSS=15.1G
+[349/371 0.41h] D51_caltech256                     deltric       ok            1472.9s ARI=-0.000 F1=0.000 RSS=54.5G
+[350/371 0.42h] D48_cifar100                       kmeans        ok            1524.2s ARI=0.019 F1=0.000 RSS=4.7G
+[351/371 0.47h] D29_exathlon                       optics        ok            1679.3s ARI=0.071 F1=0.069 RSS=0.3G
+[352/371 0.52h] D50_caltech101                     hdbscan       ok            1879.8s ARI=0.015 F1=0.118 RSS=1.9G
+[353/371 0.70h] D52_stl10                          genie         ok            2522.7s ARI=0.000 F1=0.000 RSS=8.1G
+[354/371 0.78h] D50_caltech101                     optics        ok            2797.4s ARI=-0.001 F1=0.098 RSS=2.6G
+[355/371 0.86h] D51_caltech256                     birch         ok            3082.7s ARI=0.034 F1=0.000 RSS=21.0G
+[356/371 0.88h] D48_cifar100                       birch         ok            3160.9s ARI=0.017 F1=0.000 RSS=24.1G
+[357/371 0.88h] D2_mnist_clustbench_digits         hdbscan       ok            3174.4s ARI=0.001 F1=0.024 RSS=0.7G
+[358/371 0.93h] D48_cifar100                       genie         ok            3344.4s ARI=0.000 F1=0.000 RSS=3.5G
+[359/371 1.07h] D51_caltech256                     kmeans        ok            3852.6s ARI=0.033 F1=0.000 RSS=11.3G
+[360/371 1.10h] D58_dbpedia14                      hdbscan       ok            3970.7s ARI=0.005 F1=0.247 RSS=0.7G
+
+common subset: 47/53 datasets
+all_finished   deltric       n=53  ARI=0.168 ARI_real=0.177 F1=0.048 mean_s=165.4
+all_finished   hdbscan       n=49  ARI=0.056 ARI_real=0.076 F1=0.144 mean_s=245.9
+all_finished   umap_hdbscan  n=53  ARI=0.154 ARI_real=0.152 F1=0.058 mean_s=69.7
+all_finished   kmeans        n=53  ARI=0.209 ARI_real=0.208 F1=0.000 mean_s=138.2
+all_finished   genie         n=52  ARI=0.180 ARI_real=0.178 F1=0.000 mean_s=194.9
+all_finished   optics        n=47  ARI=0.019 ARI_real=0.013 F1=0.148 mean_s=241.8
+all_finished   birch         n=53  ARI=0.220 ARI_real=0.213 F1=0.000 mean_s=241.5
+common_subset  deltric       n=47  ARI=0.168 ARI_real=0.177 F1=0.054 mean_s=87.7
+common_subset  hdbscan       n=47  ARI=0.059 ARI_real=0.079 F1=0.144 mean_s=104.4
+common_subset  umap_hdbscan  n=47  ARI=0.160 ARI_real=0.156 F1=0.058 mean_s=61.5
+common_subset  kmeans        n=47  ARI=0.207 ARI_real=0.204 F1=0.000 mean_s=13.8
+common_subset  genie         n=47  ARI=0.190 ARI_real=0.186 F1=0.000 mean_s=27.1
+common_subset  optics        n=47  ARI=0.019 ARI_real=0.013 F1=0.148 mean_s=241.8
+common_subset  birch         n=47  ARI=0.221 ARI_real=0.210 F1=0.000 mean_s=33.0
+[361/371 1.14h] D58_dbpedia14                      optics        ok            4093.2s ARI=-0.000 F1=0.246 RSS=1.0G
+[362/371 1.14h] D59_huffpost                       optics        ok            4094.0s ARI=-0.000 F1=0.121 RSS=1.0G
+[363/371 1.19h] D2_mnist_clustbench_digits         optics        ok            4276.6s ARI=-0.000 F1=0.059 RSS=1.0G
+[364/371 1.23h] D59_huffpost                       hdbscan       ok            4417.2s ARI=-0.001 F1=0.123 RSS=0.7G
+[365/371 1.47h] D51_caltech256                     genie         ok            5290.7s ARI=-0.001 F1=0.000 RSS=8.5G
+[366/371 1.91h] D52_stl10                          hdbscan       ok            6883.5s ARI=0.000 F1=0.182 RSS=5.8G
+[367/371 2.22h] D52_stl10                          optics        ok            8000.5s ARI=0.000 F1=0.182 RSS=8.1G
+[368/371 2.92h] D48_cifar100                       optics        ok           10491.5s ARI=-0.000 F1=0.095 RSS=3.5G
+[369/371 3.02h] D48_cifar100                       hdbscan       ok           10882.6s ARI=0.002 F1=0.085 RSS=2.5G
+[370/371 3.97h] D51_caltech256                     hdbscan       ok           14300.1s ARI=0.002 F1=0.032 RSS=6.0G
+[371/371 4.61h] D51_caltech256                     optics        ok           16589.2s ARI=-0.000 F1=0.053 RSS=8.5G
+
+common subset: 53/53 datasets
+all_finished   deltric       n=53  ARI=0.168 ARI_real=0.177 F1=0.048 mean_s=165.4
+all_finished   hdbscan       n=53  ARI=0.052 ARI_real=0.070 F1=0.141 mean_s=915.7
+all_finished   umap_hdbscan  n=53  ARI=0.154 ARI_real=0.152 F1=0.058 mean_s=69.7
+all_finished   kmeans        n=53  ARI=0.209 ARI_real=0.208 F1=0.000 mean_s=138.2
+all_finished   genie         n=53  ARI=0.177 ARI_real=0.174 F1=0.000 mean_s=291.1
+all_finished   optics        n=53  ARI=0.016 ARI_real=0.011 F1=0.145 mean_s=1111.5
+all_finished   birch         n=53  ARI=0.220 ARI_real=0.213 F1=0.000 mean_s=241.5
+common_subset  deltric       n=53  ARI=0.168 ARI_real=0.177 F1=0.048 mean_s=165.4
+common_subset  hdbscan       n=53  ARI=0.052 ARI_real=0.070 F1=0.141 mean_s=915.7
+common_subset  umap_hdbscan  n=53  ARI=0.154 ARI_real=0.152 F1=0.058 mean_s=69.7
+common_subset  kmeans        n=53  ARI=0.209 ARI_real=0.208 F1=0.000 mean_s=138.2
+common_subset  genie         n=53  ARI=0.177 ARI_real=0.174 F1=0.000 mean_s=291.1
+common_subset  optics        n=53  ARI=0.016 ARI_real=0.011 F1=0.145 mean_s=1111.5
+common_subset  birch         n=53  ARI=0.220 ARI_real=0.213 F1=0.000 mean_s=241.5

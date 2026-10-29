@@ -1,0 +1,40 @@
+{
+  "name": "D87_galaxy_zoo1_schawinski",
+  "split": "holdout",
+  "source_split_master": "holdout",
+  "path": "/mnt/home/maseke423/data_hunt/built/holdout/D87_galaxy_zoo1_schawinski.npz",
+  "n": 47675,
+  "d": 5,
+  "k_clusters": 5,
+  "clusters": [
+    "0",
+    "4",
+    "1",
+    "6",
+    "5"
+  ],
+  "n_anomaly": 866,
+  "contamination": 0.01816465652857892,
+  "label_encoding": {
+    "y": "-1 anomaly, 0..k-1 cluster (ordered by size)",
+    "source_y": "original label"
+  },
+  "preprocessing": "Published/derived features, no scaling; evaluator standardizes per dataset.",
+  "npz_sha256": "7c0d1d3c0c876708f90b0adcb322ef88a53b088f812907b0fe422dca6e2e0f40",
+  "source": "Schawinski et al. 2010 GZ1 catalogue (http://galaxy-zoo-1.s3.amazonaws.com/schawinski_GZ_2010_catalogue.fits.gz)",
+  "license": "Galaxy Zoo 1 public data",
+  "recipe": "Rows with finite photometry. Labels: GZ1_MORPHOLOGY numeric codes (0,4,1,6,5 normal clusters; 3 = merger). Features: redshift + u-g, g-r, r-i, i-z colors (d=5); sigma/mass/L_O3 and BPT class not used.",
+  "features": [
+    "REDSHIFT",
+    "u_g",
+    "g_r",
+    "r_i",
+    "i_z"
+  ],
+  "anomaly_origin": "-1 = GZ1 morphology code 3 (merger), 866 rows (1.8%), per hunt note.",
+  "caveats": [
+    "k=5 normal morphology codes (master table says k=2); codes 5 and 6 are tiny (6 and 12 rows).",
+    "d=5 rather than ~10: only redshift and colors used; the master-table 10 photometric features are not all present."
+  ],
+  "source_sha256": "f3f5ffbd7913620445254ec3d8680aa2a07c45f18ad3ef6056a5e0a29d7e111a"
+}

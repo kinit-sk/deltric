@@ -1,0 +1,48 @@
+{
+  "id": "D34",
+  "name": "D34_daphnet",
+  "split": "holdout",
+  "split_source": "master table of DATASET_HUNT_2026-10-08.md",
+  "path": "/mnt/home/maseke423/data_hunt/built/holdout/D34_daphnet.npz",
+  "n": 1917887,
+  "d": 9,
+  "dtype": "float64",
+  "k_clusters": 2,
+  "clusters": [
+    "no_freeze",
+    "not_in_experiment"
+  ],
+  "anomaly_classes": [
+    "freeze"
+  ],
+  "n_anomaly": 110785,
+  "contamination": 0.057764,
+  "duplicate_feature_rows": 43963,
+  "label_encoding": {
+    "y": "-1 anomaly, 0..k-1 cluster (ordered by size)",
+    "source_y": "original class label"
+  },
+  "built": "2026-10-08",
+  "source_url": "https://archive.ics.uci.edu/static/public/245/daphnet+freezing+of+gait.zip",
+  "documentation": "https://archive.ics.uci.edu/dataset/245/daphnet+freezing+of+gait",
+  "citation": "Bächlin et al. (2010), IEEE TITB 14(2)",
+  "license": "CC BY 4.0",
+  "features": [
+    "ankle_fwd",
+    "ankle_vert",
+    "ankle_lat",
+    "thigh_fwd",
+    "thigh_vert",
+    "thigh_lat",
+    "trunk_fwd",
+    "trunk_vert",
+    "trunk_lat"
+  ],
+  "anomaly_origin": "natural",
+  "construction": "All 10 subject recordings (S01R01...S10R01 incl. R02 sessions, 19 files), per-sample rows, 9 accelerometer channels (cols 2-10); time column dropped. y=-1 where annotation==2 (freeze). Annotation 1 (no freeze) and 0 (not part of the experiment) kept as clusters 0/1 by size.",
+  "notes": "Rows = 1917887 (recipe ~1.9M). NaNs filled ffill/bfill (0). Subject/session-level structure is not encoded in y; users 4 and 10 have no freezes per the docs.",
+  "sha256": "4dc6b2ee93c60cfbed1d4a7beb06d6e85a61b617bde3e7086ac55c2bb2f0b27d",
+  "raw_sha256": {
+    "daphnet.zip": "27c6173b3acee75a69284903756b9011a00766c1bbb743c37fc884c5dbc39399"
+  }
+}

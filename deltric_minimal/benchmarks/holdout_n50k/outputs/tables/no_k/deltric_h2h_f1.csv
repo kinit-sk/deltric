@@ -1,0 +1,4 @@
+vs,compared,W,L,T,skipped (both < floor),mean Δ (deltric − other),sign-test p
+hdbscan,17,3,14,0,5,-0.15363200725679416,0.012725830078125
+umap_hdbscan,9,4,5,0,13,0.0467448336397637,1.0
+optics,15,3,12,0,7,-0.1667342031725574,0.03515625

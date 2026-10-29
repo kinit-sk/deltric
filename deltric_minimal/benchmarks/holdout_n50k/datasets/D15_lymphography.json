@@ -1,0 +1,30 @@
+{
+  "id": "D15",
+  "slug": "lymphography",
+  "split": "holdout",
+  "master_split": "holdout",
+  "n": 148,
+  "d": 18,
+  "k": 2,
+  "anomaly_count": 6,
+  "anomaly_rate": 0.04054,
+  "cluster_sizes": [
+    81,
+    61
+  ],
+  "construction_recipe": "UCI 63 lymphography 148 x 18. Anomaly = two tiny classes 1 and 4 (6 rows); clusters = classes 2 and 3.",
+  "anomaly_origin": "natural_rare_class",
+  "caveats": [
+    "Tiny n; cluster-level results are fragile."
+  ],
+  "source_urls": [
+    "https://archive.ics.uci.edu/static/public/63/lymphography.zip"
+  ],
+  "raw_sha256": {
+    "lymphography_uci63.zip": "082ff211040ad7dc2122e92441aa3eee494ab6496fecdcd86a440fe863ee5b6f"
+  },
+  "npz_sha256": "4f75fb65ed646bdc405ab07f8a04f81305a3ce65072d2d39852ecdb9210f140d",
+  "npz_file": "D15_lymphography.npz",
+  "seed": 42,
+  "format": "X float64 (n,d); y int64 (-1 anomaly, 0..k-1 clusters by size); source_y original label"
+}

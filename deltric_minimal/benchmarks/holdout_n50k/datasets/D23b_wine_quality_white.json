@@ -1,0 +1,33 @@
+{
+  "id": "D23b",
+  "slug": "wine_quality_white",
+  "split": "holdout",
+  "master_split": "holdout",
+  "n": 4898,
+  "d": 11,
+  "k": 5,
+  "anomaly_count": 25,
+  "anomaly_rate": 0.0051,
+  "cluster_sizes": [
+    2198,
+    1457,
+    880,
+    175,
+    163
+  ],
+  "construction_recipe": "UCI 186 wine quality white (4898 x 11 physicochemical). Anomaly = extreme quality scores ['3', '9'].",
+  "anomaly_origin": "natural_rare_class",
+  "caveats": [
+    "Master table rate 0.6-1.1% does not match stated q-sets (red 1.75%, white 0.5%); built with the stated q-sets."
+  ],
+  "source_urls": [
+    "https://archive.ics.uci.edu/static/public/186/wine+quality.zip"
+  ],
+  "raw_sha256": {
+    "wine_quality_uci186.zip": "3ed56667f4b828242bd732d7d1dd7f2861e54432239d7fa63877014cbb0304d4"
+  },
+  "npz_sha256": "881dbc26be417569086b882b293c2ba5d11349456473f4d6be095f17c84b9372",
+  "npz_file": "D23b_wine_quality_white.npz",
+  "seed": 42,
+  "format": "X float64 (n,d); y int64 (-1 anomaly, 0..k-1 clusters by size); source_y original label"
+}

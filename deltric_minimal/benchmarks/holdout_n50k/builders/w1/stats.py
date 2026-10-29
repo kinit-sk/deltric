@@ -1,0 +1,28 @@
+import sys, os, collections, numpy as np
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from loaders import *
+def show(name, X, lab):
+    c = collections.Counter(lab.tolist())
+    print(name, X.shape, dict(sorted(c.items(), key=lambda kv: str(kv[0]))), "nan", int(np.isnan(X).sum()), flush=True)
+X, l = load_D01(); show("D01", X, l)
+X, l = load_D02(); show("D02", X, l)
+X, l = load_yeast_uci(); show("yeast_uci", X, l)
+X, l = load_annthyroid_uci(); show("ann", X, l)
+X, l = load_breastw(); show("breastw", X, l)
+X, l = load_lympho(); show("lympho", X, l)
+X, l = load_wine(); show("wine", X, l)
+X, l = load_vertebral(); show("vert", X, l)
+X, l = load_oil_spill(); show("oil", X, l)
+X, l = load_wall_following(); show("wall", X, l)
+X, l = load_wine_quality("red"); show("wq red", X, l)
+X, l = load_wine_quality("white"); show("wq white", X, l)
+X, l = load_derm(); show("derm", X, l)
+X, l, b = load_gas_drift(); show("gas", X, l)
+print("gas batch sizes", np.bincount(b)[1:])
+X, l = load_segment(); show("segment", X, l)
+X, l = load_letter(); show("letter", X, l)
+X, l = load_optdigits_uci(); show("optdig", X, l)
+X, l = steel_uci(); show("steel", X, l)
+X, l = load_landsat_uci(); show("landsat", X, l)
+for did, f in [("D08_http_adbench","16_http.npz"),("D09_smtp_adbench","34_smtp.npz"),("D10_mnist_odds_adbench","24_mnist.npz"),("D13_pima_adbench","29_Pima.npz")]:
+    X, y = npz(did, f); print(did, X.shape, np.unique(y, return_counts=True))

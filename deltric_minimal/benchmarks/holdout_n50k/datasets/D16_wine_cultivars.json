@@ -1,0 +1,30 @@
+{
+  "id": "D16",
+  "slug": "wine_cultivars",
+  "split": "holdout",
+  "master_split": "holdout",
+  "n": 129,
+  "d": 13,
+  "k": 2,
+  "anomaly_count": 10,
+  "anomaly_rate": 0.07752,
+  "cluster_sizes": [
+    71,
+    48
+  ],
+  "construction_recipe": "UCI 109 wine 178 x 13; cultivar 1 downsampled to 10 rows (target 7.75%, seed 42); cultivars 2 and 3 kept in full as clusters.",
+  "anomaly_origin": "constructed (downsampled class)",
+  "caveats": [
+    "Different dataset from D23 (Vinho Verde)."
+  ],
+  "source_urls": [
+    "https://archive.ics.uci.edu/static/public/109/wine.zip"
+  ],
+  "raw_sha256": {
+    "wine_uci109.zip": "2bae62c4481220623579d4c4fb36b55652b6b75e06e49fa1981b8198362dfdab"
+  },
+  "npz_sha256": "88da1aa7c11fb22ef557df21318b93fc285820a47fe665b7e85cf1dfe91baf2c",
+  "npz_file": "D16_wine_cultivars.npz",
+  "seed": 42,
+  "format": "X float64 (n,d); y int64 (-1 anomaly, 0..k-1 clusters by size); source_y original label"
+}

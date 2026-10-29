@@ -1,0 +1,30 @@
+{
+  "name": "D82_uci_taiwan_bankruptcy",
+  "split": "holdout",
+  "source_split_master": "holdout",
+  "path": "/mnt/home/maseke423/data_hunt/built/holdout/D82_uci_taiwan_bankruptcy.npz",
+  "n": 6819,
+  "d": 95,
+  "k_clusters": 1,
+  "clusters": [
+    "0"
+  ],
+  "n_anomaly": 220,
+  "contamination": 0.03226279513125092,
+  "label_encoding": {
+    "y": "-1 anomaly, 0..k-1 cluster (ordered by size)",
+    "source_y": "original label"
+  },
+  "preprocessing": "Published/derived features, no scaling; evaluator standardizes per dataset.",
+  "npz_sha256": "e9c86ab939544da1f766e3c10df4c482b74ca7b2a5b31ccc396eb554399fa009",
+  "source": "UCI Taiwanese Bankruptcy Prediction (https://archive.ics.uci.edu/static/public/572/taiwanese+bankruptcy+prediction.zip)",
+  "license": "CC BY 4.0",
+  "recipe": "All 6,819 firms. Target 'Bankrupt?' dropped; 95 financial ratios as features.",
+  "features": "95 ratios (95 columns)",
+  "anomaly_origin": "-1 = bankrupt per TSE regulations (target=1), 220 rows (3.23%).",
+  "caveats": [
+    "Column names stripped of whitespace; NaN median-imputed.",
+    "Single normal class: k=1."
+  ],
+  "source_sha256": "c346f5ad2618cb198e7ed8306cf2f31fe3bb2ec60acdbbe1736788d50f269aac"
+}

@@ -1,0 +1,29 @@
+{
+  "id": "D10",
+  "slug": "mnist_odds_100px",
+  "split": "holdout",
+  "master_split": "holdout",
+  "n": 7603,
+  "d": 100,
+  "k": 1,
+  "anomaly_count": 700,
+  "anomaly_rate": 0.09207,
+  "cluster_sizes": [
+    6903
+  ],
+  "construction_recipe": "ODDS mnist 7,603 x 100 (100 random pixels); y==1 -> -1 (700 sampled digit-6 outliers), inliers -> cluster 0.",
+  "anomaly_origin": "constructed (ODDS sampling)",
+  "caveats": [
+    "Single inlier digit; weak clustering signal."
+  ],
+  "source_urls": [
+    "https://raw.githubusercontent.com/Minqi824/ADBench/main/adbench/datasets/Classical/24_mnist.npz"
+  ],
+  "raw_sha256": {
+    "24_mnist.npz": "be7706272325fdd3592c1be555ae1a82f916a2f8545f4f8cbaa548ab102cc44c"
+  },
+  "npz_sha256": "31a432833b7b20d847d442a266c3cfbb177e444bad3c3ee56877e751465de745",
+  "npz_file": "D10_mnist_odds_100px.npz",
+  "seed": 42,
+  "format": "X float64 (n,d); y int64 (-1 anomaly, 0..k-1 clusters by size); source_y original label"
+}

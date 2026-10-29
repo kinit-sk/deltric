@@ -1,0 +1,29 @@
+{
+  "id": "D9",
+  "slug": "smtp_kddcup99",
+  "split": "holdout",
+  "master_split": "holdout",
+  "n": 95156,
+  "d": 3,
+  "k": 1,
+  "anomaly_count": 30,
+  "anomaly_rate": 0.00032,
+  "cluster_sizes": [
+    95126
+  ],
+  "construction_recipe": "ODDS smtp (KDDCUP99 'smtp' slice) 95,156 x 3; y==1 -> -1, normal -> cluster 0.",
+  "anomaly_origin": "natural (labelled attacks in a simulated-traffic dataset)",
+  "caveats": [
+    "DARPA-simulated traffic via KDDCUP99; ultra-rare anomalies; single normal cluster."
+  ],
+  "source_urls": [
+    "https://raw.githubusercontent.com/Minqi824/ADBench/main/adbench/datasets/Classical/34_smtp.npz"
+  ],
+  "raw_sha256": {
+    "34_smtp.npz": "d2569fc9bc12115419e3f5b37d19921e10e6c26e5ad1e61064cfb0fbc402dfdd"
+  },
+  "npz_sha256": "a1df4db137458f1ea38f640f5966aaf7402a7fb688e63a1180d9cb6eef9064a6",
+  "npz_file": "D9_smtp_kddcup99.npz",
+  "seed": 42,
+  "format": "X float64 (n,d); y int64 (-1 anomaly, 0..k-1 clusters by size); source_y original label"
+}

@@ -1,0 +1,33 @@
+{
+  "id": "D7",
+  "slug": "satellite_adbench",
+  "split": "holdout",
+  "master_split": "holdout",
+  "n": 6435,
+  "d": 36,
+  "k": 3,
+  "anomaly_count": 2036,
+  "anomaly_rate": 0.31639,
+  "cluster_sizes": [
+    1533,
+    1508,
+    1358
+  ],
+  "construction_recipe": "ADBench 30_satellite.npz X with UCI 146 labels (row-aligned; verified == ADBench y). Anomaly = classes 2,4,5. Clusters = 1,3,7.",
+  "anomaly_origin": "constructed (class grouping)",
+  "caveats": [
+    "Same rows as D4/D22 with a different anomaly definition."
+  ],
+  "source_urls": [
+    "https://archive.ics.uci.edu/static/public/146/statlog+landsat+satellite.zip",
+    "https://raw.githubusercontent.com/Minqi824/ADBench/main/adbench/datasets/Classical/30_satellite.npz"
+  ],
+  "raw_sha256": {
+    "30_satellite.npz": "1f048f5686f1b8c16a227fdfa3c81a62cd9a92715714a6b24c69b1c5ad96b46e",
+    "statlog_landsat_uci146.zip": "7c54e0e11c872a1b0b647da370d596dcb06746159cce4121d92ccd70b7d7ce3c"
+  },
+  "npz_sha256": "2b861e9953916d4788a052a3f395b8961c7aa36c472745047808d28c3d9b6b76",
+  "npz_file": "D7_satellite_adbench.npz",
+  "seed": 42,
+  "format": "X float64 (n,d); y int64 (-1 anomaly, 0..k-1 clusters by size); source_y original label"
+}

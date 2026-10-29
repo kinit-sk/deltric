@@ -1,0 +1,54 @@
+{
+  "name": "D81_uci_default_credit_card",
+  "split": "holdout",
+  "source_split_master": "holdout",
+  "path": "/mnt/home/maseke423/data_hunt/built/holdout/D81_uci_default_credit_card.npz",
+  "n": 30000,
+  "d": 23,
+  "k_clusters": 1,
+  "clusters": [
+    "0"
+  ],
+  "n_anomaly": 6636,
+  "contamination": 0.2212,
+  "label_encoding": {
+    "y": "-1 anomaly, 0..k-1 cluster (ordered by size)",
+    "source_y": "original label"
+  },
+  "preprocessing": "Published/derived features, no scaling; evaluator standardizes per dataset.",
+  "npz_sha256": "96ec88bb800b2954a661f3e3f05f2c5de41027a3ac99722eaa0f96f50cd6daf2",
+  "source": "UCI Default of Credit Card Clients (https://archive.ics.uci.edu/static/public/350/default+of+credit+card+clients.zip)",
+  "license": "CC BY 4.0",
+  "recipe": "All 30,000 clients. ID and target dropped: 23 features (the UCI page's '24 attributes' includes ID).",
+  "features": [
+    "LIMIT_BAL",
+    "SEX",
+    "EDUCATION",
+    "MARRIAGE",
+    "AGE",
+    "PAY_0",
+    "PAY_2",
+    "PAY_3",
+    "PAY_4",
+    "PAY_5",
+    "PAY_6",
+    "BILL_AMT1",
+    "BILL_AMT2",
+    "BILL_AMT3",
+    "BILL_AMT4",
+    "BILL_AMT5",
+    "BILL_AMT6",
+    "PAY_AMT1",
+    "PAY_AMT2",
+    "PAY_AMT3",
+    "PAY_AMT4",
+    "PAY_AMT5",
+    "PAY_AMT6"
+  ],
+  "anomaly_origin": "-1 = default on next payment (target=1), 6,636 rows (22.1%).",
+  "caveats": [
+    "Single class of normal rows: k=1.",
+    "Anomaly rate 22% is far from the usual rare-anomaly regime."
+  ],
+  "source_sha256": "56c885f84457f6680f8438f02bfcdac9579323d8a94465ee5f26e32baa727602"
+}

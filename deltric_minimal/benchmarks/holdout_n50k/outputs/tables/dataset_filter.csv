@@ -1,0 +1,54 @@
+dataset,domain,best_ari,best_method,best_no_k_ari,best_no_k_method,kept_all,kept_no_k
+D2_mnist_clustbench_digits,images,0.4496920101470136,deltric,0.4496920101470136,deltric,True,True
+D10_mnist_odds_100px,images,0.4378290983989014,umap_hdbscan,0.4378290983989014,umap_hdbscan,True,True
+D46_mnist_test,images,0.5179735520433199,deltric,0.5179735520433199,deltric,True,True
+D48_cifar100,images,0.0191684016354481,kmeans,0.0024761595269689,hdbscan,False,False
+D50_caltech101,images,0.1029332240094881,birch,0.0148405649340409,hdbscan,True,False
+D51_caltech256,images,0.0343347218676096,birch,0.0016201314542276,hdbscan,False,False
+D52_stl10,images,0.0631889889120034,birch,0.0035983281228715,umap_hdbscan,False,False
+D53_orl_att,images,0.6548794896030246,birch,0.1937194348849846,umap_hdbscan,True,True
+D55_reuters21578,text: sentence embedding (768-d),0.4189544512758541,umap_hdbscan,0.4189544512758541,umap_hdbscan,True,True
+D58_dbpedia14,text: sentence embedding (768-d),0.6789659746632772,kmeans,0.57357403976218,deltric,True,True
+D59_huffpost,text: sentence embedding (768-d),0.1961204039729176,kmeans,0.0029573304798076,deltric,True,False
+D57_bbc_sport,text: TF-IDF (100-d),0.5115854520319271,birch,0.3889806250598265,umap_hdbscan,True,True
+D60_sms_spam,text: TF-IDF (100-d),0.0738712505999809,optics,0.0738712505999809,optics,False,False
+D62_cellbench_10x_5cl,biology: expression (PCA-50),0.980618118825256,birch,0.949571848283602,deltric,True,True
+D66_gtex_v8,biology: expression (PCA-50),0.706545281069708,birch,0.7028828988789845,deltric,True,True
+D67_allen_visp_alm,biology: expression (PCA-50),0.4983616380129692,kmeans,0.386538507442092,umap_hdbscan,True,True
+D68_tabula_muris_droplet,biology: expression (PCA-50),0.6527672819914204,umap_hdbscan,0.6527672819914204,umap_hdbscan,True,True
+D69_tabula_sapiens_v2,biology: expression (PCA-50),0.3665775190650344,deltric,0.3665775190650344,deltric,True,True
+D4_landsat_adbench,tabular (UCI/ODDS/ADBench),0.5315492649980075,genie,0.4170606478125199,deltric,True,True
+D6_yeast_adbench,tabular (UCI/ODDS/ADBench),0.1612045875074726,kmeans,0.069712788351791,deltric,True,False
+D7_satellite_adbench,tabular (UCI/ODDS/ADBench),0.4877386279861186,genie,0.3319750143254349,deltric,True,True
+D12_seismic_bumps,tabular (UCI/ODDS/ADBench),0.1718688116146025,kmeans,0.1097950425269549,umap_hdbscan,True,True
+D13_pima_diabetes,tabular (UCI/ODDS/ADBench),0.1177757311858912,birch,0.0164833026270728,umap_hdbscan,True,False
+D14_breastw_wisconsin_original,tabular (UCI/ODDS/ADBench),0.857640210223117,birch,0.1223354583731376,umap_hdbscan,True,True
+D15_lymphography,tabular (UCI/ODDS/ADBench),0.0866663168411038,kmeans,0.0428239097272079,umap_hdbscan,False,False
+D16_wine_cultivars,tabular (UCI/ODDS/ADBench),0.7451919785969101,kmeans,0.6789851920508022,deltric,True,True
+D17_vertebral_column,tabular (UCI/ODDS/ADBench),0.1209093173432282,genie,0.0607974899148364,optics,True,False
+D19_oil_spill_openml311,tabular (UCI/ODDS/ADBench),0.0024822133317631,hdbscan,0.0024822133317631,hdbscan,False,False
+D20_wall_following,tabular (UCI/ODDS/ADBench),0.0524186301630065,birch,0.0172197639617638,hdbscan,False,False
+D22_landsat_full_uci146,tabular (UCI/ODDS/ADBench),0.5925377420415197,genie,0.4427888237751627,deltric,True,True
+D23a_wine_quality_red,tabular (UCI/ODDS/ADBench),0.0663864611870559,birch,0.0393034437589561,deltric,False,False
+D23b_wine_quality_white,tabular (UCI/ODDS/ADBench),0.0554459969018565,birch,0.0115299131007335,hdbscan,False,False
+D24_dermatology,tabular (UCI/ODDS/ADBench),0.90228611550008,birch,0.8532806402282004,umap_hdbscan,True,True
+D29_exathlon,time series / sensors,0.1221988973246238,genie,0.0711492753010865,optics,True,False
+D30_hai,time series / sensors,0.2272506586169708,hdbscan,0.2272506586169708,hdbscan,True,True
+D34_daphnet,time series / sensors,0.241115221850351,genie,0.0276848834155783,hdbscan,True,False
+D38_wisdm,time series / sensors,0.0553464834713008,kmeans,0.0361582191526427,deltric,False,False
+D88_wisdm_v11_actitracker,time series / sensors,0.3277058221605707,kmeans,0.0281477317842479,deltric,True,False
+D8_http_kddcup99,network,0.0252403651560082,kmeans,0.005740543544711,hdbscan,False,False
+D9_smtp_kddcup99,network,0.0010826538263264,kmeans,8.29144880508762e-05,optics,False,False
+D43_litnet2020,network,0.0475400881220472,kmeans,0.0214216030372433,hdbscan,False,False
+D44_boun_ddos,network,0.0066298267728899,genie,0.001465303404552,hdbscan,False,False
+D70_nyc_taxi_2026_01,geospatial,0.5944254939802198,birch,0.0038470339246451,umap_hdbscan,True,False
+D71_chicago_crime,geospatial,0.0706112658964047,hdbscan,0.0706112658964047,hdbscan,False,False
+D72_nyc_311_requests,geospatial,0.0167058464863704,birch,0.0024318204628804,deltric,False,False
+D73_nyc_parking_violations,geospatial,0.4822045364663812,deltric,0.4822045364663812,deltric,True,True
+D74_airbnb_nyc,geospatial,0.0475753642544178,genie,0.0133900149765624,optics,False,False
+D75_intel_berkeley,geospatial,0.0114525798723221,genie,0.0078146776388847,deltric,False,False
+D78_blte_ethereum,finance,0.0459218262112237,birch,-6.439078777449097e-05,umap_hdbscan,False,False
+D81_uci_default_credit_card,finance,0.0653422983468292,optics,0.0653422983468292,optics,False,False
+D82_uci_taiwan_bankruptcy,finance,0.0690649148404866,deltric,0.0690649148404866,deltric,False,False
+D86_kepler_koi,astronomy,0.2218562790108599,genie,0.1990460004930751,umap_hdbscan,True,True
+D87_galaxy_zoo1_schawinski,astronomy,0.0351030334956709,birch,0.0015890792371947,umap_hdbscan,False,False

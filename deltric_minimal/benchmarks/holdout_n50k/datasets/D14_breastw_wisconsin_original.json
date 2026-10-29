@@ -1,0 +1,29 @@
+{
+  "id": "D14",
+  "slug": "breastw_wisconsin_original",
+  "split": "holdout",
+  "master_split": "holdout",
+  "n": 683,
+  "d": 9,
+  "k": 1,
+  "anomaly_count": 239,
+  "anomaly_rate": 0.34993,
+  "cluster_sizes": [
+    444
+  ],
+  "construction_recipe": "UCI 15 Breast Cancer Wisconsin (original) 699 rows, 16 '?' rows dropped -> 683 x 9. Anomaly = malignant (class 4).",
+  "anomaly_origin": "natural",
+  "caveats": [
+    "Distinct from ADBench wdbc (30 features)."
+  ],
+  "source_urls": [
+    "https://archive.ics.uci.edu/static/public/15/breast+cancer+wisconsin+original.zip"
+  ],
+  "raw_sha256": {
+    "breast_cancer_wisconsin_uci15.zip": "3f91e49bceb30c0de8ea988344357236f26ed8bd536415ac594226015b6fd84d"
+  },
+  "npz_sha256": "dab375b5bb16517accd3e48eedbc2ea45e69c1e34b448612ab45fd2d12f2e24f",
+  "npz_file": "D14_breastw_wisconsin_original.npz",
+  "seed": 42,
+  "format": "X float64 (n,d); y int64 (-1 anomaly, 0..k-1 clusters by size); source_y original label"
+}

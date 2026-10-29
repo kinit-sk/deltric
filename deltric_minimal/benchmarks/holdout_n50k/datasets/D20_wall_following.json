@@ -1,0 +1,29 @@
+{
+  "id": "D20",
+  "slug": "wall_following",
+  "split": "holdout",
+  "master_split": "holdout",
+  "n": 5456,
+  "d": 24,
+  "k": 3,
+  "anomaly_count": 328,
+  "anomaly_rate": 0.06012,
+  "cluster_sizes": [
+    2205,
+    2097,
+    826
+  ],
+  "construction_recipe": "UCI 194 wall-following sensor_readings_24, 5,456 x 24; label = robot action. Anomaly = Slight-Left-Turn (328).",
+  "anomaly_origin": "natural_rare_class",
+  "caveats": [],
+  "source_urls": [
+    "https://archive.ics.uci.edu/static/public/194/wall+following+robot+navigation+data.zip"
+  ],
+  "raw_sha256": {
+    "wall_following_uci194.zip": "7c1a3838be678585570fa7fa675217ee626b3aa277bb187dde627418b5e95ed2"
+  },
+  "npz_sha256": "db1fb43ad9e3cb0450583fd56c3b4c7c277d2d7a11bf8864733876ec29920b8d",
+  "npz_file": "D20_wall_following.npz",
+  "seed": 42,
+  "format": "X float64 (n,d); y int64 (-1 anomaly, 0..k-1 clusters by size); source_y original label"
+}

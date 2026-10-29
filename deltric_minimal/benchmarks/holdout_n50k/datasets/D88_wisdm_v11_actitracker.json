@@ -1,0 +1,35 @@
+{
+  "name": "D88_wisdm_v11_actitracker",
+  "split": "holdout",
+  "source_split_master": "holdout",
+  "path": "/mnt/home/maseke423/data_hunt/built/holdout/D88_wisdm_v11_actitracker.npz",
+  "n": 5348,
+  "d": 20,
+  "k_clusters": 6,
+  "clusters": [
+    "Walking",
+    "Jogging",
+    "Upstairs",
+    "Downstairs",
+    "Sitting",
+    "Standing"
+  ],
+  "n_anomaly": 0,
+  "contamination": 0.0,
+  "label_encoding": {
+    "y": "-1 anomaly, 0..k-1 cluster (ordered by size)",
+    "source_y": "original label"
+  },
+  "preprocessing": "Published/derived features, no scaling; evaluator standardizes per dataset.",
+  "npz_sha256": "269cc074c58c2eb3de64aa82a2335d2a46630104b9527501f153e2f2d163577b",
+  "source": "WISDM v1.1 Actitracker raw (https://www.cis.fordham.edu/wisdm/includes/datasets/latest/WISDM_ar_latest.tar.gz)",
+  "license": "unverified (WISDM lab, Fordham)",
+  "recipe": "Raw accelerometer 20 Hz samples grouped per (user, activity) in non-overlapping 200-sample (10 s) windows. Features per window: mean, std, min, max, median of x,y,z; mean |diff| of x,y,z; magnitude mean and std (20 features). Labels: activity (6 classes).",
+  "features": "20 window features",
+  "anomaly_origin": "NONE: no clean natural anomaly class. The rarest activity is a normal activity; this build is pure clustering (n_anomaly=0).",
+  "caveats": [
+    "Decision for coordinator: no anomalies in this build; keep only for pure-clustering HAR, or cut (per hunt doc).",
+    "Windows never cross user/activity boundaries; malformed lines skipped."
+  ],
+  "source_sha256": "e573791269aab4a629721cf04b6031b7cbf8e14261cd2bc86e65887a2bc592d7"
+}

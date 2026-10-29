@@ -1,0 +1,34 @@
+{
+  "id": "D4",
+  "slug": "landsat_adbench",
+  "split": "holdout",
+  "master_split": "holdout",
+  "n": 6435,
+  "d": 36,
+  "k": 4,
+  "anomaly_count": 1333,
+  "anomaly_rate": 0.20715,
+  "cluster_sizes": [
+    1533,
+    1508,
+    1358,
+    703
+  ],
+  "construction_recipe": "ADBench 19_landsat.npz X with UCI 146 labels (trn+tst row order). Anomaly = classes 4 (damp grey soil) and 5 (veg stubble); verified == ADBench y.",
+  "anomaly_origin": "constructed (class grouping)",
+  "caveats": [
+    "X is ADBench standardized; same X as D22 with a different anomaly definition."
+  ],
+  "source_urls": [
+    "https://archive.ics.uci.edu/static/public/146/statlog+landsat+satellite.zip",
+    "https://raw.githubusercontent.com/Minqi824/ADBench/main/adbench/datasets/Classical/19_landsat.npz"
+  ],
+  "raw_sha256": {
+    "19_landsat.npz": "ba17e2158c07469597b89db49d3982c874c6b713ff6670721ddc88969da77987",
+    "statlog_landsat_uci146.zip": "7c54e0e11c872a1b0b647da370d596dcb06746159cce4121d92ccd70b7d7ce3c"
+  },
+  "npz_sha256": "f87aefcb0988f751de03ab032241d224faf6fef9663c33ebb87fb82da2867cc4",
+  "npz_file": "D4_landsat_adbench.npz",
+  "seed": 42,
+  "format": "X float64 (n,d); y int64 (-1 anomaly, 0..k-1 clusters by size); source_y original label"
+}

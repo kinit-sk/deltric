@@ -1,0 +1,45 @@
+{
+  "name": "D44_boun_ddos",
+  "split": "holdout",
+  "npz": "/mnt/home/maseke423/data_hunt/built/holdout/D44_boun_ddos.npz",
+  "n": 17382940,
+  "d": 7,
+  "k_clusters": 1,
+  "clusters": [
+    "normal"
+  ],
+  "anomaly_classes": [
+    "flood"
+  ],
+  "n_anomaly": 386203,
+  "anomaly_rate": 0.022217357938300427,
+  "label_encoding": {
+    "y": "-1 anomaly, 0..k-1 cluster (ordered by size)",
+    "source_y": "original class label"
+  },
+  "preprocessing": "Published/derived features, no scaling; evaluator standardizes per dataset.",
+  "raw_sha256": {
+    "BOUN_TCP_Anon.csv": "ac76e51de4ca4e6420e1bd1710676b555d9fb5511499cb882e487fac1dbba5a9",
+    "BOUN_UDP_Anon.csv": "4ae44deb12bf710142e534e602b6aaa8657bba3c88ee51f92d0519e6598ba95c"
+  },
+  "sha256_npz": "6409781b1b0e6f74345da4d691978b3648785cd5b7e8dbdd3dbedcaf80adf8a1",
+  "built_date": "2026-10-08",
+  "source": "https://data.mendeley.com/datasets/mfnn9bh42m/1 (DOI 10.17632/mfnn9bh42m.1), files BOUN_TCP_Anon.csv + BOUN_UDP_Anon.csv",
+  "documentation": "Erhan et al., BOUN DDoS dataset (Mendeley Data v1, 2020); hping3 TCP-SYN and UDP floods on campus backbone with 4000+ live users",
+  "features": [
+    "Frame_length",
+    "TTL",
+    "SYN",
+    "ACK",
+    "RST",
+    "is_TCP",
+    "is_UDP"
+  ],
+  "construction": "One row per captured packet (TCP and UDP files concatenated, file order). Features: Frame_length; TTL (first value when comma-listed); SYN/ACK/RST flags (Set=1); protocol indicator (TCP file vs UDP file). Dropped: Time, Frame Number, source/destination IP and port (per recipe). Rows with wrong column count or non-numeric length dropped and counted in meta.",
+  "anomaly_origin": "Heuristic (no ground-truth column in the release): flood packets are those addressed to victim server 10.50.199.86 (SYN-only in TCP file; all packets in UDP file). Victim identified as dominant destination of SYN-only packets. Not verified against the paper's ground truth.",
+  "dropped_rows": {
+    "TCP": 0,
+    "UDP": 0
+  },
+  "caveats": "Labels are a victim-IP heuristic, not per-attack-flow truth; attack traffic uses spoofed sources. Single anomaly class; k=1 (normal cluster only). Packet-level rows, many duplicate feature vectors."
+}

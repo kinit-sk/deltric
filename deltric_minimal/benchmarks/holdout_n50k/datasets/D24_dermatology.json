@@ -1,0 +1,33 @@
+{
+  "id": "D24",
+  "slug": "dermatology",
+  "split": "holdout",
+  "master_split": "holdout",
+  "n": 366,
+  "d": 34,
+  "k": 5,
+  "anomaly_count": 20,
+  "anomaly_rate": 0.05464,
+  "cluster_sizes": [
+    112,
+    72,
+    61,
+    52,
+    49
+  ],
+  "construction_recipe": "UCI 33 dermatology 366 x 34; 8 '?' values in age imputed with column median. Anomaly = class 6 (pityriasis rubra pilaris, 20).",
+  "anomaly_origin": "natural_rare_class",
+  "caveats": [
+    "8 missing values imputed by median."
+  ],
+  "source_urls": [
+    "https://archive.ics.uci.edu/static/public/33/dermatology.zip"
+  ],
+  "raw_sha256": {
+    "dermatology_uci33.zip": "c86e681b3bd02d838b3602d88700b007952bb57eb80162c7ed8966d426f5c6c8"
+  },
+  "npz_sha256": "5b3192e85d9d0ed1ebb11bdacbb4e921fc87fb198fb30bb76811517285b10a1d",
+  "npz_file": "D24_dermatology.npz",
+  "seed": 42,
+  "format": "X float64 (n,d); y int64 (-1 anomaly, 0..k-1 clusters by size); source_y original label"
+}

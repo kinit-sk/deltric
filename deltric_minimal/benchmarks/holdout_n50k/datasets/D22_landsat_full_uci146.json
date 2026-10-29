@@ -1,0 +1,33 @@
+{
+  "id": "D22",
+  "slug": "landsat_full_uci146",
+  "split": "holdout",
+  "master_split": "holdout",
+  "n": 6435,
+  "d": 36,
+  "k": 5,
+  "anomaly_count": 626,
+  "anomaly_rate": 0.09728,
+  "cluster_sizes": [
+    1533,
+    1508,
+    1358,
+    707,
+    703
+  ],
+  "construction_recipe": "UCI 146 statlog landsat (sat.trn+sat.tst, 6,435 x 36, raw). Anomaly = class 4 (damp grey soil, 626). Clusters = classes 1,2,3,5,7.",
+  "anomaly_origin": "natural_rare_class",
+  "caveats": [
+    "Same rows as D4 (ADBench X); different anomaly. Master k=6 counts total classes; clusters=5."
+  ],
+  "source_urls": [
+    "https://archive.ics.uci.edu/static/public/146/statlog+landsat+satellite.zip"
+  ],
+  "raw_sha256": {
+    "statlog_landsat_uci146.zip": "7c54e0e11c872a1b0b647da370d596dcb06746159cce4121d92ccd70b7d7ce3c"
+  },
+  "npz_sha256": "fc01c967eded7efcfa9d74cc72cefb1f6ffef5f0d3630b4e389e649330132913",
+  "npz_file": "D22_landsat_full_uci146.npz",
+  "seed": 42,
+  "format": "X float64 (n,d); y int64 (-1 anomaly, 0..k-1 clusters by size); source_y original label"
+}

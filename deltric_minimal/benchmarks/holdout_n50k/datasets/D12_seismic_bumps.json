@@ -1,0 +1,29 @@
+{
+  "id": "D12",
+  "slug": "seismic_bumps",
+  "split": "holdout",
+  "master_split": "holdout",
+  "n": 2584,
+  "d": 11,
+  "k": 1,
+  "anomaly_count": 170,
+  "anomaly_rate": 0.06579,
+  "cluster_sizes": [
+    2414
+  ],
+  "construction_recipe": "UCI 266 seismic-bumps arff, 2,584 rows; 11 numeric features (genergy,gpuls,gdenergy,gdpuls,nbumps..nbumps7). Anomaly = class 1 (hazardous).",
+  "anomaly_origin": "natural",
+  "caveats": [
+    "d=11 numeric subset chosen here (nominal seismic/seismoacoustic/shift/ghazard and energy/maxenergy/nbumps89 dropped); ODDS feature set may differ."
+  ],
+  "source_urls": [
+    "https://archive.ics.uci.edu/static/public/266/seismic+bumps.zip"
+  ],
+  "raw_sha256": {
+    "seismic_bumps_uci266.zip": "0acf2dc3a5df784ec77d1b8bfc4f7754ca88d0278828ce0684e4b1f73e04c37b"
+  },
+  "npz_sha256": "d13e6512c29ca71677d5a5452e1bd60674e6fbe0bd9cd1e85775c75947da51b0",
+  "npz_file": "D12_seismic_bumps.npz",
+  "seed": 42,
+  "format": "X float64 (n,d); y int64 (-1 anomaly, 0..k-1 clusters by size); source_y original label"
+}
