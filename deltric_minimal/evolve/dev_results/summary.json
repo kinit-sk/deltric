@@ -1,0 +1,95 @@
+{
+  "program": "evolve/winner_9d37c75c.py",
+  "cache": "/home/mrtineu/Documents/deltric/deltric_minimal/evolve/cache",
+  "seed_matches_shipped": true,
+  "evaluator_metrics": {
+    "combined_score": 0.022830310465552596,
+    "valid": 1.0,
+    "objective": 0.022830310465552596,
+    "vs_shipped": 0.14308770053186792,
+    "s_all": 0.02289076397846558,
+    "s_a": 0.02052328398223738,
+    "s_b": 0.02040237695641141,
+    "mean_f1": 0.6730706471397958,
+    "mean_ari": 0.5584871877295423,
+    "mean_f1_delta": 0.04365926730077871,
+    "mean_ari_delta": 0.025876560160085865,
+    "precision": 0.7644461443123242,
+    "recall": 0.6622124837134824,
+    "claim_rate": 0.21506802792225202,
+    "runtime_s": 42.626379275956424,
+    "runtime_penalty": 0.0
+  },
+  "groups": {
+    "all": {
+      "none": {
+        "objective": 0.0,
+        "s_all": 0.0,
+        "mean_f1": 0.629411379839017,
+        "mean_ari": 0.5326106275694567,
+        "mean_precision": 0.6590488046823137,
+        "mean_recall": 0.6855641186179726,
+        "mean_claims": 0.0
+      },
+      "shipped": {
+        "objective": -0.12025739006631533,
+        "s_all": -0.1158300921926935,
+        "mean_f1": 0.5467268066745947,
+        "mean_ari": 0.543812508430689,
+        "mean_precision": 0.7577852714589141,
+        "mean_recall": 0.49855800882907614,
+        "mean_claims": 177.824
+      },
+      "evolved": {
+        "objective": 0.022830310465552596,
+        "s_all": 0.02289076397846558,
+        "mean_f1": 0.6730706471397958,
+        "mean_ari": 0.5584871877295423,
+        "mean_precision": 0.7644461443123242,
+        "mean_recall": 0.6622124837134824,
+        "mean_claims": 85.768
+      },
+      "evolved_vs_shipped_f1": {
+        "wins": 70,
+        "losses": 6,
+        "ties": 49,
+        "n": 125
+      }
+    },
+    "original": {
+      "none": {
+        "objective": 0.0,
+        "s_all": 0.0,
+        "mean_f1": 0.629411379839017,
+        "mean_ari": 0.5326106275694567,
+        "mean_precision": 0.6590488046823137,
+        "mean_recall": 0.6855641186179726,
+        "mean_claims": 0.0
+      },
+      "shipped": {
+        "objective": -0.12025739006631533,
+        "s_all": -0.1158300921926935,
+        "mean_f1": 0.5467268066745947,
+        "mean_ari": 0.543812508430689,
+        "mean_precision": 0.7577852714589141,
+        "mean_recall": 0.49855800882907614,
+        "mean_claims": 177.824
+      },
+      "evolved": {
+        "objective": 0.022830310465552596,
+        "s_all": 0.02289076397846558,
+        "mean_f1": 0.6730706471397958,
+        "mean_ari": 0.5584871877295423,
+        "mean_precision": 0.7644461443123242,
+        "mean_recall": 0.6622124837134824,
+        "mean_claims": 85.768
+      },
+      "evolved_vs_shipped_f1": {
+        "wins": 70,
+        "losses": 6,
+        "ties": 49,
+        "n": 125
+      }
+    }
+  }
+}

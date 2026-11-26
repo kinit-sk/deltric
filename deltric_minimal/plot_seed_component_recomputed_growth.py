@@ -42,6 +42,7 @@ sys.path.insert(0, str(ROOT))
 
 from utils_component_growth import (  # noqa: E402
     _assign_anomalies_cost_gate,
+    _assign_anomalies_evolved,
     _group_indices_by_label,
     _knn_core_distance,
     component_growth_graph,
@@ -2418,12 +2419,15 @@ def main() -> None:
         ),
     )
     parser.add_argument(
-        "--outlier-reassignment", choices=("cost_gate", "frozen_growth"),
-        default="cost_gate",
+        "--outlier-reassignment", choices=("evolved", "cost_gate", "frozen_growth"),
+        default="evolved",
         help=(
-            "Post-growth outlier reassignment rule. cost_gate is the prototype "
-            "cost-budgeted density-Dijkstra method; frozen_growth is the prior "
-            "component-relative growth fallback."
+            "Post-growth outlier reassignment rule. evolved (default) is the "
+            "cost-gate Dijkstra proposal followed by a member-likeness check "
+            "(OpenEvolve winner); cost_gate is the plain cost-budgeted "
+            "density-Dijkstra method; frozen_growth is the prior "
+            "component-relative growth fallback. The --outlier-cost-gate-* "
+            "options apply to evolved and cost_gate."
         ),
     )
     parser.add_argument(
@@ -2811,7 +2815,30 @@ def main() -> None:
         edge_keys, final_retained_mask, base_final_labels,
         base_final_component_points, args.component_growth_min_edges,
     )
-    if args.outlier_growth and args.outlier_reassignment == "cost_gate":
+    if args.outlier_growth and args.outlier_reassignment == "evolved":
+        reassigned_labels, cost_gate_metrics = _assign_anomalies_evolved(
+            base_prediction, edge_keys, lengths, X, state["X_proj"],
+            penalty_power=args.outlier_cost_gate_penalty_power,
+            reach=args.outlier_cost_gate_reach,
+            density_power=args.outlier_cost_gate_density_power,
+            density_k=args.outlier_cost_gate_density_k,
+        )
+        accepted_edge_mask = np.asarray(cost_gate_metrics.pop("grown_mask"), dtype=bool)
+        added_point_mask = (base_prediction < 0) & (reassigned_labels >= 0)
+        cost_gate_metrics.update({
+            "method": "evolved",
+            "added_outlier_count": int(np.count_nonzero(added_point_mask)),
+            "remaining_outlier_count": int(np.count_nonzero(reassigned_labels < 0)),
+            "edge_length_space": "standardized original space",
+            "density_space": "standardized original space",
+        })
+        outlier_growth_state = {
+            "assigned_labels": reassigned_labels,
+            "accepted_edge_mask": accepted_edge_mask,
+            "added_point_mask": added_point_mask,
+            "metrics": cost_gate_metrics,
+        }
+    elif args.outlier_growth and args.outlier_reassignment == "cost_gate":
         core_distance = (
             _knn_core_distance(X, args.outlier_cost_gate_density_k)
             if args.outlier_cost_gate_density_power != 0.0 else None

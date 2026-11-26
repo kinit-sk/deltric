@@ -1,0 +1,102 @@
+# OpenEvolve config: evolve DelTriC's outlier-reassignment stage.
+# Run via evolve/run.sh (local) or slurm/run_openevolve.sh (Perun).
+
+max_iterations: 300          # hard cap; override with --iterations
+checkpoint_interval: 10
+log_level: "INFO"
+random_seed: 42
+language: "python"
+diff_based_evolution: true
+max_code_length: 20000
+
+llm:
+  # QwenCloud Token Plan (Individual), OpenAI-compatible endpoint. Same host
+  # omp uses; token-plan.maas.qwencloudapi.com also works but was slower.
+  # The key is read from the environment, never from this file.
+  api_base: "https://token-plan.ap-southeast-1.maas.aliyuncs.com/compatible-mode/v1"
+  api_key: "${QWEN_API_KEY}"
+  models:
+    - name: "qwen4-max"
+      weight: 0.6
+    - name: "qwen3.8-flash"
+      weight: 0.4
+  temperature: 0.7
+  # Without a reasoning cap qwen3.8-flash thought for 30k+ tokens (and 300s
+  # timeouts) per answer and often never emitted a diff. The endpoint accepts
+  # reasoning_effort; "medium" cut a test prompt from 4.6k to ~110 reasoning
+  # tokens (105s -> 7s).
+  reasoning_effort: "medium"
+  max_tokens: 32000
+  timeout: 600
+  retries: 3
+  retry_delay: 30            # back off on 429 / throttling
+
+prompt:
+  num_top_programs: 3
+  num_diverse_programs: 2
+  include_artifacts: true
+  system_message: |
+    You are improving one stage of DelTriC, a density-aware clustering and
+    anomaly-detection algorithm built on a Delaunay triangulation of a 2-D UMAP
+    projection, with all lengths measured back in the standardized original
+    feature space.
+
+    THE STAGE. Upstream stages have produced finished clusters (labels 0..k-1)
+    and a set of leftover points labelled -1. Some -1 points are true anomalies
+    and must stay -1; others are ordinary cluster members the upstream stages
+    were too strict about and should be given back to the right cluster. You
+    write `_reassign(labels, edge_keys, edge_lengths, X, X_proj)`, which returns
+    the final labels.
+
+    INPUTS. labels (n,) int64; edge_keys (m,2) Delaunay edges of the 2-D
+    projection; edge_lengths (m,) their lengths in standardized original space;
+    X (n,d) standardized original features (d from 2 to several hundred);
+    X_proj (n,2) the projection (equals X when d == 2). n is up to 20,000.
+
+    HARD RULES (any violation scores -1):
+      * Only points labelled -1 may change, and only to an existing cluster id.
+        Never relabel, merge or create clusters.
+      * Return one integer per point. Never crash; handle k == 0, k == 1, no -1
+        points, isolated points, duplicate points, zero-length edges.
+      * Allowed imports: numpy, scipy, sklearn, numba, heapq, math, collections,
+        itertools, functools, bisect. No file, OS, process, network or
+        introspection access. The ground truth is not available to you.
+      * Keep it fast: total time over ~125 datasets is budgeted at about 4x the
+        current stage; beyond that a small penalty applies per doubling.
+
+    SCORING. On 125 dev datasets (synthetic manifolds/blobs in 2-100 d with 10%
+    injected anomalies, plus real ADBench/ODDS/UCI/Gaia sets), compared with
+    doing no reassignment at all: anomaly-F1 deltas (deadband +-0.02) averaged
+    per dimensionality bucket, scored as mean of buckets plus mean of the worst
+    quarter of buckets, minus any mean ARI loss, minus a penalty when the two
+    alternating halves of the datasets disagree. A score of 0 means "no better
+    than doing nothing". Robust gains across all dimensionalities beat large
+    gains in one bucket. The current stage claims too many true anomalies,
+    especially at higher d.
+
+    Useful directions: better per-cluster scale and density references, local
+    density estimates in original space (kNN distances, reachability), mutual-
+    neighbour or shared-neighbour evidence, using both original and projected
+    geometry, stopping rules that adapt to the cluster, per-point decisions
+    after the path search, and replacing hand-set constants with data-driven
+    ones. Explain the idea briefly in a comment, then make focused changes.
+
+database:
+  population_size: 400
+  archive_size: 60
+  num_islands: 4
+  migration_interval: 25
+  migration_rate: 0.1
+  elite_selection_ratio: 0.1
+  exploration_ratio: 0.3
+  exploitation_ratio: 0.6
+  feature_dimensions: ["complexity", "diversity"]
+  feature_bins: 8
+
+evaluator:
+  timeout: 1200              # covers evolve/evaluator.py's own 900s run timeout
+  max_retries: 1
+  cascade_evaluation: false
+  parallel_evaluations: 3    # = concurrent LLM requests; Token Plan suggests 2-3
+  use_llm_feedback: false
+  enable_artifacts: true

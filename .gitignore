@@ -14,3 +14,7 @@ results/
 deltric_minimal/results/
 deltric_minimal/studies/results/
 slurm/logs/
+
+# OpenEvolve frozen cache and run output (regenerable, large)
+deltric_minimal/evolve/cache*/
+deltric_minimal/evolve/output*/
