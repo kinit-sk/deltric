@@ -14,6 +14,37 @@ The launcher opens `http://127.0.0.1:8765`. Use `--no-browser` to keep the
 launcher from opening a tab, or `--port 8766` if the port is occupied. Stop
 the server with Ctrl+C. Saved work stays on disk.
 
+## Cloud deployment (tailnet-only)
+
+The lab runs on the KInIT cloud at **http://10.200.0.168:8765** for everyone
+on the KInIT VPN/tailnet. No application login: the address comes from the
+`ext02-vpn` floating-IP pool, which is only routed through the VPN, and the
+`deltric-lab` security group admits port 8765 only from the VPN subnet
+(`10.200.0.0/24`), the tailnet range (`100.64.0.0/10`), and the internal
+`192.168.2.0/24` network.
+
+- VM `deltric-lab`, CPU flavor `SCS-4V-16-50` (4 vCPU, 16 GB), Ubuntu 24.04,
+  50 GB persistent boot volume; no GPU. SSH via `ssh-icmp` with the
+  `martin-senkyr-key` key pair (`~/.ssh/id_ed25519_kinit`).
+- Code and development datasets live in `~/deltric` on the VM (holdout,
+  source, and raw directories excluded, as in the local runner). Recorded
+  case JSONs had their `source` paths rewritten to the VM checkout.
+- Python env `deltric_minimal/.venv` pins the same versions as the laptop
+  venv (numpy 2.5.2, scipy 1.18.0, scikit-learn 1.9.0, umap-learn 0.5.12,
+  numba 0.67.0, matplotlib 3.11.1, networkx 3.6.1, pandas 3.0.5,
+  statsmodels 0.14.6); pins in `~/requirements-lab.txt`.
+- systemd unit `deltric-lab.service` runs
+  `server.py --host 0.0.0.0 --port 8765 --public-host 10.200.0.168 --no-browser`
+  with single-threaded BLAS/numba. Restart: `sudo systemctl restart deltric-lab`;
+  logs: `journalctl -u deltric-lab`.
+- Saved work (cases, experiments, notes, workspaces) persists on the VM
+  volume and is shared by all tailnet users. To sync new local work, rsync
+  `deltric_lab/data/` and any new datasets, then restart the service.
+
+Connect first: `sudo tailscale up --login-server http://vpn.cloud.kinit.sk
+--accept-routes` (see the KInIT cluster wiki). The server still rejects
+foreign `Host` headers and cross-origin requests.
+
 ## Investigating Gaia
 
 1. Open **Gaia NGC 2632**, then **First harm**. Point 836 is a useful starting
@@ -117,8 +148,10 @@ deltric_lab/
 The Python engine observes the production gate with `sys.settrace`, including
 the exact ownership and budget branches. It does not replace the gate with a
 second implementation. Only one local compute job runs at a time; the browser
-remains interactive. The server binds to loopback and accepts same-origin local
-requests. The interface makes no external requests.
+remains interactive. By default the server binds to loopback and accepts
+same-origin local requests; `--host`/`--public-host` extend this to a named
+interface and hostname for the tailnet deployment. The interface makes no
+external requests.
 
 ## Interpretation and current limits
 

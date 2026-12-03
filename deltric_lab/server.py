@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Loopback-only, dependency-free HTTP server for DelTriC Lab."""
+"""Dependency-free HTTP server for DelTriC Lab (loopback by default)."""
 from __future__ import annotations
 
 import argparse
@@ -30,6 +30,7 @@ TRACE_LOCK = threading.Lock()
 POOL = ThreadPoolExecutor(max_workers=1, thread_name_prefix='lab-job')
 CACHE = OrderedDict()
 JOBS = {}
+PUBLIC_HOST = None
 for folder in ('cases', 'experiments', 'snapshots', 'notes', 'workspaces', 'logs', 'exports'):
     (DATA / folder).mkdir(parents=True, exist_ok=True)
 
@@ -237,7 +238,10 @@ class Handler(BaseHTTPRequestHandler):
     def valid_host(self):
         host = self.headers.get('Host', '').split(':')[0]
         origin = self.headers.get('Origin')
-        return host in ('127.0.0.1', 'localhost') and (not origin or
+        allowed = ('127.0.0.1', 'localhost')
+        if PUBLIC_HOST:
+            allowed += (PUBLIC_HOST,)
+        return host in allowed and (not origin or
             urlparse(origin).netloc == self.headers.get('Host'))
 
     def do_GET(self):
@@ -371,10 +375,17 @@ class Handler(BaseHTTPRequestHandler):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--port', type=int, default=8765)
+    parser.add_argument('--host', default='127.0.0.1',
+        help='bind address; use the VPN interface address for tailnet-only serving')
+    parser.add_argument('--public-host', default=None,
+        help='hostname or IP teammates use; also accepted in Host/Origin checks')
     parser.add_argument('--no-browser', action='store_true')
     args = parser.parse_args()
-    server = ThreadingHTTPServer(('127.0.0.1', args.port), Handler)
-    url = f'http://127.0.0.1:{server.server_port}'
+    global PUBLIC_HOST
+    PUBLIC_HOST = args.public_host
+    server = ThreadingHTTPServer((args.host, args.port), Handler)
+    display = args.public_host or args.host
+    url = f'http://{display}:{server.server_port}'
     print(f'DelTriC Lab → {url}\nSaved work → {DATA}', flush=True)
     if not args.no_browser:
         webbrowser.open(url)
