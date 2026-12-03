@@ -2012,6 +2012,266 @@ def _assign_anomalies_cost_gate(
     return owner, diagnostics
 
 
+# Tuned constants of the evolved reassignment stage (OpenEvolve winner
+# ``evolve/winner_9d37c75c.py``). They are part of the method, not user knobs.
+_EVOLVED_VOTE_K = 20          # original-space kNN used for neighbour-label votes
+_EVOLVED_MAX_HOP_MULT = 5.0   # largest single relative hop on a distorting projection
+_EVOLVED_VERIFY_K = 8         # members used for the spacing-ratio check
+_EVOLVED_RATIO_MARGIN = 1.15
+_EVOLVED_RATIO_FLOOR = 1.15
+_EVOLVED_CENT_MARGIN = 1.25
+_EVOLVED_VETO_MARGIN = 0.92
+_EVOLVED_SEED_ON = 0.45       # leftover fraction where relaxation starts ...
+_EVOLVED_SEED_FULL = 0.80     # ... and where it is complete
+_EVOLVED_SUP_RESCUE = 0.35
+_EVOLVED_SUP_WEAK = 0.12
+_EVOLVED_RESCUE_CAP = 1.35
+
+
+def _assign_anomalies_evolved(
+    labels: np.ndarray,
+    edge_keys: np.ndarray,
+    orig_edge_sizes: np.ndarray,
+    X: np.ndarray,
+    X_proj: np.ndarray,
+    *,
+    penalty_power: float = 0.5,
+    reach: float = 15.0,
+    density_power: float = 0.5,
+    density_k: int = 15,
+) -> tuple[np.ndarray, dict[str, object]]:
+    """Cost-gate proposal followed by a member-likeness check (default stage).
+
+    Phase 1 is the density-weighted Dijkstra of ``_assign_anomalies_cost_gate``
+    with two changes: above 2-D the reach shrinks with dimension, and when the
+    projection distorts original-space lengths no single relative hop may exceed
+    ``_EVOLVED_MAX_HOP_MULT``.  Phase 2 (skipped when the projection is
+    length-faithful, e.g. native 2-D) un-claims a proposed point unless it
+    looks like a member of its cluster: its spacing to the nearest members,
+    relative to those members' own spacing, must sit inside a fence built
+    from the members' own spread; it must lie inside the cluster's centroid
+    radius band; a rival cluster must not be clearly closer in the
+    original-space kNN; and it must not be a point whose neighbourhood holds
+    almost no members.  Strong kNN-vote support can rescue a borderline
+    spacing ratio.
+
+    ``X`` is the standardized original data and ``X_proj`` the 2-D layout the
+    Delaunay graph was built on.  Only ``-1`` points change, and only to an
+    existing cluster, so clusters never merge.
+    """
+    labels = np.asarray(labels, dtype=np.int64)
+    edge_keys = np.asarray(edge_keys, dtype=np.int64).reshape(-1, 2)
+    el = np.asarray(orig_edge_sizes, dtype=np.float64)
+    X = np.asarray(X, dtype=np.float64)
+    X_proj = np.asarray(X_proj, dtype=np.float64)
+    n = int(labels.size)
+    n_edges = len(edge_keys)
+    k_max = int(labels.max()) + 1 if np.any(labels >= 0) else 0
+    d = int(X.shape[1])
+    out = labels.copy()
+    diagnostics: dict[str, object] = {
+        "mode": "evolved cost-gate proposal + member-likeness check",
+        "penalty_power": float(penalty_power),
+        "reach": float(reach),
+        "effective_reach": float(reach),
+        "density_power": float(density_power),
+        "density_k": int(density_k),
+        "faithful_projection": bool(d <= 2),
+        "seed_relaxation": 0.0,
+        "n_anomalies_in": int(np.count_nonzero(labels < 0)),
+        "n_anomalies_out": 0,
+        "n_proposed": 0,
+        "n_rejected": 0,
+        "n_claims": 0,
+        "grown_mask": np.zeros(n_edges, dtype=bool),
+    }
+    if k_max == 0 or n < 3 or n_edges == 0 or diagnostics["n_anomalies_in"] == 0:
+        diagnostics["n_anomalies_out"] = diagnostics["n_anomalies_in"]
+        return out, diagnostics
+
+    nk = int(min(max(density_k, _EVOLVED_VOTE_K), n - 1))
+    dd, ii = NearestNeighbors(n_neighbors=nk + 1).fit(X).kneighbors(X)
+    dd = np.asarray(dd, dtype=np.float64)[:, 1:]
+    ii = np.asarray(ii, dtype=np.int64)[:, 1:]
+    kc = int(min(density_k, dd.shape[1]))
+    core = np.maximum(dd[:, :kc].mean(axis=1), 1e-12)
+    neighbour_labels = labels[ii]  # frozen labels of each point's original-space kNN
+
+    # A projection is length-faithful when X_proj is X (native 2-D) or the
+    # original/projected edge-length ratio is nearly constant.
+    faithful = d <= 2
+    if not faithful and X_proj.shape[0] == n and X_proj.shape[1] >= 2:
+        pl = np.linalg.norm(X_proj[edge_keys[:, 0]] - X_proj[edge_keys[:, 1]], axis=1)
+        good = (pl > 1e-12) & (el > 1e-12)
+        if int(good.sum()) >= 10:
+            rr = el[good] / pl[good]
+            med = float(np.median(rr))
+            if med > 0:
+                faithful = (float(np.percentile(rr, 90))
+                            - float(np.percentile(rr, 10))) / med < 0.10
+
+    # A large leftover fraction means the upstream stages were too strict, so
+    # relax the check.  At high d many leftovers are legitimate (distance
+    # concentration), so the relaxation fades with dimension.
+    seed_raw = float(np.clip(
+        (float(np.mean(labels < 0)) - _EVOLVED_SEED_ON)
+        / (_EVOLVED_SEED_FULL - _EVOLVED_SEED_ON), 0.0, 1.0))
+    seed = seed_raw * max(0.0, 1.0 - 0.04 * max(d - 4, 0))
+    effective_reach = reach if d <= 2 else reach / (
+        1.0 + 0.03 * max(d - 2, 0) * (1.0 - seed))
+    hop_cap = float("inf") if faithful else _EVOLVED_MAX_HOP_MULT
+    diagnostics.update(effective_reach=float(effective_reach),
+                       faithful_projection=bool(faithful), seed_relaxation=seed)
+
+    adjacency: list[list[tuple[int, int]]] = [[] for _ in range(n)]
+    for e in range(n_edges):
+        u, v = int(edge_keys[e, 0]), int(edge_keys[e, 1])
+        adjacency[u].append((v, e))
+        adjacency[v].append((u, e))
+
+    lu, lv = labels[edge_keys[:, 0]], labels[edge_keys[:, 1]]
+    intra = (lu >= 0) & (lu == lv)
+    global_median = float(np.median(el))
+    ssum = np.bincount(lu[intra], weights=el[intra], minlength=k_max)
+    scnt = np.bincount(lu[intra], minlength=k_max)
+    avg = np.maximum(np.where(scnt > 0, ssum / np.maximum(scnt, 1), global_median), 1e-12)
+
+    dref = np.full(k_max, max(float(np.median(core)), 1e-12))
+    for c in range(k_max):
+        m = core[labels == c]
+        if m.size:
+            dref[c] = max(float(np.median(m)), 1e-12)
+
+    # Phase 1: density-weighted Dijkstra proposal.
+    exp = 1.0 + float(penalty_power)
+    claim_edge = np.full(n, -1, dtype=np.int64)
+    heap: list[tuple[float, float, int, int, int]] = []
+    for c in range(k_max):
+        for node in np.flatnonzero(labels == c):
+            for nb, e in adjacency[int(node)]:
+                if labels[nb] != c:
+                    r = el[e] * (core[nb] / dref[c]) ** density_power / avg[c]
+                    if r ** exp <= effective_reach and r <= hop_cap:
+                        heapq.heappush(heap, (r ** exp, r, nb, c, e))
+    while heap:
+        dist, mh, node, c, e = heapq.heappop(heap)
+        if out[node] != -1 or mh > hop_cap:
+            continue
+        out[node] = c
+        claim_edge[node] = e
+        for nb, ne in adjacency[node]:
+            if out[nb] != -1:
+                continue
+            r = el[ne] * (core[nb] / dref[c]) ** density_power / avg[c]
+            nc, nmh = dist + r ** exp, max(mh, r)
+            if nc <= effective_reach and nmh <= hop_cap:
+                heapq.heappush(heap, (nc, nmh, nb, c, ne))
+
+    claimed = np.flatnonzero((labels == -1) & (out >= 0))
+    diagnostics["n_proposed"] = int(claimed.size)
+
+    # Phase 2: member-likeness check.  On a length-faithful projection the
+    # Dijkstra costs already are original-space geometry, so it is skipped.
+    if claimed.size and not faithful:
+        cl = out[claimed]
+        order = np.argsort(cl, kind="stable")
+        claimed, cl = claimed[order], cl[order]
+        bounds = np.searchsorted(cl, np.arange(k_max + 1))
+
+        # Competition veto: a rival cluster with at least as many kNN votes
+        # must be meaningfully closer, not just barely.
+        P = int(claimed.size)
+        rl, rd = neighbour_labels[claimed], dd[claimed]
+        msk = rl >= 0
+        fi = np.broadcast_to(np.arange(P)[:, None], rl.shape)[msk]
+        fl, fd = rl[msk], rd[msk]
+        cnt = np.bincount(fi * k_max + fl, minlength=P * k_max).reshape(P, k_max)
+        tot = np.bincount(fi * k_max + fl, weights=fd,
+                          minlength=P * k_max).reshape(P, k_max)
+        mean = np.divide(tot, cnt, out=np.full_like(tot, np.inf), where=cnt > 0)
+        rows = np.arange(P)
+        n_own = cnt[rows, cl].copy()
+        own_mean = mean[rows, cl].copy()
+        cnt[rows, cl] = 0
+        mean[rows, cl] = np.inf
+        rival = np.where(cnt >= np.maximum(n_own, 2)[:, None], mean, np.inf).min(axis=1)
+        veto = (n_own >= 1) & (rival < own_mean * _EVOLVED_VETO_MARGIN)
+
+        for c in range(k_max):
+            a, b = int(bounds[c]), int(bounds[c + 1])
+            if a >= b:
+                continue
+            pts = claimed[a:b]
+            mem = np.flatnonzero(labels == c)
+            if mem.size == 0:
+                out[pts] = -1
+                continue
+
+            # Centroid radius band: rejects far-off points and shell-hole points.
+            cent = X[mem].mean(axis=0)
+            radii = np.linalg.norm(X[mem] - cent, axis=1)
+            rad_hi = max(float(np.percentile(radii, 95)) if mem.size >= 5
+                         else float(radii.max()),
+                         float(dref[c]), 1e-12) * _EVOLVED_CENT_MARGIN
+            lo_rad = 0.0
+            if mem.size >= 8:
+                r25, r50, r75 = np.percentile(radii, [25, 50, 75])
+                lo_rad = max(0.0, min(float(r25) - 1.5 * (float(r75) - float(r25)),
+                                      0.9 * float(r50)))
+
+            # Spacing ratio: mean distance to the nearest members over those
+            # members' core distance.  The fence comes from the members' own
+            # ratios, so it adapts to cluster density and tightens by itself
+            # under high-d distance concentration.
+            nkc = int(min(_EVOLVED_VERIFY_K, mem.size))
+            nn = NearestNeighbors(n_neighbors=nkc).fit(X[mem])
+            thr, lo_ratio, mid = 1.5, 0.0, 1.0
+            if mem.size > 1:
+                kk = int(min(_EVOLVED_VERIFY_K + 1, mem.size))
+                sd, si = nn.kneighbors(X[mem], n_neighbors=kk)
+                sd, si = sd[:, 1:], si[:, 1:]
+                if sd.shape[1] > 0:
+                    own = sd.mean(axis=1) / np.maximum(core[mem[si]].mean(axis=1), 1e-12)
+                    q25, q50, q75, q90 = np.percentile(own, [25, 50, 75, 90])
+                    spread = max(float(q90 - q50), 1e-6)
+                    thr = (max(float(q90) * _EVOLVED_RATIO_MARGIN, _EVOLVED_RATIO_FLOOR)
+                           + 1.5 * seed * spread)
+                    mid = float(q50)
+                    lo_ratio = max(0.0, min(
+                        float(q25) - 1.5 * (float(q75) - float(q25)),
+                        0.9 * float(q50))) * (1.0 - seed)
+
+            pd, pi = nn.kneighbors(X[pts])
+            ratio = pd.mean(axis=1) / np.maximum(core[mem[pi]].mean(axis=1), 1e-12)
+            dc = np.linalg.norm(X[pts] - cent, axis=1)
+
+            # kNN-vote evidence (robust to high-d concentration): a peripheral
+            # member keeps several members among its neighbours, an anomaly's
+            # neighbourhood is other leftovers.
+            sup_own = (neighbour_labels[pts] == c).sum(axis=1)
+            sup_rival = (neighbour_labels[pts] >= 0).sum(axis=1) - sup_own
+            s_med = float(np.median((neighbour_labels[mem] == c).sum(axis=1)))
+            near_member = pd[:, 0] <= 2.0 * float(np.median(core[mem]))
+            rescue_min = (max(3.0, _EVOLVED_SUP_RESCUE * s_med)
+                          * (1.0 + 0.02 * max(d - 5, 0)))
+            strong = (sup_own >= rescue_min) & (sup_own > sup_rival) & near_member
+            rescue = strong & (ratio <= thr * _EVOLVED_RESCUE_CAP)
+            weak = ((sup_own <= max(1.0, _EVOLVED_SUP_WEAK * s_med))
+                    & (sup_own <= sup_rival) & (ratio > mid))
+
+            bad = (~np.isfinite(ratio) | ((ratio > thr) & ~rescue) | (ratio < lo_ratio)
+                   | (dc > rad_hi) | (dc < lo_rad) | veto[a:b] | weak)
+            bad &= pd[:, 0] > 1e-12  # an exact duplicate of a member is a member
+            out[pts[bad]] = -1
+
+    accepted = (labels == -1) & (out >= 0)
+    diagnostics["grown_mask"][claim_edge[accepted]] = True
+    diagnostics["n_claims"] = int(np.count_nonzero(accepted))
+    diagnostics["n_rejected"] = diagnostics["n_proposed"] - diagnostics["n_claims"]
+    diagnostics["n_anomalies_out"] = int(np.count_nonzero(out < 0))
+    return out, diagnostics
+
+
 def _sequential_growth(edge_keys: np.ndarray, lengths: np.ndarray,
                        projected_lengths: np.ndarray, initial_mask: np.ndarray,
                        seed_labels: np.ndarray,
@@ -2545,12 +2805,15 @@ def main() -> None:
         ),
     )
     parser.add_argument(
-        "--outlier-reassignment", choices=("cost_gate", "frozen_growth"),
-        default="cost_gate",
+        "--outlier-reassignment", choices=("evolved", "cost_gate", "frozen_growth"),
+        default="evolved",
         help=(
-            "Post-growth outlier reassignment rule. cost_gate is the prototype "
-            "cost-budgeted density-Dijkstra method; frozen_growth is the prior "
-            "component-relative growth fallback."
+            "Post-growth outlier reassignment rule. evolved (default) is the "
+            "cost-gate Dijkstra proposal followed by a member-likeness check "
+            "(OpenEvolve winner); cost_gate is the plain cost-budgeted "
+            "density-Dijkstra method; frozen_growth is the prior "
+            "component-relative growth fallback. The --outlier-cost-gate-* "
+            "options apply to evolved and cost_gate."
         ),
     )
     parser.add_argument(
@@ -2940,7 +3203,30 @@ def main() -> None:
         edge_keys, final_retained_mask, base_final_labels,
         base_final_component_points, args.component_growth_min_edges,
     )
-    if args.outlier_growth and args.outlier_reassignment == "cost_gate":
+    if args.outlier_growth and args.outlier_reassignment == "evolved":
+        reassigned_labels, cost_gate_metrics = _assign_anomalies_evolved(
+            base_prediction, edge_keys, lengths, X, state["X_proj"],
+            penalty_power=args.outlier_cost_gate_penalty_power,
+            reach=args.outlier_cost_gate_reach,
+            density_power=args.outlier_cost_gate_density_power,
+            density_k=args.outlier_cost_gate_density_k,
+        )
+        accepted_edge_mask = np.asarray(cost_gate_metrics.pop("grown_mask"), dtype=bool)
+        added_point_mask = (base_prediction < 0) & (reassigned_labels >= 0)
+        cost_gate_metrics.update({
+            "method": "evolved",
+            "added_outlier_count": int(np.count_nonzero(added_point_mask)),
+            "remaining_outlier_count": int(np.count_nonzero(reassigned_labels < 0)),
+            "edge_length_space": "standardized original space",
+            "density_space": "standardized original space",
+        })
+        outlier_growth_state = {
+            "assigned_labels": reassigned_labels,
+            "accepted_edge_mask": accepted_edge_mask,
+            "added_point_mask": added_point_mask,
+            "metrics": cost_gate_metrics,
+        }
+    elif args.outlier_growth and args.outlier_reassignment == "cost_gate":
         core_distance = (
             _knn_core_distance(X, args.outlier_cost_gate_density_k)
             if args.outlier_cost_gate_density_power != 0.0 else None
