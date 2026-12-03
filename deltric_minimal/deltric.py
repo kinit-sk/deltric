@@ -16,6 +16,11 @@ class DelTriC:
     The default values reproduce the validated current-stage configuration.
     Native 2-D data uses only original-space geometry; its legacy projected
     growth argument is retained for compatibility but deliberately ignored.
+
+    ``outlier_reassignment`` picks the final stage that reclaims ``-1`` points:
+    ``"evolved"`` (default, the OpenEvolve winner: cost-gate Dijkstra proposal
+    plus a member-likeness check) or ``"cost_gate"`` (the previous default,
+    Dijkstra only). The ``outlier_cost_gate_*`` values apply to both.
     """
 
     def __init__(
@@ -35,6 +40,7 @@ class DelTriC:
         gomory_shape_score_min=12.0,
         gomory_min_partition_fraction=0.2,
         boundary_edge_expansion_hops=2,
+        outlier_reassignment="evolved",
         outlier_cost_gate_reach=15.0,
         outlier_cost_gate_reach_2d=15.0,
         outlier_cost_gate_penalty_power=0.5,
@@ -60,6 +66,9 @@ class DelTriC:
         self.gomory_shape_score_min = gomory_shape_score_min
         self.gomory_min_partition_fraction = gomory_min_partition_fraction
         self.boundary_edge_expansion_hops = boundary_edge_expansion_hops
+        if outlier_reassignment not in {"evolved", "cost_gate"}:
+            raise ValueError("outlier_reassignment must be 'evolved' or 'cost_gate'")
+        self.outlier_reassignment = outlier_reassignment
         self.outlier_cost_gate_reach = outlier_cost_gate_reach
         self.outlier_cost_gate_reach_2d = outlier_cost_gate_reach_2d
         self.outlier_cost_gate_penalty_power = outlier_cost_gate_penalty_power
@@ -104,7 +113,7 @@ class DelTriC:
                 "--gomory-hu-boundary-edges-only", "--boundary-edge-expansion-hops", str(self.boundary_edge_expansion_hops),
                 "--restore-intra-component-edges",
                 "--interior-real-restoration", "--growth-restoration-mode", "real",
-                "--outlier-growth", "--outlier-reassignment", "cost_gate",
+                "--outlier-growth", "--outlier-reassignment", self.outlier_reassignment,
                 "--outlier-cost-gate-penalty-power", str(self.outlier_cost_gate_penalty_power),
                 "--outlier-cost-gate-density-power", str(self.outlier_cost_gate_density_power),
                 "--outlier-cost-gate-density-k", str(self.outlier_cost_gate_density_k), "--no-outlier-cost-gate-density-clip",
