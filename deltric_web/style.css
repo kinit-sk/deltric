@@ -1,0 +1,128 @@
+:root {
+  --ink: #17293a;
+  --muted: #5b6b7a;
+  --line: #d9e1e7;
+  --grid: #e6ecf0;
+  --bg: #eef2f4;
+  --card: #fff;
+  --accent: #13695e;
+  --accent-hover: #0f564d;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  color: var(--ink);
+  background: var(--bg);
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; padding: 10px 10px 40px; }
+
+.hero {
+  background: var(--ink);
+  color: #fff;
+  border-radius: 0 0 22px 22px;
+  padding: 44px 54px 50px;
+  max-width: 1600px;
+  margin: 0 auto;
+}
+.hero h1 {
+  font-size: clamp(2.6rem, 6vw, 4.6rem);
+  line-height: 0.95;
+  letter-spacing: -0.05em;
+  margin: 0 0 22px;
+}
+.hero p { margin: 0; color: #d7e1e8; font-size: 1.02rem; }
+
+main { max-width: 1600px; margin: 0 auto; }
+
+.toolbar {
+  display: flex; align-items: center; justify-content: space-between; gap: 16px;
+  margin: 24px 0 18px;
+}
+.status { margin: 0; color: var(--muted); }
+.status.error { color: #b3261e; }
+
+button {
+  font: inherit; color: var(--ink); background: #fff;
+  border: 1px solid var(--line); border-radius: 6px;
+  padding: 7px 11px; cursor: pointer;
+}
+button:hover:not(:disabled) { border-color: #a9b6c1; }
+button:disabled { cursor: default; opacity: 0.55; }
+button:focus-visible, input:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+
+.run {
+  background: var(--accent); color: #fff; border: none; font-weight: 650;
+  padding: 12px 18px; border-radius: 6px;
+}
+.run:hover:not(:disabled) { background: var(--accent-hover); }
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 12px;
+  align-items: start;
+}
+
+.card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 22px 22px 20px;
+  min-width: 0;
+}
+.card h2 { font-size: 1.08rem; margin: 0 0 14px; }
+.card-head { display: flex; justify-content: space-between; align-items: baseline; }
+.muted { color: var(--muted); font-size: 0.9rem; }
+
+.plot {
+  display: block; width: 100%; aspect-ratio: 1;
+  background: #f7f9fa; border: 1px solid var(--line); border-radius: 8px;
+}
+.plot .gridline { stroke: var(--grid); stroke-width: 0.35; }
+.plot .frame { fill: none; stroke: #d0d9e0; stroke-width: 0.35; }
+.drawable { cursor: crosshair; touch-action: none; }
+.algo .plot { transition: opacity 0.15s; }
+.algo.stale .plot { opacity: 0.45; }
+.algo.busy .plot { opacity: 0.45; }
+
+.hint { color: var(--muted); font-size: 0.9rem; margin: 14px 0 10px; }
+.buttons { display: flex; flex-wrap: wrap; gap: 6px; }
+hr { border: 0; border-top: 1px solid var(--line); margin: 16px 0 12px; }
+.label { margin: 0 0 8px; font-size: 0.9rem; color: var(--muted); }
+
+.params {
+  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px;
+  grid-template-rows: auto auto auto; row-gap: 6px;
+  margin-bottom: 16px; min-height: 134px; align-content: start;
+}
+/* Subgrid lines up title, input and hint rows even when one title wraps. */
+.params label {
+  display: grid; grid-row: span 3; grid-template-rows: subgrid;
+  font-weight: 650; font-size: 0.9rem; align-items: end;
+}
+.params small { align-self: start; }
+.params input {
+  font: inherit; font-weight: 400; width: 100%;
+  border: 1px solid #c4cfd8; border-radius: 4px; padding: 6px 8px;
+}
+.params small { font-weight: 400; color: var(--muted); font-size: 0.78rem; line-height: 1.35; }
+.params input:invalid { border-color: #b3261e; }
+
+.summary { font-weight: 650; font-size: 0.92rem; margin: 14px 0 8px; min-height: 1.2em; }
+.summary .time { font-weight: 400; color: var(--muted); }
+.summary.error { color: #b3261e; font-weight: 500; }
+.legend {
+  list-style: none; padding: 0; margin: 0 0 12px;
+  display: flex; flex-wrap: wrap; gap: 4px 12px; font-size: 0.82rem; min-height: 1.2em;
+}
+.legend li { display: inline-flex; align-items: center; gap: 5px; white-space: nowrap; }
+.legend .dot { width: 9px; height: 9px; border-radius: 50%; display: inline-block; }
+.legend .dot.other { background: transparent; border: 1.5px solid #9aa6b1; }
+.legend .x { font-size: 0.8rem; line-height: 1; }
+.about { color: var(--muted); font-size: 0.9rem; margin: 0; }
+
+.footnote { color: var(--muted); font-size: 0.88rem; margin-top: 16px; }
+
+@media (max-width: 640px) {
+  .hero { padding: 32px 24px 36px; }
+  .toolbar { flex-direction: column; align-items: stretch; }
+}

@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Same points. Different clusters.</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="hero">
+    <h1>Same points.<br>Different clusters.</h1>
+    <p>Draw a dataset and compare how four algorithms group the same points.
+      Everything runs in your browser.</p>
+  </header>
+
+  <main>
+    <div class="toolbar">
+      <p id="status" class="status" role="status">Loading the Python runtime…</p>
+      <button id="run" class="run" type="button" disabled>
+        <span aria-hidden="true">▶</span> Run clustering
+      </button>
+    </div>
+
+    <div class="grid">
+      <section class="card dataset" aria-labelledby="dataset-title">
+        <div class="card-head">
+          <h2 id="dataset-title">Dataset</h2>
+          <span id="count" class="muted">0 points</span>
+        </div>
+        <svg id="canvas" class="plot drawable" viewBox="-4 -4 108 108"
+             role="img" aria-label="Drawing area"></svg>
+        <p class="hint">Click or drag to add points. Right-click to remove one.</p>
+        <div class="buttons">
+          <button id="undo" type="button">Undo</button>
+          <button id="clear" type="button">Clear</button>
+        </div>
+        <hr>
+        <p class="label">Examples</p>
+        <div class="buttons" id="examples"></div>
+      </section>
+
+      <section class="card algo" data-algo="kmeans" aria-labelledby="kmeans-title">
+        <h2 id="kmeans-title">K-means</h2>
+        <div class="params">
+          <label>Clusters (k)
+            <input type="number" name="k" value="3" min="1" max="50" step="1">
+            <small>Number of cluster centers.</small>
+          </label>
+        </div>
+        <svg class="plot" viewBox="-4 -4 108 108" role="img" aria-label="K-means result"></svg>
+        <p class="summary"></p>
+        <ul class="legend"></ul>
+        <p class="about">Assigns every point to its nearest center. Never marks noise.</p>
+      </section>
+
+      <section class="card algo" data-algo="dbscan" aria-labelledby="dbscan-title">
+        <h2 id="dbscan-title">DBSCAN</h2>
+        <div class="params">
+          <label>Epsilon (ε)
+            <input type="number" name="eps" value="8" min="0.1" step="any">
+            <small>Radius on the 0–100 grid.</small>
+          </label>
+          <label>Minimum samples
+            <input type="number" name="min_samples" value="4" min="1" step="1">
+            <small>Points required in a neighborhood.</small>
+          </label>
+        </div>
+        <svg class="plot" viewBox="-4 -4 108 108" role="img" aria-label="DBSCAN result"></svg>
+        <p class="summary"></p>
+        <ul class="legend"></ul>
+        <p class="about">Connects points in dense neighborhoods of one fixed radius.</p>
+      </section>
+
+      <section class="card algo" data-algo="hdbscan" aria-labelledby="hdbscan-title">
+        <h2 id="hdbscan-title">HDBSCAN</h2>
+        <div class="params">
+          <label>Min cluster size
+            <input type="number" name="min_cluster_size" value="8" min="2" step="1">
+            <small>Smallest group kept as a cluster.</small>
+          </label>
+          <label>Minimum samples
+            <input type="number" name="min_samples" value="4" min="1" step="1">
+            <small>Sets how conservative density is.</small>
+          </label>
+        </div>
+        <svg class="plot" viewBox="-4 -4 108 108" role="img" aria-label="HDBSCAN result"></svg>
+        <p class="summary"></p>
+        <ul class="legend"></ul>
+        <p class="about">Tries every density level and keeps the most stable clusters.</p>
+      </section>
+
+      <section class="card algo" data-algo="deltric" aria-labelledby="deltric-title">
+        <h2 id="deltric-title">DelTriC</h2>
+        <div class="params">
+          <label>Seed limit
+            <input type="number" name="seed_limit" value="0.1" min="0" step="any">
+            <small>Controls which short edges seed clusters.</small>
+          </label>
+          <label>Growth limit
+            <input type="number" name="growth_limit" value="1.5" min="0" step="any">
+            <small>Controls how far seeds can grow.</small>
+          </label>
+        </div>
+        <svg class="plot" viewBox="-4 -4 108 108" role="img" aria-label="DelTriC result"></svg>
+        <p class="summary"></p>
+        <ul class="legend"></ul>
+        <p class="about">Grows clusters along a Delaunay triangulation of the points.</p>
+      </section>
+    </div>
+
+    <p class="footnote">Colors rank clusters by size within each result. Crosses mark noise.
+      Gray circles mark clusters outside the largest ten. Press Enter in any setting to run again.</p>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
