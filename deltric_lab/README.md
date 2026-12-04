@@ -47,9 +47,11 @@ foreign `Host` headers and cross-origin requests.
 
 ## Investigating Gaia
 
-1. Open **Gaia NGC 2632**, then **First harm**. Point 836 is a useful starting
-   example in the previously recorded case: source cluster 16 absorbs it at
-   claim 4, and all 12 fixed sources in that cluster are true anomalies.
+1. Open **Gaia NGC 2632**, then **First harm**. The evolved stage proposes 64
+   points and the member-likeness check un-claims 50 of them; only 7 true
+   anomalies end up absorbed (the old cost gate absorbed 55). The
+   **Rejected by member-likeness** filter and the Cost-anatomy rejection table
+   list every un-claimed proposal.
 2. Use **Single** for a large canvas, **Split** for a comparison, or **Focus
    mode** to give the graph the workspace. Scroll to zoom, drag to pan, and
    click to inspect. Zoom survives scrubbing, selection, and reloads. Linked
@@ -64,18 +66,22 @@ foreign `Host` headers and cross-origin requests.
    Space plays/pauses, arrows step, F fits all, S splits, Escape clears selection.
 5. The inspector shows the winning path, every hop's edge length, cluster mean,
    density ratio, hop cost, and cumulative cost. Competing attempts distinguish
-   acceptance, existing ownership, and over-budget attempts that were never
-   queued. Future evidence is faded. Click a path point or graph neighbor to
-   follow the investigation.
+   proposals, existing ownership, over-budget attempts, single-hop-cap blocks,
+   and proposals later un-claimed by the member-likeness check. Future evidence
+   is faded; evolved queue evidence appears once the replay reaches the final
+   claim, because the check runs after the whole proposal phase. Click a path
+   point or graph neighbor to follow the investigation.
 6. **Cost anatomy** compares successful normal/anomaly claim costs, hop ratios,
    and source contamination. Click a ratio point or source-cluster table row
    to investigate it in the main canvas.
-7. **Experiments** saves reach/penalty/density variants and reach sweeps. The
-   density-floor switch runs the production gate's `density_clip=True` variant.
+7. **Experiments** saves reach/penalty/density variants and reach sweeps, with
+   a stage selector: **Evolved** (the shipped default: dimension-adjusted reach,
+   a single-hop cap on distorting projections, and the member-likeness check)
+   or **Cost gate** (the previous plain density-Dijkstra stage). The
+   density-floor switch runs the cost gate's `density_clip=True` variant.
    Every experiment holds the graph, source labels, and core distances fixed.
    Opening one automatically compares it with its recorded default. Experiments
-   retain a frozen baseline snapshot even after a fresh dataset run. An example
-   zero-reach run is saved for NGC 2632.
+   retain a frozen baseline snapshot even after a fresh dataset run.
 8. **Notebook** saves editable observations with their run, selected point,
    and replay frame. **Return to evidence** restores that context. Unsubmitted
    draft text is also included in the saved workspace.
@@ -99,8 +105,12 @@ inspector states the destination's majority label.
 | `blobs_varied_density__d2__n2000__anom10` | Reassignment helps: F1 0.51 → 0.72, ARI 0.73 → 0.91. All 199 normal claims match; only 4 anomalies are absorbed. Point 1136 (claim 3) is a one-hop claim from source 828 into cluster 66: 368 fixed sources, no anomalies, cost 2.37. |
 | `11_v2_moons_2d_2500__anom10` | F1 +0.13. All 149 normal claims match, but 29 anomalies are absorbed. This mixed case shows good and bad claims side by side. Normal claims start at claim 9 (point 1057). |
 | `other/square` | A clean run: 146 normal claims, all matching, and no anomalies in the data. |
-| `gaia_ic_2391` | The Gaia counterpart: nine normal claims, no absorbed anomalies, F1 unchanged. Compare its hop costs with NGC 2632. |
+| `gaia_ic_2391` | The Gaia counterpart: four normal claims survive the evolved member-likeness check (four more proposals are un-claimed), no absorbed anomalies, F1 unchanged. Compare its hop costs with NGC 2632. |
 | `varied_2d_5c` | 351 normal claims; 47 land in a cluster with a different majority label. Use the **mismatch** filter to see where clean claims still go to the wrong cluster. |
+| `adbench_mammography` | New case, biggest F1 gain (+0.22): 3,009 claims, the member-likeness check un-claims 175 proposals, only 14 anomalies absorbed. |
+| `candidates/colleague/training/2d__other__hdbscan` | New case, worst F1 regression (−0.10): 98 anomalies absorbed with no rejections — native 2-D skips the member-likeness phase, so the cost gate alone decides. |
+| `testing/real_world/hcv` | New real-world case: 14 of 18 proposals un-claimed by the check; compare its rejection reasons with the Gaia clusters. |
+| `59_h2mg_64_50`, `61_h2mg_64_70` | New high-dimensional (64-D) Gaussian mixtures without labelled anomalies: 112 / 127 recovered points, ARI-only evaluation. |
 
 A majority match is evidence, not proof. Gaia cases contain only one normal
 class, so every normal claim matches there.
@@ -120,8 +130,10 @@ Existing diagnostic cases are read from
 `deltric_minimal/studies/results/reassignment_diagnostics/cases/`. New cases
 are stored here and take precedence over that original cache. A changed dataset
 or pipeline fingerprint is marked in the UI. Reassignment is always replayed
-against the current production gate and checked against the saved final labels.
-A case that no longer replays must be regenerated.
+against the current production stage (evolved by default) and checked against
+the saved final labels. A case that no longer replays must be regenerated.
+Cases recorded before the evolved stage became the default carry the old
+`diagnostics-v2` fingerprint and are marked stale until re-recorded.
 
 ## Files and persistence
 
@@ -145,9 +157,10 @@ deltric_lab/
     exports/           Run evidence bundles
 ```
 
-The Python engine observes the production gate with `sys.settrace`, including
-the exact ownership and budget branches. It does not replace the gate with a
-second implementation. Only one local compute job runs at a time; the browser
+The Python engine observes the production stages with `sys.settrace`, including
+the exact ownership, budget, hop-cap, and member-likeness branches. It does not
+replace them with a second implementation. Only one local compute job runs at
+a time; the browser
 remains interactive. By default the server binds to loopback and accepts
 same-origin local requests; `--host`/`--public-host` extend this to a named
 interface and hostname for the tailnet deployment. The interface makes no
@@ -172,14 +185,20 @@ external requests.
   unassigned neighbors reachable in one further hop within the remaining budget;
   it is not a sorted live heap display.
 - Hypothetical independent routes ignore competing ownership. They do not prove
-  that a candidate should win. The old route comparator is only exposed with
-  density floor off; actual queue evidence works with both floor settings.
+  that a candidate should win. The route comparator is only exposed for the
+  cost-gate stage with density floor off; evolved runs show their actual
+  proposals, hop-cap blocks, and member-likeness rejections instead.
+- The evolved stage's member-likeness check runs after the whole proposal
+  phase, so its queue evidence is faded until the replay reaches the final
+  claim. Native 2-D data is length-faithful: no hop cap and no check phase.
+  Above 2-D the reach shrinks with dimension (shown as **Evolved budget** in
+  the inspector); the frontier layer uses that effective budget.
 - Upstream stages show reconstructed memberships, not every internal pruning or
   growth decision. The detailed queue evidence concerns reassignment.
-- Experiments offer the existing formula and its density-floor variant. Entirely
-  new reassignment algorithms require adding engine support. Perun execution is
-  intentionally deferred; the case/experiment format can later support imported
-  remote runs.
+- Experiments offer both shipped stages (evolved and cost gate) and the cost
+  gate's density-floor variant. Entirely new reassignment algorithms require
+  adding engine support. Perun execution is intentionally deferred; the
+  case/experiment format can later support imported remote runs.
 
 Run evidence tests:
 

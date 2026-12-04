@@ -15,7 +15,7 @@ class EvidenceTests(unittest.TestCase):
             lengths=np.array([1., 1., 1., 1., 1., 1., 40.]),
             core=np.array([1., 1., .5, 2., 1., 1., 1., 1.]),
         )
-        self.settings = dict(reach=4., penalty=.5, density=.5)
+        self.settings = dict(reach=4., penalty=.5, density=.5, stage='cost_gate')
         self.meta = dict(settings=self.settings)
 
     def test_matches_production_and_reports_competition(self):
@@ -91,6 +91,75 @@ class EvidenceTests(unittest.TestCase):
             self.assertEqual(point['visible_path'], [final['path'][0]] + [h['node'] for h in visible_hops])
             for hop in visible_hops:
                 self.assertEqual(point['path'][point['path'].index(hop['node']) - 1], hop['parent'])
+
+
+class EvolvedEvidenceTests(unittest.TestCase):
+    """Evolved stage on a recorded Gaia case: proposals, rejections, parity."""
+
+    @classmethod
+    def setUpClass(cls):
+        import json
+        from pathlib import Path
+        root = Path(__file__).resolve().parents[1]
+        cases = root / 'deltric_minimal/studies/results/reassignment_diagnostics/cases'
+        row = json.loads((cases / 'gaia_ngc_2632.json').read_text())
+        if row.get('stage') != 'evolved':
+            raise unittest.SkipTest('Gaia NGC 2632 case not yet re-recorded with the evolved stage')
+        cls.data = engine.load_case(cases.parent, row)
+        cls.settings = {**row['settings'], 'stage': 'evolved', 'density_clip': False}
+        cls.meta = dict(settings=cls.settings)
+        cls.replay_run = engine.replay(cls.data, cls.settings)
+
+    def test_matches_evolved_production_and_separates_rejections(self):
+        expected, info = engine.evolved_gate(self.data['base'], self.data['edges'],
+            self.data['lengths'], self.data['X'], self.data['xy'],
+            penalty_power=self.settings['penalty'], reach=self.settings['reach'],
+            density_power=self.settings['density'])
+        np.testing.assert_array_equal(self.replay_run['final'], expected)
+        self.assertEqual(len(self.replay_run['claims']), info['n_claims'])
+        self.assertEqual(len(self.replay_run['rejected']), info['n_rejected'])
+        self.assertGreater(len(self.replay_run['rejected']), 0)
+        self.assertEqual(len(self.replay_run['claims']) + len(self.replay_run['rejected']), info['n_proposed'])
+        claimed = {int(c[0]) for c in self.replay_run['claims']}
+        self.assertFalse(claimed & {int(r[0]) for r in self.replay_run['rejected']})
+        for r in self.replay_run['rejected']:
+            self.assertEqual(int(self.replay_run['final'][int(r[0])]), -1)
+
+    def test_rejected_point_evidence_and_final_visibility(self):
+        node = int(self.replay_run['rejected'][0][0])
+        last = len(self.replay_run['claims'])
+        early = engine.point_evidence(self.replay_run, self.meta, node, 0)
+        final = engine.point_evidence(self.replay_run, self.meta, node, last)
+        self.assertTrue(final['rejected'])
+        self.assertIn('member-likeness', final['explanation'])
+        self.assertEqual(final['final'], -1)
+        self.assertTrue(all(not e['visible'] for e in early['proposals']))
+        self.assertTrue(any(e['status'] == 'rejected' and e['visible'] for e in final['proposals']))
+        self.assertTrue(any(e['status'] == 'proposed' for e in final['proposals']))
+
+    def test_evolved_context_matches_production_budget(self):
+        context = engine.evolved_context(self.data, self.settings)
+        _, info = engine.evolved_gate(self.data['base'], self.data['edges'],
+            self.data['lengths'], self.data['X'], self.data['xy'],
+            penalty_power=self.settings['penalty'], reach=self.settings['reach'],
+            density_power=self.settings['density'])
+        self.assertAlmostEqual(context['effective_reach'], info['effective_reach'])
+        self.assertAlmostEqual(context['seed_relaxation'], info['seed_relaxation'])
+        self.assertEqual(context['faithful'], info['faithful_projection'])
+
+    def test_cost_gate_experiment_on_same_case_still_replays(self):
+        settings = {**self.settings, 'stage': 'cost_gate'}
+        run = engine.replay(self.data, settings)
+        expected, info = engine.gate(self.data['base'], self.data['edges'],
+            self.data['lengths'], len(self.data['base']), settings['penalty'],
+            settings['reach'], core_distance=self.data['core'],
+            density_power=settings['density'], density_clip=False)
+        np.testing.assert_array_equal(run['final'], expected)
+        self.assertEqual(len(run['claims']), info['n_claims'])
+        self.assertEqual(len(run['rejected']), 0)
+        point = engine.point_evidence(run, dict(settings=settings),
+            int(run['claims'][0][0]), len(run['claims']))
+        self.assertIsNone(point['context'])
 
 
 if __name__ == '__main__':

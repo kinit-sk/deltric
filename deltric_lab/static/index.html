@@ -161,6 +161,7 @@
               <option value="anomalies">True anomalies</option>
               <option value="absorbed">Absorbed anomalies</option>
               <option value="unassigned">Unassigned now</option>
+              <option value="rejected">Rejected by member-likeness</option>
               <option value="changed">Claimed so far</option>
               <option value="normals">True normals</option>
               <option value="normal-match">Normal claims · majority match</option>
@@ -334,10 +335,18 @@
             >
           </div>
           <div id="cluster-cost-table" class="table-scroll"></div>
+          <div class="table-heading">
+            <h3>Proposals the member-likeness check un-claimed</h3>
+            <span class="subtitle"
+              >Evolved stage only · these points stayed outliers.</span
+            >
+          </div>
+          <div id="rejected-table" class="table-scroll"></div>
           <div class="notice">
             Successful claims alone cannot explain why a point stayed
             unassigned. Select that point in Explore to inspect recorded
-            over-budget attempts and candidate routes.
+            over-budget attempts, hop-cap blocks, member-likeness rejections,
+            and candidate routes.
           </div>
         </section>
         <section id="tab-experiments" class="tab-content">
@@ -380,6 +389,15 @@
                 step="any"
                 value="0.5"
                 required /></label
+            ><label
+              >Reassignment stage<select id="stage">
+                <option value="evolved" selected>
+                  Evolved · proposal + member-likeness
+                </option>
+                <option value="cost_gate">
+                  Cost gate · plain Dijkstra
+                </option>
+              </select></label
             ><label class="check floor"
               ><input type="checkbox" id="density-clip" /> Floor density ratio
               at 1

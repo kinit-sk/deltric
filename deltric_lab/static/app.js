@@ -469,6 +469,7 @@ async function openDataset(name, { run = null, restore = true } = {}) {
     for (const key of ["reach", "penalty", "density"])
       $(key).value = data.meta.settings[key];
     $("density-clip").checked = !!data.meta.settings.density_clip;
+    $("stage").value = data.meta.settings.stage || "evolved";
     $("timeline").max = total();
     $("tab-explore").classList.remove("hidden");
     $("unrecorded-panel")?.remove();
@@ -486,7 +487,9 @@ async function openDataset(name, { run = null, restore = true } = {}) {
       await inspectPoint(S.selected, false);
     else renderInspector();
     status(
-      `Verified production replay · ${compact(data.claims.length)} accepted claims · ${compact(data.event_summary.budget)} over-budget attempts`,
+      `Verified production replay · ${compact(data.claims.length)} accepted claims` +
+        (data.rejected?.length ? ` · ${compact(data.rejected.length)} un-claimed by member-likeness` : "") +
+        ` · ${compact(data.event_summary.budget)} over-budget attempts`,
     );
     localStorage.setItem("deltric-last-dataset", name);
     scheduleSave();
@@ -930,7 +933,10 @@ class Plot {
     // Frontier uses production hop costs and current ownership, not projected lengths.
     const frontier = new Set();
     if ($("frontier").checked && view === "current" && !(stages() && S.frame < stages())) {
-      const settings = S.data.meta.settings;
+      const settings = S.data.meta.settings,
+        context = S.data.context,
+        budget = context ? context.effective_reach : settings.reach,
+        hopCap = context ? context.hop_cap : Infinity;
       for (let i = 0; i < S.data.edges.length; i++) {
         const [u, v] = S.data.edges[i];
         for (const [parent, node] of [
@@ -948,7 +954,9 @@ class Plot {
               (1 + settings.penalty),
             parentClaim = S.claimMap.get(parent),
             parentCost = parentClaim ? parentClaim.claim[2] : 0;
-          if (parentCost + hop <= settings.reach) frontier.add(node);
+          if (parentCost + hop <= budget &&
+              (S.data.lengths[i] / ref.mean_edge) * rho ** settings.density <= hopCap)
+            frontier.add(node);
         }
       }
     }
@@ -1073,6 +1081,7 @@ class Plot {
 }
 const plots = [new Plot("canvas-a", "a"), new Plot("canvas-b", "b")];
 function pointAllowed(node, labels) {
+  const rejectedSet = S.rejectedSet || new Set();
   const cluster = $("cluster-focus").value;
   if (
     cluster !== "all" &&
@@ -1087,6 +1096,7 @@ function pointAllowed(node, labels) {
     (filter === "anomalies" && S.data.y[node] < 0) ||
     (filter === "normals" && S.data.y[node] >= 0) ||
     (filter === "unassigned" && labels[node] < 0) ||
+    (filter === "rejected" && rejectedSet.has(node)) ||
     (filter === "absorbed" &&
       S.data.y[node] < 0 &&
       S.data.base[node] < 0 &&
@@ -1104,6 +1114,7 @@ function renderPlots() {
   S.claimMap = new Map(
     S.data.claims.map((c, i) => [c[0], { index: i + 1, claim: c }]),
   );
+  S.rejectedSet = new Set((S.data.rejected || []).map((r) => r[0]));
   S.regionSet = new Set(S.region);
   for (const plot of plots) plot.draw();
 }
@@ -1232,7 +1243,10 @@ function renderInspector() {
     upstream = stages() && S.frame < stages(),
     count = claimCount(),
     hopVisible = (h) => !upstream && h.claim <= count,
-    proposalVisible = (e) => !upstream && (e.status === "accepted" ? e.at < count : e.at <= count),
+    evolved = (S.data.meta.settings.stage || "evolved") === "evolved",
+    proposalVisible = (e) => !upstream && (evolved
+      ? count >= S.data.claims.length
+      : e.status === "accepted" ? e.at < count : e.at <= count),
     explanation = upstream
       ? `Visible upstream stage: ${S.data.stage_names[S.frame]}. This point currently has label ${S.visible[p.node]}. The evidence below describes its later reassignment.`
       : p.base < 0 && p.claim !== null
@@ -1242,6 +1256,9 @@ function renderInspector() {
         : p.explanation;
   const ref = p.source;
   const owner = S.visible[p.node], outcome = pointOutcome(p.truth, owner);
+  const rejection = p.rejected && S.rejectedSet.has(p.node)
+    ? '<div class="notice" style="margin-top:8px">The member-likeness check un-claimed this point after the proposal phase. It stayed an outlier.</div>'
+    : "";
   let html = `<div class="point-heading"><h3>Point #${p.node}</h3><span class="tag">${p.truth < 0 ? "TRUE ANOMALY" : "TRUE NORMAL"}</span></div><div class="point-outcome"><span class="tag ${outcome.tone}">${outcome.text}</span><small>At the current frame</small></div><p class="explanation">${esc(explanation)}</p><div class="point-stats">${[
     ["Truth", p.truth < 0 ? "Anomaly" : p.truth],
     ["Visible owner", owner < 0 ? "Unassigned" : owner],
@@ -1256,12 +1273,12 @@ function renderInspector() {
     )
     .join(
       "",
-    )}</div><button id="note-point" style="width:100%;margin-top:12px;font-size:11px">✎ Write an observation</button>`;
+    )}</div>${rejection}${p.context ? `<div class="inspector-section"><h3>Evolved budget</h3><p>Effective reach ${num(p.context.effective_reach, 4)} (dimension-adjusted from ${num(S.data.meta.settings.reach, 4)})${p.context.faithful ? " · length-faithful projection, no hop cap or member-likeness phase" : ` · single-hop cap ${num(p.context.hop_cap, 2)} · member-likeness check active`}${p.context.seed_relaxation > 0 ? ` · leftover relaxation ${num(p.context.seed_relaxation, 3)}` : ""}</p></div>` : ""}<button id="note-point" style="width:100%;margin-top:12px;font-size:11px">✎ Write an observation</button>`;
   if (ref) {
     html += `<div class="inspector-section"><h3>Destination source cluster <span>${p.final}</span></h3><p>${ref.size} fixed source points · ${ref.anomalies} true anomalies (${num((100 * ref.anomalies) / ref.size, 0)}%)</p>${ref.anomalies === ref.size ? '<div class="notice">Every fixed source point is a true anomaly. This error exists before reassignment and can propagate.</div>' : ""}<p style="margin-top:8px">Mean internal edge ${num(ref.mean_edge, 5)}<br>Median core distance ${num(ref.core_reference, 5)}</p></div>`;
   }
   html += `<div class="inspector-section"><h3>Winning path <span>${p.hops.length} hops</span></h3>${p.hops.length ? `<div class="path-chain">${p.path.map((n, i) => `<button data-node="${n}" class="${i && !hopVisible(p.hops[i - 1]) ? "future" : ""}">${n}</button>`).join("<span>→</span>")}</div>` : "<p>No successful reassignment path for this point.</p>"}${p.hops.map((h) => `<div class="hop-card ${!hopVisible(h) ? "future" : ""}"><div class="hop-top"><strong>${h.parent} → ${h.node}</strong><span>${!hopVisible(h) ? "Future · " : ""}claim ${h.claim}</span></div><div class="hop-details"><span>Edge / mean<b>${num(h.edge_ratio)}</b></span><span>Core / median<b>${num(h.density_ratio)}</b></span><span>Hop cost<b>${num(h.hop_cost, 4)}</b></span><span>Cumulative<b>${num(h.cumulative, 4)}</b></span></div><div class="hop-formula">edge ${num(h.length, 5)} / mean ${num(h.mean_edge, 5)}<br>core ${num(h.core, 5)} / median ${num(h.core_reference, 5)}</div></div>`).join("")}</div>`;
-  html += `<div class="inspector-section"><h3>Competing proposals <span>${p.proposals.length} attempts</span></h3><p>Production queue evidence. Faded attempts occur later than the visible reassignment frame.</p><div style="margin-top:9px">${p.proposals.length ? p.proposals.map((e) => `<div class="proposal ${e.status} ${!proposalVisible(e) ? "future" : ""}"><div class="proposal-top"><button data-candidate="${e.cluster}">Cluster ${e.cluster}</button><strong>${num(e.cost, 4)}</strong></div><div class="proposal-detail">${e.status === "accepted" ? "Accepted → permanent owner" : e.status === "owned" ? `Skipped: already owned by cluster ${e.owner}` : "Not queued: exceeds reach budget"}<br>via point ${e.parent} · after ${e.at} claims${!proposalVisible(e) ? " · future" : ""}</div></div>`).join("") : '<div class="empty-state">No recorded queue or over-budget attempt reached this point.</div>'}</div><div class="candidate-row"><select id="candidate-cluster" aria-label="Hypothetical source cluster">${Object.entries(
+  html += `<div class="inspector-section"><h3>Competing proposals <span>${p.proposals.length} attempts</span></h3><p>${evolved ? "Phase-1 queue evidence; the member-likeness check runs after all proposals. Faded until the final claim." : "Production queue evidence. Faded attempts occur later than the visible reassignment frame."}</p><div style="margin-top:9px">${p.proposals.length ? p.proposals.map((e) => `<div class="proposal ${e.status} ${!proposalVisible(e) ? "future" : ""}"><div class="proposal-top"><button data-candidate="${e.cluster}">Cluster ${e.cluster}</button><strong>${num(e.cost, 4)}</strong></div><div class="proposal-detail">${e.status === "accepted" ? "Accepted → permanent owner" : e.status === "proposed" ? "Proposed → member-likeness check" : e.status === "rejected" ? "Un-claimed by member-likeness check" : e.status === "owned" ? `Skipped: already owned by cluster ${e.owner}` : e.status === "hopcap" ? "Not queued: single hop exceeds projection cap" : "Not queued: exceeds reach budget"}<br>via point ${e.parent} · after ${e.at} ${evolved ? "proposals" : "claims"}${!proposalVisible(e) ? " · future" : ""}</div></div>`).join("") : '<div class="empty-state">No recorded queue or over-budget attempt reached this point.</div>'}</div><div class="candidate-row"><select id="candidate-cluster" aria-label="Hypothetical source cluster">${Object.entries(
     S.data.clusters,
   )
     .map(
@@ -1309,7 +1326,7 @@ function renderExperiments() {
   }
   const rows = [S.data.recorded_meta, ...S.experimentRows];
   $("experiment-history").innerHTML =
-    `<table><thead><tr><th>Run</th><th>Reach / penalty / density</th><th>Anomaly F1</th><th>ARI</th><th>Absorbed</th><th></th></tr></thead><tbody>${rows.map((r) => `<tr class="${r.run_id === S.run ? "active-row" : ""}"><td>${esc(r.name)}<small>${r.created ? new Date(r.created).toLocaleString() : "Frozen pipeline baseline"}</small></td><td>${r.settings ? `${r.settings.reach} / ${r.settings.penalty} / ${r.settings.density}${r.settings.density_clip ? " · floor" : ""}` : "Recorded settings"}</td><td>${num(r.after.f1)}</td><td>${num(r.after.ari_all)}</td><td>${r.run_id === "default" ? S.data.y.filter((y, i) => y < 0 && S.data.base[i] < 0 && S.data.recorded_final[i] >= 0).length : r.swallowed_anomalies}</td><td><button data-run="${r.run_id}">${r.run_id === S.run ? "Active" : "Open"}</button></td></tr>`).join("")}</tbody></table>`;
+    `<table><thead><tr><th>Run</th><th>Stage</th><th>Reach / penalty / density</th><th>Anomaly F1</th><th>ARI</th><th>Claims</th><th>Un-claimed</th><th>Absorbed</th><th></th></tr></thead><tbody>${rows.map((r) => `<tr class="${r.run_id === S.run ? "active-row" : ""}"><td>${esc(r.name)}<small>${r.created ? new Date(r.created).toLocaleString() : "Frozen pipeline baseline"}</small></td><td>${(r.settings?.stage || r.stage || "evolved") === "evolved" ? "Evolved" : "Cost gate"}</td><td>${r.settings ? `${r.settings.reach} / ${r.settings.penalty} / ${r.settings.density}${r.settings.density_clip ? " · floor" : ""}` : "Recorded settings"}</td><td>${num(r.after.f1)}</td><td>${num(r.after.ari_all)}</td><td>${r.run_id === "default" ? S.data.claims.length : r.claims ?? "—"}</td><td>${r.rejected ?? (r.run_id === "default" ? S.data.rejected?.length ?? 0 : "—")}</td><td>${r.run_id === "default" ? S.data.y.filter((y, i) => y < 0 && S.data.base[i] < 0 && S.data.recorded_final[i] >= 0).length : r.swallowed_anomalies}</td><td><button data-run="${r.run_id}">${r.run_id === S.run ? "Active" : "Open"}</button></td></tr>`).join("")}</tbody></table>`;
   $("experiment-history")
     .querySelectorAll("[data-run]")
     .forEach((b) => (b.onclick = safe(() => activateRun(b.dataset.run))));
@@ -1335,6 +1352,7 @@ async function activateRun(run) {
   for (const key of ["reach", "penalty", "density"])
     $(key).value = data.meta.settings[key];
   $("density-clip").checked = !!data.meta.settings.density_clip;
+  $("stage").value = data.meta.settings.stage || "evolved";
   $("timeline").max = total();
   $("run-badge").textContent = data.meta.name;
   setFrame(total());
@@ -1357,6 +1375,7 @@ function experimentSettings() {
     penalty: Number($("penalty").value),
     density: Number($("density").value),
     density_clip: $("density-clip").checked,
+    stage: $("stage").value,
   };
 }
 async function runJob(endpoint, body) {
@@ -1787,7 +1806,7 @@ function drawAnatomy() {
   if (!S.data || S.tab !== "costs") return;
   const claims = S.data.claims,
     refs = S.data.clusters,
-    reach = S.data.meta.settings.reach;
+    reach = S.data.context ? S.data.context.effective_reach : S.data.meta.settings.reach;
   const ratios = claims.map((c) => [
     S.data.lengths[c[3]] / refs[c[1]].mean_edge,
     S.data.core[c[0]] / refs[c[1]].core_reference,
@@ -1931,6 +1950,20 @@ function drawAnatomy() {
           $("cluster-focus").value = b.dataset.focusCluster;
           focusCluster();
         }),
+    );
+  const rejected = S.data.rejected || [];
+  $("rejected-table").innerHTML = rejected.length
+    ? `<table><thead><tr><th>Point</th><th>Truth</th><th>Proposed cluster</th><th>Proposal cost</th><th></th></tr></thead><tbody>${rejected.map((r) => `<tr><td>${r[0]}</td><td class="${S.data.y[r[0]] < 0 ? "negative" : ""}">${S.data.y[r[0]] < 0 ? "Anomaly" : S.data.y[r[0]]}</td><td>${r[1]}</td><td>${num(r[2], 4)}</td><td><button data-rejected-point="${r[0]}">Inspect ↗</button></td></tr>`).join("")}</tbody></table>`
+    : '<div class="empty-state">No proposals were un-claimed in this run (native 2-D data skips the member-likeness phase).</div>';
+  $("rejected-table")
+    .querySelectorAll("[data-rejected-point]")
+    .forEach(
+      (b) =>
+        (b.onclick = safe(async () => {
+          setTab("explore");
+          setFrame(total());
+          await inspectPoint(Number(b.dataset.rejectedPoint), true);
+        })),
     );
 }
 $("cluster-focus").onchange = focusCluster;

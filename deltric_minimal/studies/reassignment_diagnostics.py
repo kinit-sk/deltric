@@ -10,6 +10,7 @@ from __future__ import annotations
 import argparse
 import csv
 import hashlib
+import inspect
 import json
 import os
 from pathlib import Path
@@ -50,41 +51,76 @@ def scores(y, pred):
                 TP=tp, FP=fp, FN=fn, TN=tn)
 
 
-def trace_gate(base, edges, lengths, core, reach=15., penalty=.5, density=.5):
-    """Observe the production function; never reproduce its queue logic."""
-    from utils_component_growth import _assign_anomalies_cost_gate as fn
-    claims, observed = [], 0
+def trace_gate(base, edges, lengths, core, reach=15., penalty=.5, density=.5,
+               X=None, xy=None, stage="cost_gate", density_k=15):
+    """Observe the production function; never reproduce its queue logic.
 
-    def trace(frame, event, arg):
-        nonlocal observed
-        if event == "line":
-            z = frame.f_locals
-            count = z.get("diagnostics", {}).get("n_claims", 0)
-            if count > observed:
-                observed = count
-                u, v = edges[z["edge_index"]]
-                node = int(z["node"])
-                claims.append((node, int(z["cluster"]), float(z["distance"]),
-                               int(z["edge_index"]), int(v if u == node else u)))
-        return trace
+    ``stage="evolved"`` traces the shipped two-phase stage: phase-1 pops are
+    proposals, and the member-likeness check can un-claim them afterwards.
+    """
+    from utils_component_growth import _assign_anomalies_cost_gate, _assign_anomalies_evolved
+    claims, observed = [], 0
+    if stage == "evolved":
+        fn = _assign_anomalies_evolved
+        source, start = inspect.getsourcelines(fn)
+        accept_line = start + next(i for i, line in enumerate(source) if "out[node] = c" in line)
+
+        def trace(frame, event, arg):
+            nonlocal observed
+            if event == "line" and frame.f_lineno == accept_line:
+                z = frame.f_locals
+                node, c, e = int(z["node"]), int(z["c"]), int(z["e"])
+                u, v = edges[e]
+                claims.append((node, c, float(z["dist"]), e, int(v if u == node else u)))
+                observed += 1
+            return trace
+    else:
+        fn = _assign_anomalies_cost_gate
+
+        def trace(frame, event, arg):
+            nonlocal observed
+            if event == "line":
+                z = frame.f_locals
+                count = z.get("diagnostics", {}).get("n_claims", 0)
+                if count > observed:
+                    observed = count
+                    u, v = edges[z["edge_index"]]
+                    node = int(z["node"])
+                    claims.append((node, int(z["cluster"]), float(z["distance"]),
+                                   int(z["edge_index"]), int(v if u == node else u)))
+            return trace
 
     previous = sys.gettrace()
     try:
         sys.settrace(lambda f, e, a: trace if f.f_code is fn.__code__ else None)
-        pred, diag = fn(base, edges, lengths, len(base), penalty, reach,
-                        core_distance=core, density_power=density, density_clip=False)
+        if stage == "evolved":
+            if X is None or xy is None:
+                raise ValueError("Evolved replay needs standardized X and the graph projection")
+            pred, info = fn(base, edges, lengths, X, xy, penalty_power=penalty,
+                            reach=reach, density_power=density, density_k=density_k)
+        else:
+            pred, info = fn(base, edges, lengths, len(base), penalty, reach,
+                            core_distance=core, density_power=density, density_clip=False)
     finally:
         sys.settrace(previous)
     claims = np.array(claims, dtype=float).reshape(-1, 5)
-    assert len(claims) == diag["n_claims"]
+    if stage == "evolved":
+        assert len(claims) == info["n_proposed"]
+        keep = pred[claims[:, 0].astype(int)] >= 0
+        rejected = claims[~keep]
+        claims = claims[keep]
+        assert len(claims) == info["n_claims"]
+    else:
+        assert len(claims) == info["n_claims"]
+        rejected = np.empty((0, 5))
+    assert np.all(np.diff(claims[:, 2]) >= -1e-12)
     replay = base.copy()
     for node, cluster, *_ in claims:
         assert replay[int(node)] == -1
         replay[int(node)] = int(cluster)
     assert np.array_equal(replay, pred), "Trace does not reproduce production"
     assert np.array_equal(pred[base >= 0], base[base >= 0])
-    assert np.all(np.diff(claims[:, 2]) >= -1e-12)
-    return pred, claims
+    return pred, claims, rejected
 
 
 def timeline(y, base, claims, frames=41):
@@ -102,12 +138,13 @@ def timeline(y, base, claims, frames=41):
     return np.asarray(rows)
 
 
-def fingerprint(path):
+def fingerprint(path, stage="evolved"):
     h = hashlib.sha256(path.read_bytes())
     for source in ("deltric.py", "utils_component_growth.py", "utils_pruning.py",
                    "plot_seed_component_recomputed_growth.py", "plot_seed_component_metrics.py"):
         h.update((ROOT / source).read_bytes())
-    h.update(b"diagnostics-v2-default-estimator-stage-history")
+    h.update(b"diagnostics-v3-evolved-default" if stage == "evolved"
+             else b"diagnostics-v2-default-estimator-stage-history")
     return h.hexdigest()
 
 
@@ -143,13 +180,14 @@ def evaluate_one(name, out):
         X, y = np.asarray(a['X'], float), np.asarray(a['y'], int)
         kind = np.asarray(a['anomaly_kind'], int) if 'anomaly_kind' in a else np.zeros(len(y), int)
     captured = {}
-    real_gate, real_main = stage._assign_anomalies_cost_gate, stage.main
+    real_evolved, real_main = stage._assign_anomalies_evolved, stage.main
 
-    def gate(labels, edges, lengths, n, penalty_power, reach, **kw):
-        result = real_gate(labels, edges, lengths, n, penalty_power, reach, **kw)
+    def gate(labels, edges, lengths, X, X_proj, **kw):
+        result = real_evolved(labels, edges, lengths, X, X_proj, **kw)
         captured.update(base=labels.copy(), edges=edges.copy(), lengths=lengths.copy(),
-                        core=kw['core_distance'].copy(), reach=reach, penalty=penalty_power,
-                        density=kw['density_power'])
+                        X=X.copy(), xy=X_proj.copy(), reach=kw['reach'],
+                        penalty=kw['penalty_power'], density=kw['density_power'],
+                        density_k=kw.get('density_k', 15))
         return result
 
     def main():
@@ -170,13 +208,16 @@ def evaluate_one(name, out):
             captured['stage_names'] = np.asarray([label for label, _ in masks])
         captured['pipeline'] = json.loads(result.with_suffix('.json').read_text())
 
-    stage._assign_anomalies_cost_gate, stage.main = gate, main
+    stage._assign_anomalies_evolved, stage.main = gate, main
     try:
         final = DelTriC().fit_predict(X)
     finally:
-        stage._assign_anomalies_cost_gate, stage.main = real_gate, real_main
-    replay, claims = trace_gate(captured['base'], captured['edges'], captured['lengths'],
-                                captured['core'], captured['reach'], captured['penalty'], captured['density'])
+        stage._assign_anomalies_evolved, stage.main = real_evolved, real_main
+    core = stage._knn_core_distance(captured['X'], captured['density_k'])
+    replay, claims, rejected = trace_gate(captured['base'], captured['edges'], captured['lengths'],
+                                core, captured['reach'], captured['penalty'], captured['density'],
+                                X=captured['X'], xy=captured['xy'], stage='evolved',
+                                density_k=captured['density_k'])
     assert np.array_equal(final, replay)
     base = captured['base']
     before, after = scores(y, base), scores(y, final)
@@ -194,11 +235,12 @@ def evaluate_one(name, out):
                majority_mismatch_normals=mismatch, majority_mapping=majority,
                seconds=round(time.monotonic() - started, 3), replay_verified=True,
                fingerprint=digest, settings={k:captured[k] for k in ('reach', 'penalty', 'density')},
+               stage='evolved', proposed=len(claims) + len(rejected), rejected=len(rejected),
                source=str(path), pipeline=captured['pipeline'])
-    np.savez_compressed(dest.with_suffix('.npz'), X=X, y=y, base=base, final=final,
-                        edges=captured['edges'], lengths=captured['lengths'], core=captured['core'],
-                        xy=captured['xy'], pca=PCA(2, svd_solver='randomized', random_state=42).fit_transform(StandardScaler().fit_transform(X)),
-                        claims=claims, timeline=timeline(y, base, claims), kind=kind,
+    np.savez_compressed(dest.with_suffix('.npz'), X=captured['X'], y=y, base=base, final=final,
+                        edges=captured['edges'], lengths=captured['lengths'], core=core,
+                        xy=captured['xy'], pca=PCA(2, svd_solver='randomized', random_state=42).fit_transform(captured['X']),
+                        claims=claims, rejected=rejected, timeline=timeline(y, base, claims), kind=kind,
                         stage_labels=captured['stage_labels'], stage_names=captured['stage_names'])
     dest.with_suffix('.json').write_text(json.dumps(finite_json(row), indent=2, allow_nan=False))
     print(f"DONE {name}: ARI {delta['ari_all']:+.4f} F1 {delta['f1']} swallowed={harmful} {row['seconds']:.1f}s", flush=True)

@@ -245,7 +245,7 @@ def target_proposals(data, target, settings):
 
 def experiment(data, row, settings):
     result = {**data}
-    result['final'], result['claims'] = diag.trace_gate(data['base'], data['edges'], data['lengths'],
+    result['final'], result['claims'], _ = diag.trace_gate(data['base'], data['edges'], data['lengths'],
                          data['core'], settings['reach'], settings['penalty'], settings['density'])
     result['timeline'] = diag.timeline(data['y'], data['base'], result['claims'])
     after = diag.scores(data['y'], result['final'])

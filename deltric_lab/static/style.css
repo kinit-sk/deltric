@@ -913,6 +913,15 @@ h3 {
 .proposal.owned {
   border-color: #d6858a;
 }
+.proposal.proposed {
+  border-color: #6d7bd7;
+}
+.proposal.rejected {
+  border-color: #b06fc9;
+}
+.proposal.hopcap {
+  border-color: #c9a06f;
+}
 .proposal.future {
   opacity: 0.55;
 }

@@ -115,9 +115,11 @@ def record(name, run='default'):
         sidecar = Path(row['source']).with_suffix('.json')
         metadata = json.loads(sidecar.read_text()) if sidecar.exists() else {}
         row = {**row, 'feature_names': metadata.get('features', []), 'run_id': 'default',
-               'name': 'Recorded default', 'settings': {**row['settings'], 'density_clip': False}}
+               'name': 'Recorded default',
+               'settings': {**row['settings'], 'density_clip': False,
+                            'stage': row.get('stage', 'evolved')}}
         source = dataset_path(name)
-        row['stale'] = row.get('fingerprint') != engine.diag.fingerprint(source)
+        row['stale'] = row.get('fingerprint') != engine.diag.fingerprint(source, row.get('stage', 'evolved'))
         if run == 'default':
             data = engine.replay(base, row['settings'])
             if not np.array_equal(data['final'], base['final']):
@@ -145,6 +147,10 @@ def settings_from(body):
     if not all(np.isfinite(v) and 0 <= v <= 10000 for v in result.values()):
         raise ValueError('Settings must be finite numbers between 0 and 10,000')
     result['density_clip'] = bool(source.get('density_clip', False))
+    stage = source.get('stage', 'evolved')
+    if stage not in ('evolved', 'cost_gate'):
+        raise ValueError('Stage must be evolved or cost_gate')
+    result['stage'] = stage
     return result
 
 
@@ -155,9 +161,12 @@ def experiment(name, settings, title):
         data['_recorded_meta'] = default
     run = uuid.uuid4().hex
     after = engine.diag.scores(base['y'], data['final'])
-    meta = {**default, 'dataset': name, 'run_id': run, 'name': title or f"Reach {settings['reach']:g} · penalty {settings['penalty']:g} · density {settings['density']:g}",
-        'created': now(), 'settings': settings, 'after': after,
-        'claims': len(data['claims']),
+    meta = {**default, 'dataset': name, 'run_id': run,
+        'name': title or f"Reach {settings['reach']:g} · penalty {settings['penalty']:g} · density {settings['density']:g}",
+        'created': now(), 'settings': settings, 'stage': settings.get('stage', 'evolved'),
+        'after': after, 'claims': len(data['claims']),
+        'proposed': len(data['claims']) + len(data.get('rejected', [])),
+        'rejected': len(data.get('rejected', [])),
         'swallowed_anomalies': int((data['y'][data['claims'][:, 0].astype(int)] < 0).sum()),
         'recovered_normals': int((data['y'][data['claims'][:, 0].astype(int)] >= 0).sum()),
         'delta': {k: after[k] - default['before'][k] if default['before'][k] is not None else None
@@ -167,7 +176,8 @@ def experiment(name, settings, title):
         if not snapshot.with_suffix('.npz').exists():
             np.savez_compressed(snapshot.with_suffix('.npz'), **{k: v for k, v in base.items() if isinstance(v, np.ndarray)})
             write_json(snapshot.with_suffix('.json'), default)
-        np.savez_compressed(DATA / 'experiments' / (run + '.npz'), final=data['final'], claims=data['claims'])
+        np.savez_compressed(DATA / 'experiments' / (run + '.npz'), final=data['final'],
+            claims=data['claims'], rejected=data.get('rejected', np.empty((0, 5))))
         write_json(DATA / 'experiments' / (run + '.json'), meta)
     with TRACE_LOCK:
         CACHE[(name, run)] = (data, meta, base)
