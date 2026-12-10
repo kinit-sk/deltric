@@ -1,6 +1,7 @@
 // Browser regression checks, run against a local server with Playwright CLI:
 // playwright-cli run-code "$(cat deltric_lab/test_browser.js)"
 async (page) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
   const errors = [];
   page.on("pageerror", (error) => errors.push(error.message));
   // Test navigation must not overwrite the investigator's saved workspace.
@@ -14,7 +15,7 @@ async (page) => {
   await page.getByRole("button", { name: /Gaia · ngc 6705/ }).click();
   await page.waitForFunction(() => S.name === "gaia_ngc_6705" && S.data && !S.busy);
   await page.getByRole("spinbutton", { name: "Point ID", exact: true }).fill("1269");
-  await page.getByRole("button", { name: "Find →", exact: true }).click();
+  await page.getByRole("button", { name: "Find", exact: true }).click();
   await page.getByRole("heading", { name: "Point #1269", exact: true }).waitFor();
   const results = await page.evaluate(async () => {
     const passed = [];
@@ -145,6 +146,50 @@ async (page) => {
     window.deltricTestResults = passed;
     return passed;
   });
+  await page.getByRole("button", { name: /Gaia · ngc 2632/ }).click();
+  await page.waitForFunction(() => S.name === "gaia_ngc_2632" && S.data);
+  await page.getByRole("button", { name: "Explore", exact: true }).click();
+  await page.getByRole("combobox", { name: "Comparison", exact: true }).selectOption("before");
+  await page.locator("#panel-b").waitFor();
+  if (await page.locator("#view-b").inputValue() !== "before")
+    throw new Error("Before / after preset should compare final and before labels");
+  results.push("Before / after preset opens the correct split views");
+
+  await page.locator('.work-tabs [data-tab="findings"]').click();
+  await page.getByRole("combobox", { name: "Finding category" }).selectOption("rejected");
+  const rejectedCount = await page.evaluate(() => S.data.rejected.length);
+  if (!(await page.locator("#finding-count").textContent()).includes(`of ${rejectedCount} points`))
+    throw new Error("Findings count should match the recorded rejections");
+  const rejection = page.locator("#finding-list .point-link").first();
+  const node = await rejection.textContent();
+  await rejection.click();
+  await page.getByRole("heading", { name: `Point ${node}`, exact: true }).waitFor();
+  await page.locator(".point-check li").first().waitFor();
+  if (!await page.evaluate(() => S.frame === total()))
+    throw new Error("A rejection should open at the final decision");
+  results.push("Findings open the recorded rejection reasons at the final decision");
+
+  await page.getByRole("button", { name: "Point link" }).click();
+  const href = await page.locator("#point-link-url").inputValue();
+  await page.goto(href);
+  await page.getByRole("heading", { name: `Point ${node}`, exact: true }).waitFor();
+  await page.locator(".point-check li").first().waitFor();
+  results.push("Point link restores dataset, selection, and decision frame");
+
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.getByRole("button", { name: "Toggle datasets", exact: true }).click();
+  await page.getByRole("button", { name: /Gaia · ic 2391/ }).click();
+  await page.waitForFunction(() => S.name === "gaia_ic_2391" && S.data);
+  if (await page.locator("#sidebar").isVisible())
+    throw new Error("Dataset drawer should close after selecting a case on mobile");
+  await page.locator('.work-tabs [data-tab="findings"]').click();
+  await page.getByRole("combobox", { name: "Finding category" }).selectOption("rejected");
+  await page.locator("#finding-list .point-link").first().click();
+  await page.locator(".point-check li").first().waitFor();
+  if (await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth))
+    throw new Error("Mobile case should not overflow the viewport horizontally");
+  results.push("Mobile dataset and point drawers support the Findings workflow");
+
   if (errors.length) throw new Error(errors.join("\n"));
   return { passed: results.length, checks: results };
 }

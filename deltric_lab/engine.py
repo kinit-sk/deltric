@@ -10,7 +10,7 @@ import numpy as np
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / 'deltric_minimal' / 'studies'))
 import reassignment_diagnostics as diag
-from reassignment_diagnostics_app import alternative_path, load_case
+from reassignment_diagnostics_app import alternative_path
 from utils_component_growth import _assign_anomalies_cost_gate as gate
 from utils_component_growth import _assign_anomalies_evolved as evolved_gate
 
@@ -40,6 +40,8 @@ def replay(data, settings):
     for key, needle in needles:
         locations[key] = start + next(i for i, line in enumerate(source) if needle in line)
     events, claims, proposals = [], [], []
+    checks = {}
+    observed_core = None
     edges = data['edges']
 
     def parent_of(edge, node):
@@ -47,11 +49,14 @@ def replay(data, settings):
         return v if u == node else u
 
     def trace(frame, event, arg):
+        nonlocal observed_core
         if event != 'line':
             return trace
         z = frame.f_locals
         line = frame.f_lineno
         if stage == 'evolved':
+            if observed_core is None and 'core' in z:
+                observed_core = z['core']
             if line == locations['accept']:
                 node, cluster, edge = int(z['node']), int(z['c']), int(z['e'])
                 parent = parent_of(edge, node)
@@ -81,9 +86,30 @@ def replay(data, settings):
             elif line == locations['reject']:
                 pts, bad = z['pts'], z['bad']
                 by_node = {int(p[0]): p for p in proposals}
-                for node in pts[bad]:
-                    p = by_node[int(node)]
-                    events.append(dict(node=int(node), cluster=int(p[1]), parent=int(p[4]),
+                for i in np.flatnonzero(bad):
+                    node = int(pts[i])
+                    ratio, radius = float(z['ratio'][i]), float(z['dc'][i])
+                    reasons = []
+                    if not np.isfinite(ratio):
+                        reasons.append('Non-finite spacing ratio')
+                    if ratio > z['thr'] and not z['rescue'][i]:
+                        reasons.append('Spacing above the upper fence')
+                    if ratio < z['lo_ratio']:
+                        reasons.append('Spacing below the lower fence')
+                    if radius > z['rad_hi']:
+                        reasons.append('Outside the outer centroid radius')
+                    if radius < z['lo_rad']:
+                        reasons.append('Inside the inner centroid radius')
+                    if z['veto'][z['a'] + i]:
+                        reasons.append('Closer rival cluster')
+                    if z['weak'][i]:
+                        reasons.append('Weak member support')
+                    checks[node] = dict(reasons=reasons, ratio=ratio, spacing_min=z['lo_ratio'],
+                        spacing_max=z['thr'], radius=radius, radius_min=z['lo_rad'],
+                        radius_max=z['rad_hi'], own_votes=int(z['sup_own'][i]),
+                        rival_votes=int(z['sup_rival'][i]))
+                    p = by_node[node]
+                    events.append(dict(node=node, cluster=int(p[1]), parent=int(p[4]),
                         edge=int(p[3]), cost=float(p[2]), owner=-1, status='rejected',
                         at=len(proposals)))
             return trace
@@ -138,8 +164,17 @@ def replay(data, settings):
         labels[int(node)] = int(cluster)
     assert np.array_equal(labels, final)
     assert np.array_equal(final[data['base'] >= 0], data['base'][data['base'] >= 0])
+    context = None
+    if stage == 'evolved':
+        import utils_component_growth as ucg
+        faithful = info['faithful_projection']
+        context = dict(effective_reach=info['effective_reach'], seed_relaxation=info['seed_relaxation'],
+                       faithful=faithful, hop_cap=float('inf') if faithful else ucg._EVOLVED_MAX_HOP_MULT,
+                       checked=bool(len(proposals) and not faithful))
     return {**data, 'final': final, 'claims': claims, 'rejected': rejected,
-            'timeline': diag.timeline(data['y'], data['base'], claims), '_events': events}
+            'core': data['core'] if observed_core is None else observed_core,
+            'timeline': diag.timeline(data['y'], data['base'], claims), '_events': events,
+            '_context': context, '_checks': checks}
 
 
 def references(data):
@@ -155,8 +190,11 @@ def references(data):
     return result
 
 
-def path_to(data, node):
-    parents = {int(c[0]): int(c[4]) for c in data['claims']}
+def path_to(data, node, *, include_rejected=False):
+    claims = data['claims']
+    if include_rejected and len(data.get('rejected', [])):
+        claims = np.concatenate((claims, data['rejected']))
+    parents = {int(c[0]): int(c[4]) for c in claims}
     path, seen = [node], {node}
     while path[-1] in parents:
         parent = parents[path[-1]]
@@ -167,62 +205,33 @@ def path_to(data, node):
     return path[::-1]
 
 
-def evolved_context(data, settings):
-    """Recompute the evolved stage's dimension-dependent budget and hop cap.
-
-    Mirrors the production formulas (documented in the stage) so inspector
-    arithmetic matches; the queue itself is never re-implemented.
-    """
-    import utils_component_growth as ucg
-    base = data['base']
-    n, d = len(base), data['X'].shape[1]
-    seed_raw = float(np.clip((float(np.mean(base < 0)) - ucg._EVOLVED_SEED_ON)
-        / (ucg._EVOLVED_SEED_FULL - ucg._EVOLVED_SEED_ON), 0.0, 1.0))
-    seed = seed_raw * max(0.0, 1.0 - 0.04 * max(d - 4, 0))
-    reach = settings['reach'] if d <= 2 else settings['reach'] / (
-        1.0 + 0.03 * max(d - 2, 0) * (1.0 - seed))
-    faithful = d <= 2
-    edges, lengths, xy = data['edges'], data['lengths'], data['xy']
-    if not faithful and xy.shape[0] == n and xy.shape[1] >= 2:
-        pl = np.linalg.norm(xy[edges[:, 0]] - xy[edges[:, 1]], axis=1)
-        good = (pl > 1e-12) & (lengths > 1e-12)
-        if int(good.sum()) >= 10:
-            rr = lengths[good] / pl[good]
-            med = float(np.median(rr))
-            if med > 0:
-                faithful = (float(np.percentile(rr, 90))
-                            - float(np.percentile(rr, 10))) / med < 0.10
-    return dict(effective_reach=float(reach), seed_relaxation=float(seed),
-        faithful=bool(faithful),
-        hop_cap=float('inf') if faithful else float(ucg._EVOLVED_MAX_HOP_MULT))
-
-
 def point_evidence(data, meta, node, count, candidate=None):
     if not 0 <= node < len(data['base']):
         raise ValueError('Point ID out of range')
     count = max(0, min(count, len(data['claims'])))
     settings = meta['settings']
     evolved = settings.get('stage', 'evolved') == 'evolved'
-    context = evolved_context(data, settings) if evolved else None
+    context = data['_context']
     refs = references(data)
     by_node = {int(c[0]): (i + 1, c) for i, c in enumerate(data['claims'])}
     selected = by_node.get(node)
-    path = path_to(data, node)
+    rejected = {int(r[0]): r for r in data['rejected']}
+    path = path_to(data, node, include_rejected=True)
+    terminal_visible = count >= len(data['claims'])
     hops = []
     for target in path[1:]:
-        number, claim = by_node[target]
+        number, claim = by_node[target] if target in by_node else (None, rejected[target])
         cluster, edge, parent = int(claim[1]), int(claim[3]), int(claim[4])
         ref = refs[cluster]
         rho = float(data['core'][target]) / ref['core_reference']
-        effective_rho = max(1, rho) if settings.get('density_clip') else rho
+        effective_rho = max(1, rho) if not evolved and settings.get('density_clip') else rho
         ratio = float(data['lengths'][edge]) / ref['mean_edge']
         hop_cost = (ratio * effective_rho ** settings['density']) ** (1 + settings['penalty'])
         hops.append(dict(parent=parent, node=target, edge=edge, cluster=cluster, claim=number,
             length=float(data['lengths'][edge]), mean_edge=ref['mean_edge'], edge_ratio=ratio,
             core=float(data['core'][target]), core_reference=ref['core_reference'], density_ratio=rho,
-            hop_cost=hop_cost, cumulative=float(claim[2]), visible=number <= count))
-    rejected = {int(r[0]): r for r in data.get('rejected', [])}
-    n_proposals = len(data['claims']) + len(rejected)
+            hop_cost=hop_cost, cumulative=float(claim[2]), rejected=number is None,
+            visible=terminal_visible if number is None else number <= count))
     events = []
     for e in data['_events']:
         if e['node'] != node:
@@ -251,15 +260,14 @@ def point_evidence(data, meta, node, count, candidate=None):
         explanation = f"Still unassigned at this frame. It will be claimed at claim {selected[0]} by cluster {final}."
     elif node in rejected:
         r = rejected[node]
-        explanation = (f"Proposed for cluster {int(r[1])} at cumulative cost {float(r[2]):.4g}, "
-            'then un-claimed by the member-likeness check: it did not look enough like a member '
-            'of that cluster (spacing, centroid band, rival kNN, or weak member support).')
+        explanation = (f"Proposed for cluster {int(r[1])} at cumulative cost {float(r[2]):.4g}. "
+                       "The member-likeness check kept it unassigned.")
     elif any(e['status'] == 'budget' for e in events):
         explanation = 'Remained unassigned. Recorded incoming attempts exceeded the reach budget.'
     elif any(e['status'] == 'hopcap' for e in events):
         explanation = 'Remained unassigned. Incoming attempts exceeded the single-hop cap on this distorting projection.'
     else:
-        explanation = 'Remained unassigned. No proposal reached it in the production queue. Inspect its graph neighbors and a hypothetical candidate route.'
+        explanation = 'Remained unassigned. No proposal reached it in the production queue.'
     neighbors = []
     for i in np.flatnonzero((data['edges'] == node).any(axis=1)):
         u, v = map(int, data['edges'][i])
@@ -290,8 +298,8 @@ def point_evidence(data, meta, node, count, candidate=None):
         claim=selected[0] if selected else None, core=float(data['core'][node]),
         explanation=explanation, path=path, hops=hops, proposals=events, neighbors=neighbors,
         source=refs.get(final), features=features, route=route,
-        rejected=node in rejected, context=context,
-        visible_path=[n for n in path if n not in by_node or by_node[n][0] <= count])
+        rejected=node in rejected, check=data['_checks'].get(node), context=context,
+        visible_path=path[:next((i + 1 for i, hop in enumerate(hops) if not hop['visible']), len(path))])
 
 
 def serialize_case(data, meta, recorded):
@@ -305,12 +313,17 @@ def serialize_case(data, meta, recorded):
     # Experiments carry active settings; retain recorded settings explicitly.
     if '_recorded_meta' in data:
         recorded_meta = data['_recorded_meta']
-    settings = meta['settings']
-    context = evolved_context(data, settings) if settings.get('stage', 'evolved') == 'evolved' else None
+    attempt_flags = np.zeros(len(data['y']), dtype=np.uint8)
+    for event in data['_events']:
+        if event['status'] == 'budget':
+            attempt_flags[event['node']] |= 1
+        if event['status'] == 'hopcap':
+            attempt_flags[event['node']] |= 2
     return dict(meta=meta, recorded_meta=recorded_meta, projections=projections, y=data['y'], base=data['base'],
         final=data['final'], recorded_final=recorded['final'], recorded_claims=recorded['claims'], core=data['core'],
         edges=data['edges'], lengths=data['lengths'], claims=data['claims'],
-        rejected=data.get('rejected', []), timeline=data['timeline'], context=context,
+        rejected=data['rejected'], timeline=data['timeline'], context=data['_context'],
+        attempt_flags=attempt_flags, rejection_checks=data['_checks'],
         stage_labels=data.get('stage_labels', []), stage_names=data.get('stage_names', []),
         stage_scores=[diag.scores(data['y'], labels) for labels in data.get('stage_labels', [])],
         clusters=references(data), feature_names=names,

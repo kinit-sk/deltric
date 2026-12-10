@@ -4,6 +4,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>DelTriC · Reassignment Lab</title>
+    <link rel="icon" href="data:," />
     <link rel="stylesheet" href="/style.css" />
   </head>
   <body>
@@ -25,15 +26,12 @@
           <circle cx="17" cy="21" r="2.5" />
           <circle cx="25" cy="16" r="2.5" /></svg
         ><span
-          >DelTriC <span class="brand-sub">/ Reassignment lab</span></span
+          >DelTriC <span class="brand-sub">Reassignment Lab</span></span
         ></a
       >
-      <span class="local-tag"
-        ><span class="live-dot"></span> LOCAL WORKSPACE</span
-      >
       <div class="header-actions">
-        <button id="help">How to explore</button
-        ><button id="export">Export evidence ↗</button
+        <button id="help">Help</button
+        ><button id="export">Export evidence</button
         ><button
           class="iconbutton"
           id="toggle-inspector"
@@ -47,7 +45,6 @@
     <main class="app-shell">
       <aside class="sidebar" id="sidebar">
         <div class="sidebar-heading">
-          <div class="eyebrow">YOUR DATA</div>
           <h2>Datasets <span id="dataset-total"></span></h2>
         </div>
         <label class="search"
@@ -64,6 +61,7 @@
             <option value="gaia">Gaia</option>
             <option value="all">All development data</option>
             <option value="harm">F1 regressions</option>
+            <option value="stale">Needs refresh</option>
             <option value="clean">Normal examples</option></select
           ><select id="sort" aria-label="Dataset sorting">
             <option value="gaia">Gaia first</option>
@@ -71,38 +69,31 @@
             <option value="f1-best">Best Δ F1</option>
             <option value="name">Name</option>
             <option value="size">Smallest</option>
+            <option value="absorbed">Most absorbed</option>
           </select>
         </div>
         <div id="dataset-list" class="dataset-list"></div>
-        <div class="sidebar-footer">
-          <span class="live-dot"></span>
-          <div>
-            Everything stays on your laptop.<small
-              >Cases · experiments · notes · views</small
-            >
-          </div>
-        </div>
       </aside>
       <section class="workspace">
         <div class="workspace-heading">
           <div>
-            <div class="eyebrow">ANOMALY REASSIGNMENT / INVESTIGATE</div>
             <h1 id="case-title">Open a dataset</h1>
             <div id="case-subtitle" class="subtitle">
-              Follow the evidence, one claim at a time.
+              Select a recorded case from Datasets.
             </div>
           </div>
           <button
             id="rerun"
             title="Run current DelTriC defaults and record a fresh case"
           >
-            ↻ Record fresh case
+            Refresh case
           </button>
         </div>
         <div id="stale-banner" class="notice hidden"></div>
         <div class="metric-strip" id="metrics"></div>
         <div class="work-tabs">
           <button class="active" data-tab="explore">Explore</button
+          ><button data-tab="findings">Findings</button
           ><button data-tab="costs">Cost anatomy</button
           ><button data-tab="experiments">
             Experiments <span id="experiment-count">0</span></button
@@ -113,49 +104,10 @@
         </div>
         <section id="tab-explore" class="tab-content active">
           <div class="plot-toolbar">
-            <div class="toolbar-group">
-              <label for="projection">View</label
-              ><select id="projection">
-                <option value="graph">Graph projection</option>
-                <option value="pca">PCA</option>
-              </select>
-            </div>
-            <div class="toolbar-group layout-switch">
-              <button id="single" class="active" title="One large plot">
-                ▣ Single</button
-              ><button id="split" title="Two plots">◫ Split</button>
-            </div>
-            <label class="check small"
-              ><input id="linked" type="checkbox" checked /> Linked views</label
-            >
-            <div class="toolbar-spacer"></div>
-            <button id="zoom-out" title="Zoom out">−</button
-            ><button id="zoom-in" title="Zoom in">+</button
-            ><button id="fit">Fit all</button
-            ><button id="focus">Focus selection</button
-            ><button
-              id="canvas-focus"
-              title="Give the graph the whole workspace"
-            >
-              ⛶ Focus mode</button
-            ><button id="png" title="Download the large plot as PNG">
-              ↓ PNG
-            </button>
-          </div>
-          <div class="layer-toolbar">
-            <span class="eyebrow">LAYERS</span
-            ><label class="check"
-              ><input type="checkbox" id="graph" />Graph edges</label
-            ><label class="check"
-              title="Directed winning claim edges for each plot's view. Before reassignment and ground truth have no claims."
-              ><input type="checkbox" id="tree" />Claim paths</label
-            ><label class="check"
-              ><input type="checkbox" id="frontier" checked /> Frontier</label
-            ><label class="check"
-              ><input type="checkbox" id="harm" checked /> Changed points</label
-            ><label class="check"
-              ><input type="checkbox" id="paths" checked /> Selected path</label
-            >
+            <select id="projection" aria-label="Projection">
+              <option value="graph">Graph projection</option>
+              <option value="pca">PCA</option>
+            </select>
             <select id="point-filter" aria-label="Point filter">
               <option value="all">All points</option>
               <option value="anomalies">True anomalies</option>
@@ -167,16 +119,43 @@
               <option value="normal-match">Normal claims · majority match</option>
               <option value="normal-mismatch">Normal claims · mismatch</option>
             </select>
-          </div>
-          <div class="cluster-tools">
-            <label
-              >Inspect a source cluster
-              <select id="cluster-focus" aria-label="Source cluster focus">
-                <option value="all">All source clusters</option>
-              </select></label
-            ><span id="cluster-summary"
-              >Select a cluster to focus its sources and claimed points.</span
-            >
+            <select id="comparison" aria-label="Comparison">
+              <option value="single">Single view</option>
+              <option value="before">After / before</option>
+              <option value="truth">After / truth</option>
+              <option value="recorded">Active / recorded</option>
+              <option value="custom">Custom split</option>
+            </select>
+            <div class="toolbar-spacer"></div>
+            <button id="fit">Fit</button>
+            <button id="canvas-focus" title="Expand the plot">Focus mode</button>
+            <details class="plot-options">
+              <summary>Plot settings</summary>
+              <div class="plot-options-panel">
+                <div class="cluster-tools">
+                  <label>Source cluster
+                    <select id="cluster-focus" aria-label="Source cluster focus">
+                      <option value="all">All source clusters</option>
+                    </select>
+                  </label>
+                  <span id="cluster-summary"></span>
+                </div>
+                <div class="plot-layer-options">
+                  <label class="check"><input type="checkbox" id="graph" /> Graph edges</label>
+                  <label class="check"><input type="checkbox" id="tree" /> Claim paths</label>
+                  <label class="check"><input type="checkbox" id="frontier" /> Eligible frontier</label>
+                  <label class="check"><input type="checkbox" id="harm" checked /> Changed points</label>
+                  <label class="check"><input type="checkbox" id="paths" checked /> Selected path</label>
+                  <label class="check"><input id="linked" type="checkbox" checked /> Link cameras</label>
+                </div>
+                <div class="plot-option-actions">
+                  <button id="zoom-out" aria-label="Zoom out">−</button>
+                  <button id="zoom-in" aria-label="Zoom in">+</button>
+                  <button id="focus">Fit selection</button>
+                  <button id="png">Save PNG</button>
+                </div>
+              </div>
+            </details>
           </div>
           <div class="plot-grid" id="plot-grid">
             <div class="plot-panel" id="panel-a">
@@ -198,10 +177,6 @@
                 id="canvas-a"
                 aria-label="Interactive point cloud. Scroll to zoom; drag to pan; click a point to inspect; shift-drag to select a region."
               ></canvas>
-              <div class="canvas-tip">
-                Scroll to zoom · drag to pan · click to inspect · shift-drag to
-                select
-              </div>
               <div class="axis-label">
                 Graph topology projection · costs in original standardized
                 features
@@ -226,9 +201,6 @@
                 id="canvas-b"
                 aria-label="Comparison point cloud"
               ></canvas>
-              <div class="canvas-tip">
-                Selection and zoom are linked when enabled
-              </div>
               <div class="axis-label">
                 Truth and cluster IDs have independent colors
               </div>
@@ -240,7 +212,7 @@
               ><i class="ring" style="border-color: #189475"></i> Normal
               claimed</span
             ><span><i class="cross">×</i> Anomaly absorbed</span
-            ><span
+            ><span id="frontier-legend" class="hidden"
               ><i class="ring" style="border-color: #d6a23a"></i> Eligible
               frontier</span
             ><span id="selection-summary" class="selection-summary"></span>
@@ -248,19 +220,18 @@
           <div class="playback">
             <div class="playback-header">
               <div>
-                <span class="eyebrow">REPLAY</span
-                ><strong id="frame-label">No case loaded</strong>
+                <strong id="frame-label">No case loaded</strong>
               </div>
               <div class="playback-actions">
                 <select id="pipeline-mode" aria-label="Replay scope">
                   <option value="reassignment">Reassignment</option>
                   <option value="full">Full pipeline</option></select
-                ><button id="first-harm">First harm ↗</button
+                ><button id="first-harm">First harm</button
                 ><button
                   id="normal-claim"
                   title="Next normal point claimed by a cluster whose fixed sources share its truth label"
                 >
-                  Normal claim ↗</button
+                  Next normal claim</button
                 ><select id="speed" aria-label="Playback speed">
                   <option value="1">1 claim / step</option>
                   <option value="5" selected>5 claims / step</option>
@@ -285,7 +256,9 @@
                 value="0"
               /><button id="end" title="Final result">▶|</button>
             </div>
-            <div class="quality-wrap">
+            <details id="quality-details" class="quality-details">
+              <summary>Quality over replay</summary>
+              <div class="quality-wrap">
               <canvas
                 id="quality"
                 aria-label="Quality across claim order"
@@ -294,7 +267,41 @@
                 >Quality over claims · ARI lines sampled · cards exact at
                 visible frame</span
               >
-            </div>
+              </div>
+            </details>
+          </div>
+        </section>
+        <section id="tab-findings" class="tab-content">
+          <div class="section-intro">
+            <h2>Reassignment findings</h2>
+            <p>Inspect a point at its claim or final decision. Findings cover the complete active run.</p>
+          </div>
+          <div id="finding-totals" class="finding-totals"></div>
+          <div class="finding-tools">
+            <select id="finding-filter" aria-label="Finding category">
+              <option value="all">All findings</option>
+              <option value="absorbed">Absorbed anomalies</option>
+              <option value="rejected">Member-likeness rejections</option>
+              <option value="normal-match">Normal claims · majority match</option>
+              <option value="normal-mismatch">Normal claims · majority mismatch</option>
+              <option value="normal-unknown">Normal claims · no normal sources</option>
+              <option value="missed">Normals left unassigned</option>
+              <option value="fixed">Anomalies assigned before replay</option>
+              <option value="diff">Changes vs recorded default</option>
+            </select>
+            <input id="finding-search" type="search" inputmode="numeric" placeholder="Point ID" aria-label="Filter findings by point ID">
+            <select id="finding-sort" aria-label="Finding order">
+              <option value="priority">Diagnostic order</option>
+              <option value="cost">Highest recorded cost</option>
+              <option value="claim">Earliest claim</option>
+              <option value="node">Point ID</option>
+            </select>
+          </div>
+          <div id="finding-list" class="table-scroll"></div>
+          <div class="finding-page">
+            <span id="finding-count" role="status"></span>
+            <button id="finding-prev">Previous</button>
+            <button id="finding-next">Next</button>
           </div>
         </section>
         <section id="tab-costs" class="tab-content">
@@ -336,17 +343,7 @@
           </div>
           <div id="cluster-cost-table" class="table-scroll"></div>
           <div class="table-heading">
-            <h3>Proposals the member-likeness check un-claimed</h3>
-            <span class="subtitle"
-              >Evolved stage only · these points stayed outliers.</span
-            >
-          </div>
-          <div id="rejected-table" class="table-scroll"></div>
-          <div class="notice">
-            Successful claims alone cannot explain why a point stayed
-            unassigned. Select that point in Explore to inspect recorded
-            over-budget attempts, hop-cap blocks, member-likeness rejections,
-            and candidate routes.
+            <button id="view-rejections">View member-likeness rejections</button>
           </div>
         </section>
         <section id="tab-experiments" class="tab-content">
@@ -455,7 +452,7 @@
               required
             ></textarea>
             <div class="note-form-actions">
-              <span>Saved locally in deltric_lab/data/notes/</span
+              <span>Saved with the dataset</span
               ><button class="primary" type="submit">Save observation</button>
             </div>
           </form>
@@ -463,12 +460,11 @@
         </section>
         <footer class="workspace-footer">
           <span id="status">Loading workspace…</span
-          ><span id="save-state">Workspace saved locally</span>
+          ><span id="save-state"></span>
         </footer>
       </section>
       <aside id="inspector" class="inspector">
         <div class="inspector-top">
-          <div class="eyebrow">FOLLOW THE EVIDENCE</div>
           <h2>Point inspector</h2>
           <div class="point-search">
             <input
@@ -477,37 +473,29 @@
               min="0"
               placeholder="Point ID"
               aria-label="Point ID"
-            /><button id="find-point">Find →</button>
+            /><button id="find-point">Find</button>
           </div>
         </div>
         <div id="inspector-body" class="inspector-body">
-          <div class="empty-inspector">
-            <div class="empty-orbit">◎</div>
-            <h3>Start with a point</h3>
-            <p>
-              Click an absorbed anomaly, an unassigned point, or any place that
-              makes you curious.
-            </p>
-            <p>
-              Its winning path, hop costs, and competing proposals will appear
-              here.
-            </p>
-            <button id="inspect-first-harm">
-              Inspect first absorbed anomaly →
-            </button>
-            <button id="inspect-normal-claim">Inspect a normal claim →</button>
-          </div>
+          <div class="empty-inspector">Select a point on the plot or enter its ID.</div>
         </div>
       </aside>
     </main>
     <div id="tooltip" class="tooltip hidden"></div>
     <div id="toast" class="toast hidden" role="status"></div>
+    <dialog id="point-link-dialog">
+      <form method="dialog">
+        <div class="dialog-heading">
+          <h2>Point link</h2>
+          <button aria-label="Close point link">✕</button>
+        </div>
+      </form>
+      <label for="point-link-url">Dataset, run, point, and replay frame</label>
+      <input id="point-link-url" type="url" readonly>
+    </dialog>
     <dialog id="help-dialog">
       <div class="dialog-heading">
-        <div>
-          <div class="eyebrow">A QUICK FIELD GUIDE</div>
-          <h2>From a GIF to an explanation</h2>
-        </div>
+        <h2>Explore reassignment</h2>
         <button id="close-help" aria-label="Close help">✕</button>
       </div>
       <ol class="guide">

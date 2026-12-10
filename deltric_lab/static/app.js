@@ -33,8 +33,17 @@ const S = {
   loadToken: 0,
   pointToken: 0,
   busy: false,
+  findingPage: 0,
+  linkedView: false,
 };
-let saveTimer, toastTimer, pointTimer, tickTimer;
+const controlIds = [
+  "projection", "pipeline-mode", "view-a", "view-b", "color-a", "color-b",
+  "point-filter", "cluster-focus", "speed",
+];
+const checkIds = ["linked", "graph", "tree", "frontier", "harm", "paths"];
+const defaultControls = Object.fromEntries(controlIds.map((id) => [id, $(id).value]));
+const defaultChecks = Object.fromEntries(checkIds.map((id) => [id, $(id).checked]));
+let saveTimer, toastTimer, tickTimer;
 function esc(text) {
   return String(text ?? "").replace(
     /[&<>"']/g,
@@ -221,7 +230,7 @@ function metrics(labels) {
     TN: tn,
   };
 }
-function setFrame(frame, { persist = true, inspect = true } = {}) {
+function setFrame(frame, { persist = true } = {}) {
   if (!S.data) return;
   S.frame = Math.max(0, Math.min(total(), Math.round(frame)));
   $("timeline").value = S.frame;
@@ -238,19 +247,6 @@ function setFrame(frame, { persist = true, inspect = true } = {}) {
   renderPlots();
   drawQuality();
   noteContext();
-  if (inspect && S.selected !== null) {
-    clearTimeout(pointTimer);
-    pointTimer = setTimeout(
-      () =>
-        inspectPoint(
-          S.selected,
-          false,
-          S.evidence?.route?.cluster ?? null,
-          true,
-        ).catch((e) => status(e.message)),
-      140,
-    );
-  }
   if (persist) scheduleSave();
 }
 function renderMetrics() {
@@ -258,30 +254,30 @@ function renderMetrics() {
   const before = S.data.meta.before,
     now = metrics(S.visible);
   S.scores = now;
-  const count = claimCount(),
-    nodes = S.data.claims.slice(0, count).map((c) => c[0]),
-    absorbed = nodes.filter((n) => S.data.y[n] < 0).length,
-    recovered = nodes.length - absorbed;
+  const count = claimCount();
+  let absorbed = 0;
+  for (let i = 0; i < count; i++) absorbed += Number(S.data.y[S.data.claims[i][0]] < 0);
+  const recovered = count - absorbed;
   const cards = [
     [
-      "ANOMALY F1",
+      "Anomaly F1",
       before.f1,
       now.f1,
       `TP ${now.TP} · FP ${now.FP} · FN ${now.FN}`,
     ],
     [
-      "CLUSTER QUALITY · ARI",
+      "ARI",
       before.ari_all,
       now.ari_all,
-      "All points · permutation invariant",
+      "All points",
     ],
-    ["ANOMALIES ABSORBED", 0, absorbed, "New true anomalies assigned"],
-    ["NORMALS CLAIMED", 0, recovered, "Destination still needs checking"],
+    ["Absorbed anomalies", 0, absorbed, ""],
+    ["Claimed normals", 0, recovered, ""],
   ];
   $("metrics").innerHTML = cards
     .map(
       ([title, a, b, foot], i) =>
-        `<div class="metric-card"><div class="metric-title">${title}</div><div class="metric-value ${i === 2 && b ? "negative" : ""}">${i < 2 ? `<span class="metric-before">${num(a)}<b>→</b></span>${num(b)}` : compact(b)}</div><div class="metric-foot"><span>${foot}</span>${i < 2 ? `<span class="${b >= a ? "positive" : "negative"}">${delta(b == null || a == null ? null : b - a)}</span>` : ""}</div></div>`,
+        `<div class="metric-card"><div class="metric-title">${title}</div><div class="metric-value ${i === 2 && b ? "negative" : ""}">${i < 2 ? `<span class="metric-before">${num(a)}<b>→</b></span>${num(b)}` : compact(b)}</div>${foot ? `<div class="metric-foot"><span>${foot}</span><span class="${b >= a ? "positive" : "negative"}">${delta(b == null || a == null ? null : b - a)}</span></div>` : ""}</div>`,
     )
     .join("");
 }
@@ -295,6 +291,7 @@ function renderCatalog() {
         short(r.dataset).toLowerCase().includes(term)) &&
       (filter === "all" ||
         (filter === "ready" && r.ready) ||
+        (filter === "stale" && r.stale) ||
         (filter === "gaia" && r.dataset.includes("gaia")) ||
         (filter === "harm" && r.delta?.f1 < 0) ||
         (filter === "clean" &&
@@ -308,7 +305,9 @@ function renderCatalog() {
       : sort === "f1-best"
         ? (b.delta?.f1 ?? -10) - (a.delta?.f1 ?? -10)
       : sort === "size"
-        ? (a.n ?? a.bytes) - (b.n ?? b.bytes)
+        ? (a.n ?? Infinity) - (b.n ?? Infinity) || a.bytes - b.bytes
+        : sort === "absorbed"
+          ? (b.swallowed_anomalies ?? -1) - (a.swallowed_anomalies ?? -1)
         : sort === "gaia"
           ? Number(b.dataset.includes("gaia")) -
               Number(a.dataset.includes("gaia")) ||
@@ -316,12 +315,12 @@ function renderCatalog() {
           : a.dataset.localeCompare(b.dataset),
   );
   $("dataset-total").textContent =
-    `${S.catalog.filter((r) => r.ready).length} ready`;
+    `${rows.length} of ${S.catalog.length}`;
   $("dataset-list").innerHTML = rows.length
     ? rows
         .map(
           (r) =>
-            `<button class="dataset-card ${r.dataset === S.name ? "active" : ""}" data-dataset="${esc(r.dataset)}"><div class="dataset-group"><span>${r.dataset.includes("gaia") ? "ASTRONOMY" : r.dataset.includes("text") ? "TEXT EMBEDDINGS" : r.dataset.includes("adbench") ? "ANOMALY BENCHMARK" : "DEVELOPMENT DATA"}</span><span>${r.ready ? "●" : "○"}</span></div><div class="dataset-name">${esc(short(r.dataset))}</div><div class="dataset-details"><span>${r.n ? compact(r.n) + " pts" : num(r.bytes / 1048576, 1) + " MB"}${r.d ? " · " + r.d + "D" : ""}</span><span class="${r.delta?.f1 < 0 ? "negative" : r.delta?.f1 > 0 ? "positive" : ""}">${r.ready ? "Δ F1 " + delta(r.delta?.f1) : "Not recorded"}</span></div></button>`,
+            `<button class="dataset-card ${r.dataset === S.name ? "active" : ""}" data-dataset="${esc(r.dataset)}" title="${esc(r.dataset)}" ${r.dataset === S.name ? 'aria-current="true"' : ""}><div class="dataset-name">${esc(short(r.dataset))}</div><div class="dataset-details"><span>${r.n ? compact(r.n) + " pts" : num(r.bytes / 1048576, 1) + " MB"}${r.d ? " · " + r.d + "D" : ""}</span><span class="${r.delta?.f1 < 0 ? "negative" : r.delta?.f1 > 0 ? "positive" : ""}">${r.stale ? "Needs refresh" : r.ready ? (r.delta?.f1 == null ? "Δ ARI " + delta(r.delta?.ari_all) : "Δ F1 " + delta(r.delta.f1)) : "Unrecorded"}</span></div></button>`,
         )
         .join("")
     : '<div class="empty-state">No matching datasets. Try “All development data”.</div>';
@@ -334,23 +333,9 @@ async function refreshCatalog() {
   renderCatalog();
 }
 function stateSnapshot() {
-  const ids = [
-    "projection",
-    "pipeline-mode",
-    "view-a",
-    "view-b",
-    "color-a",
-    "color-b",
-    "point-filter",
-    "cluster-focus",
-    "speed",
-  ];
-  const controls = Object.fromEntries(ids.map((id) => [id, $(id).value]));
+  const controls = Object.fromEntries(controlIds.map((id) => [id, $(id).value]));
   const checks = Object.fromEntries(
-    ["linked", "graph", "tree", "frontier", "harm", "paths"].map((id) => [
-      id,
-      $(id).checked,
-    ]),
+    checkIds.map((id) => [id, $(id).checked]),
   );
   return {
     run: S.run,
@@ -369,33 +354,37 @@ function stateSnapshot() {
   };
 }
 function scheduleSave() {
-  if (!S.data) return;
+  if (!S.data || S.linkedView) return;
   $("save-state").textContent = "Saving view…";
   clearTimeout(saveTimer);
   saveTimer = setTimeout(safe(saveWorkspace), 650);
 }
 async function saveWorkspace() {
-  if (!S.data) return;
+  if (!S.data || S.linkedView) return;
   const name = S.name,
     state = stateSnapshot();
   await api("/api/workspace", { dataset: name, state });
   localStorage.setItem("deltric-last-dataset", name);
-  $("save-state").textContent = "Workspace saved locally";
+  $("save-state").textContent = "Workspace saved";
 }
-async function openDataset(name, { run = null, restore = true } = {}) {
+async function openDataset(name, { run = null, restore = true, linkedView = false } = {}) {
+  const token = ++S.loadToken;
   const previousDraft = name === S.name ? $("note-text").value : "";
   if (S.data) await saveWorkspace();
+  if (token !== S.loadToken) return;
+  S.linkedView = linkedView;
+  $("save-state").textContent = linkedView ? "Point link" : "Workspace saved";
+  document.body.classList.remove("mobile-sidebar", "mobile-inspector");
   pause();
-  clearTimeout(pointTimer);
   document
     .querySelectorAll(
       ".workspace button,.workspace select,.workspace input,.workspace textarea",
     )
     .forEach((b) => (b.disabled = true));
   document.querySelector(".workspace").classList.add("loading");
-  const token = ++S.loadToken;
   S.pointToken++;
   S.name = name;
+  delete $("note-form").dataset.editId;
   S.selected = null;
   S.evidence = null;
   S.region = [];
@@ -420,7 +409,7 @@ async function openDataset(name, { run = null, restore = true } = {}) {
     try {
       data = await api("/api/case?" + params());
     } catch (e) {
-      if (S.run === "default") throw e;
+      if (S.run === "default" || linkedView) throw e;
       S.run = "default";
       data = await api("/api/case?" + params());
       notify(
@@ -440,13 +429,14 @@ async function openDataset(name, { run = null, restore = true } = {}) {
     S.region = restore ? workspace.region || [] : [];
     S.evidence = null;
     S.cameras = restore ? workspace.cameras || {} : {};
-    S.split = restore ? !!workspace.split : true;
+    S.split = !!workspace.split;
+    S.findingPage = 0;
     configureClusters(workspace.controls?.["cluster-focus"] || "all");
-    for (const [id, value] of Object.entries(workspace.controls || {})) {
+    for (const [id, value] of Object.entries({ ...defaultControls, ...workspace.controls })) {
       if ($(id) && [...$(id).options].some((o) => o.value === value))
         $(id).value = value;
     }
-    for (const [id, value] of Object.entries(workspace.checks || {}))
+    for (const [id, value] of Object.entries({ ...defaultChecks, ...workspace.checks }))
       if ($(id)) $(id).checked = value;
     const projectionOptions = Object.keys(data.projections);
     $("projection").innerHTML = projectionOptions
@@ -463,13 +453,12 @@ async function openDataset(name, { run = null, restore = true } = {}) {
     $("case-subtitle").textContent =
       `${compact(data.meta.n)} points · ${data.meta.d} original features · ${compact(data.y.filter((y) => y < 0).length)} true anomalies · ${Object.keys(data.clusters).length} source clusters`;
     $("run-badge").textContent = data.meta.name;
-    $("stale-banner").classList.toggle("hidden", !data.meta.stale);
-    $("stale-banner").textContent =
-      "This recorded case predates changes to the dataset or pipeline. The reassignment replay matches its saved labels; record a fresh case to assess current pipeline behavior.";
+    renderRunStatus();
     for (const key of ["reach", "penalty", "density"])
       $(key).value = data.meta.settings[key];
     $("density-clip").checked = !!data.meta.settings.density_clip;
     $("stage").value = data.meta.settings.stage || "evolved";
+    updateStageOptions();
     $("timeline").max = total();
     $("tab-explore").classList.remove("hidden");
     $("unrecorded-panel")?.remove();
@@ -478,7 +467,7 @@ async function openDataset(name, { run = null, restore = true } = {}) {
     document.body.classList.toggle("no-inspector", !!workspace.inspectorHidden);
     setFrame(
       restore && Number.isFinite(workspace.frame) ? workspace.frame : total(),
-      { persist: false, inspect: false },
+      { persist: false },
     );
     setTab(restore ? workspace.tab || "explore" : "explore");
     await Promise.all([refreshExperiments(), refreshNotes()]);
@@ -491,7 +480,7 @@ async function openDataset(name, { run = null, restore = true } = {}) {
         (data.rejected?.length ? ` · ${compact(data.rejected.length)} un-claimed by member-likeness` : "") +
         ` · ${compact(data.event_summary.budget)} over-budget attempts`,
     );
-    localStorage.setItem("deltric-last-dataset", name);
+    if (!linkedView) localStorage.setItem("deltric-last-dataset", name);
     scheduleSave();
   } catch (error) {
     if (token !== S.loadToken) return;
@@ -508,6 +497,10 @@ function finishLoading() {
       ".workspace button,.workspace select,.workspace input,.workspace textarea",
     )
     .forEach((b) => (b.disabled = false));
+  document.querySelectorAll(".work-tabs > button").forEach((b) => {
+    b.disabled = !S.data && b.dataset.tab !== "explore";
+  });
+  updateStageOptions();
   document.querySelector(".workspace").classList.remove("loading");
 }
 function showUnrecorded(row, error = "") {
@@ -530,12 +523,13 @@ function showUnrecorded(row, error = "") {
 function applyLayout() {
   $("plot-grid").classList.toggle("split", S.split);
   $("panel-b").classList.toggle("hidden", !S.split);
-  $("single").classList.toggle("active", !S.split);
-  $("split").classList.toggle("active", S.split);
+  updateComparison();
   requestAnimationFrame(renderPlots);
 }
 function setTab(tab) {
+  if (!document.getElementById("tab-" + tab)) tab = "explore";
   S.tab = tab;
+  if (tab !== "explore") document.body.classList.remove("mobile-inspector");
   document
     .querySelectorAll(".work-tabs>button")
     .forEach((b) => b.classList.toggle("active", b.dataset.tab === tab));
@@ -549,6 +543,7 @@ function setTab(tab) {
       drawQuality();
     });
   if (tab === "notes") noteContext();
+  if (tab === "findings") renderFindings();
   if (tab === "costs") requestAnimationFrame(drawAnatomy);
   scheduleSave();
 }
@@ -1038,10 +1033,15 @@ class Plot {
       const activeView = view === "final" ||
         (view === "current" && !(stages() && S.frame < stages()));
       const evidence = S.evidence?.node === S.selected ? S.evidence : null;
+      const finalEvidence = activeView && (view === "final" || count === S.data.claims.length);
+      if (finalEvidence)
+        for (const hop of (evidence?.hops || []).filter((item) => item.rejected))
+          segment(hop.parent, hop.node, "#a26a43", 2, [4, 3]);
       const route = activeView ? evidence?.route?.path || [] : [];
       for (let i = 1; i < route.length; i++)
         segment(route[i - 1], route[i], "#d3a144", 2, [5, 4]);
-      for (const proposal of (activeView ? evidence?.proposals || [] : [])
+      const showProposals = S.data.context ? finalEvidence : activeView;
+      for (const proposal of (showProposals ? evidence?.proposals || [] : [])
         .filter((e) => e.at <= (view === "final" ? S.data.claims.length : count) && e.cluster !== evidence.final)
         .slice(0, 40))
         segment(proposal.parent, proposal.node, "#aa89c580", 1, [3, 4]);
@@ -1116,7 +1116,138 @@ function renderPlots() {
   );
   S.rejectedSet = new Set((S.data.rejected || []).map((r) => r[0]));
   S.regionSet = new Set(S.region);
+  $("frontier-legend").classList.toggle("hidden", !$("frontier").checked);
   for (const plot of plots) plot.draw();
+}
+
+const findingLabels = {
+  absorbed: "Anomaly absorbed",
+  rejected: "Member-likeness rejection",
+  "normal-mismatch": "Normal claim · majority mismatch",
+  "normal-unknown": "Normal claim · no normal sources",
+  missed: "Normal left unassigned",
+  fixed: "Anomaly assigned upstream",
+  "normal-match": "Normal claim · majority match",
+  diff: "Different final assignment",
+};
+const findingPriority = Object.keys(findingLabels);
+const findingCache = new WeakMap();
+const findingPageSize = 40;
+function findings() {
+  if (findingCache.has(S.data)) return findingCache.get(S.data);
+  const { y, base, final, recorded_final, claims, rejected, attempt_flags, rejection_checks } = S.data,
+    claimed = new Map(claims.map((row, i) => [row[0], { row, step: i + 1 }])),
+    rejectedByNode = new Map(rejected.map((row) => [row[0], row])),
+    rows = [];
+  y.forEach((truth, node) => {
+    const claim = claimed.get(node), rejection = rejectedByNode.get(node),
+      diff = final[node] !== recorded_final[node];
+    let category, evidence = "";
+    if (claim) {
+      const owner = claim.row[1], majority = sourceMajority().get(owner);
+      category = truth < 0 ? "absorbed" : majority === undefined ? "normal-unknown" :
+        truth === majority ? "normal-match" : "normal-mismatch";
+      evidence = truth < 0 ? `Claim ${claim.step}` :
+        majority === undefined ? "Destination has no fixed normal sources" :
+        `Truth ${truth} · source majority ${majority}`;
+    } else if (rejection) {
+      category = "rejected";
+      evidence = rejection_checks[node]?.reasons.join(" · ") || "Member-likeness check";
+    } else if (truth >= 0 && final[node] < 0) {
+      category = "missed";
+      const flags = attempt_flags[node];
+      evidence = flags === 3 ? "Reach and single-hop blocks" : flags === 2 ? "Single-hop cap" :
+        flags === 1 ? "Reach budget" : "No recorded incoming attempt";
+    } else if (truth < 0 && base[node] >= 0) {
+      category = "fixed";
+      evidence = "Already assigned at the start of reassignment";
+    }
+    if (category || diff)
+      rows.push({ node, category: category || "diff", diff, evidence, step: claim?.step,
+        cost: (claim?.row || rejection)?.[2], owner: final[node], proposed: rejection?.[1],
+        recorded: recorded_final[node] });
+  });
+  findingCache.set(S.data, rows);
+  return rows;
+}
+function setFindingFilter(filter) {
+  $("finding-filter").value = filter;
+  $("finding-search").value = "";
+  S.findingPage = 0;
+  setTab("findings");
+}
+function renderFindings() {
+  if (!S.data) return;
+  const all = findings(), filter = $("finding-filter").value,
+    query = $("finding-search").value.trim().replace(/^#/, ""),
+    order = $("finding-sort").value;
+  const counts = {};
+  for (const row of all) {
+    counts[row.category] = (counts[row.category] || 0) + 1;
+    if (row.diff && row.category !== "diff") counts.diff = (counts.diff || 0) + 1;
+  }
+  $("finding-totals").innerHTML = ["absorbed", "rejected", "normal-mismatch", "diff"]
+    .map((key) => `<button data-finding-filter="${key}" aria-pressed="${filter === key}">
+      <strong>${compact(counts[key] || 0)}</strong><span>${key === "diff" ? "Changed vs recorded" : findingLabels[key]}</span>
+    </button>`).join("");
+  const rows = all.filter((row) =>
+    (!query || String(row.node).includes(query)) &&
+    (filter === "all" || (filter === "diff" ? row.diff : row.category === filter)));
+  rows.sort((a, b) => ({
+    priority: findingPriority.indexOf(a.category) - findingPriority.indexOf(b.category),
+    cost: (b.cost ?? -1) - (a.cost ?? -1),
+    claim: (a.step ?? Infinity) - (b.step ?? Infinity),
+    node: 0,
+  }[order] || a.node - b.node));
+  const last = Math.max(0, Math.ceil(rows.length / findingPageSize) - 1);
+  S.findingPage = Math.min(S.findingPage, last);
+  const start = S.findingPage * findingPageSize, visible = rows.slice(start, start + findingPageSize);
+  const owner = (label) => label < 0 ? "Unassigned" : `Cluster ${label}`;
+  $("finding-list").innerHTML = visible.length
+    ? `<table><thead><tr><th>Point</th><th>Finding</th><th>Decision</th><th>Cost</th></tr></thead><tbody>
+      ${visible.map((row) => `<tr><td><button class="point-link" data-finding-node="${row.node}">#${row.node}</button></td>
+        <td>${findingLabels[row.category]}${row.evidence ? `<small>${esc(row.evidence)}</small>` : ""}</td>
+        <td>${row.diff ? `<small>Recorded: ${owner(row.recorded)}</small>` : ""}${owner(row.owner)}
+          ${row.proposed === undefined ? "" : `<small>Proposed: cluster ${row.proposed}</small>`}</td>
+        <td>${num(row.cost)}</td></tr>`).join("")}</tbody></table>`
+    : '<div class="empty-state">No points match these filters.</div>';
+  $("finding-count").textContent = rows.length
+    ? `${compact(start + 1)}–${compact(start + visible.length)} of ${compact(rows.length)} points`
+    : "0 points";
+  $("finding-prev").disabled = S.findingPage === 0;
+  $("finding-next").disabled = S.findingPage === last;
+}
+async function openFinding(node) {
+  const row = findings().find((item) => item.node === node);
+  if (!row) return;
+  document.body.classList.remove("canvas-focus", "no-inspector");
+  $("point-filter").value = "all";
+  configureClusters();
+  $("view-a").value = "current";
+  updateComparison();
+  setTab("explore");
+  setFrame(row.step ? stages() + row.step : total());
+  await inspectPoint(node);
+}
+
+const comparisonViews = {
+  before: ["final", "before"],
+  truth: ["final", "truth"],
+  recorded: ["final", "default"],
+};
+function updateComparison() {
+  const matched = Object.keys(comparisonViews).find(
+    (mode) => comparisonViews[mode].every((label, i) => label === $(i ? "view-b" : "view-a").value),
+  );
+  $("comparison").value = S.split ? matched || "custom" : "single";
+}
+function chooseComparison(mode) {
+  const views = comparisonViews[mode];
+  if (views) [$("view-a").value, $("view-b").value] = views;
+  if (mode === "single") $("view-a").value = "current";
+  S.split = mode !== "single";
+  applyLayout();
+  scheduleSave();
 }
 function regionSummary(announce = true) {
   if (!S.data) return;
@@ -1143,14 +1274,16 @@ function drawQuality() {
   canvas.height = h * dpr;
   const ctx = canvas.getContext("2d");
   ctx.scale(dpr, dpr);
-  const pad = 10,
+  const minimum = Math.min(0, ...S.data.stage_scores.map((s) => s.ari_all),
+      ...S.data.timeline.map((row) => row[1])),
+    pad = 10,
     offset = stages(),
     max = Math.max(1, total()),
     x = (v) => pad + ((w - 2 * pad) * v) / max,
-    y = (v) => h - 9 - (h - 20) * v;
+    y = (v) => h - 9 - (h - 20) * (v - minimum) / (1 - minimum);
   ctx.clearRect(0, 0, w, h);
   ctx.strokeStyle = "#edf0f6";
-  for (const value of [0, 0.5, 1]) {
+  for (const value of new Set([minimum, 0, 0.5, 1])) {
     ctx.beginPath();
     ctx.moveTo(pad, y(value));
     ctx.lineTo(w - pad, y(value));
@@ -1193,12 +1326,7 @@ function drawQuality() {
   ctx.stroke();
   ctx.setLineDash([]);
 }
-async function inspectPoint(
-  node,
-  focus = false,
-  candidate = null,
-  keepPlaying = false,
-) {
+async function inspectPoint(node, focus = false, candidate = null) {
   if (!hasData()) return;
   node = Number(node);
   if (!Number.isInteger(node) || node < 0 || node >= S.data.y.length)
@@ -1208,21 +1336,16 @@ async function inspectPoint(
   S.evidence = null;
   S.selected = node;
   $("point-id").value = node;
-  if (!keepPlaying) pause();
+  pause();
   renderPlots();
   regionSummary();
-  if (!keepPlaying)
-    $("inspector-body").innerHTML =
-      '<div class="empty-state">Reading path and queue evidence…</div>';
+  $("inspector-body").innerHTML =
+    '<div class="empty-state">Reading point evidence…</div>';
   const extra = { node, count: claimCount() };
   if (candidate !== null) extra.cluster = candidate;
   const evidence = await api("/api/point?" + params(extra));
   if (token !== S.pointToken || load !== S.loadToken) return;
   S.evidence = evidence;
-  if (stages() && S.frame < stages()) {
-    evidence.visible = S.visible[node];
-    evidence.visible_path = [];
-  }
   renderInspector();
   renderPlots();
   noteContext();
@@ -1233,79 +1356,104 @@ async function inspectPoint(
 function renderInspector() {
   const el = $("inspector-body");
   if (!S.evidence || !S.data) {
-    el.innerHTML =
-      '<div class="empty-inspector"><div class="empty-orbit">◎</div><h3>Start with a point</h3><p>Click an absorbed anomaly, an unassigned point, or any place that makes you curious.</p><p>Its winning path, hop costs, and competing proposals will appear here.</p><button id="inspect-first-harm">Inspect first absorbed anomaly →</button><button id="inspect-normal-claim">Inspect a normal claim →</button></div>';
-    $("inspect-first-harm").onclick = () => firstHarm(true);
-    $("inspect-normal-claim").onclick = () => nextNormalClaim(true);
+    el.innerHTML = '<div class="empty-inspector">Select a point on the plot, enter its ID, or <button class="point-link" id="browse-findings">browse findings</button>.</div>';
+    $("browse-findings").onclick = () => hasData() && setTab("findings");
     return;
   }
-  const p = S.evidence,
+  const p = S.evidence, count = claimCount(),
     upstream = stages() && S.frame < stages(),
-    count = claimCount(),
-    hopVisible = (h) => !upstream && h.claim <= count,
-    evolved = (S.data.meta.settings.stage || "evolved") === "evolved",
-    proposalVisible = (e) => !upstream && (evolved
-      ? count >= S.data.claims.length
-      : e.status === "accepted" ? e.at < count : e.at <= count),
-    explanation = upstream
-      ? `Visible upstream stage: ${S.data.stage_names[S.frame]}. This point currently has label ${S.visible[p.node]}. The evidence below describes its later reassignment.`
-      : p.base < 0 && p.claim !== null
-        ? p.claim <= count
-          ? `Claim ${p.claim} assigned this point to cluster ${p.final}. ${p.truth < 0 ? "A true anomaly was absorbed." : "A true normal was assigned; check its destination cluster against ground truth."}${majorityNote(p.node, p.final)}`
-          : `Still unassigned at this frame. It will be claimed at claim ${p.claim} by cluster ${p.final}.`
-        : p.explanation;
-  const ref = p.source;
-  const owner = S.visible[p.node], outcome = pointOutcome(p.truth, owner);
-  const rejection = p.rejected && S.rejectedSet.has(p.node)
-    ? '<div class="notice" style="margin-top:8px">The member-likeness check un-claimed this point after the proposal phase. It stayed an outlier.</div>'
-    : "";
-  let html = `<div class="point-heading"><h3>Point #${p.node}</h3><span class="tag">${p.truth < 0 ? "TRUE ANOMALY" : "TRUE NORMAL"}</span></div><div class="point-outcome"><span class="tag ${outcome.tone}">${outcome.text}</span><small>At the current frame</small></div><p class="explanation">${esc(explanation)}</p><div class="point-stats">${[
-    ["Truth", p.truth < 0 ? "Anomaly" : p.truth],
-    ["Visible owner", owner < 0 ? "Unassigned" : owner],
-    ["Before owner", p.base < 0 ? "Unassigned" : p.base],
-    ["Final owner", p.final < 0 ? "Unassigned" : p.final],
-    ["Claim number", p.claim ?? "No claim"],
-    ["Core distance", num(p.core, 5)],
-  ]
-    .map(
-      ([title, value]) =>
-        `<div class="point-stat"><small>${title}</small><strong>${value}</strong></div>`,
-    )
-    .join(
-      "",
-    )}</div>${rejection}${p.context ? `<div class="inspector-section"><h3>Evolved budget</h3><p>Effective reach ${num(p.context.effective_reach, 4)} (dimension-adjusted from ${num(S.data.meta.settings.reach, 4)})${p.context.faithful ? " · length-faithful projection, no hop cap or member-likeness phase" : ` · single-hop cap ${num(p.context.hop_cap, 2)} · member-likeness check active`}${p.context.seed_relaxation > 0 ? ` · leftover relaxation ${num(p.context.seed_relaxation, 3)}` : ""}</p></div>` : ""}<button id="note-point" style="width:100%;margin-top:12px;font-size:11px">✎ Write an observation</button>`;
-  if (ref) {
-    html += `<div class="inspector-section"><h3>Destination source cluster <span>${p.final}</span></h3><p>${ref.size} fixed source points · ${ref.anomalies} true anomalies (${num((100 * ref.anomalies) / ref.size, 0)}%)</p>${ref.anomalies === ref.size ? '<div class="notice">Every fixed source point is a true anomaly. This error exists before reassignment and can propagate.</div>' : ""}<p style="margin-top:8px">Mean internal edge ${num(ref.mean_edge, 5)}<br>Median core distance ${num(ref.core_reference, 5)}</p></div>`;
+    evolved = !!S.data.context,
+    atDecision = !upstream && count === S.data.claims.length,
+    owner = S.visible[p.node], outcome = pointOutcome(p.truth, owner),
+    ref = p.source;
+  const hopVisible = (h) => !upstream && (h.rejected ? atDecision : h.claim <= count);
+  const proposalVisible = (e) => !upstream && (evolved ? atDecision :
+    e.status === "accepted" ? e.at < count : e.at <= count);
+  let explanation = p.explanation;
+  if (upstream) {
+    explanation = `${S.data.stage_names[S.frame]} frame. Reassignment evidence follows this stage.`;
+  } else if (p.claim !== null) {
+    explanation = p.claim <= count
+      ? `Claim ${p.claim} assigned this point to cluster ${p.final}.${majorityNote(p.node, p.final)}`
+      : `Still unassigned at this frame. Cluster ${p.final} claims it at step ${p.claim}.`;
+  } else if (p.base < 0 && !atDecision) {
+    explanation = "Still unassigned at this frame.";
   }
-  html += `<div class="inspector-section"><h3>Winning path <span>${p.hops.length} hops</span></h3>${p.hops.length ? `<div class="path-chain">${p.path.map((n, i) => `<button data-node="${n}" class="${i && !hopVisible(p.hops[i - 1]) ? "future" : ""}">${n}</button>`).join("<span>→</span>")}</div>` : "<p>No successful reassignment path for this point.</p>"}${p.hops.map((h) => `<div class="hop-card ${!hopVisible(h) ? "future" : ""}"><div class="hop-top"><strong>${h.parent} → ${h.node}</strong><span>${!hopVisible(h) ? "Future · " : ""}claim ${h.claim}</span></div><div class="hop-details"><span>Edge / mean<b>${num(h.edge_ratio)}</b></span><span>Core / median<b>${num(h.density_ratio)}</b></span><span>Hop cost<b>${num(h.hop_cost, 4)}</b></span><span>Cumulative<b>${num(h.cumulative, 4)}</b></span></div><div class="hop-formula">edge ${num(h.length, 5)} / mean ${num(h.mean_edge, 5)}<br>core ${num(h.core, 5)} / median ${num(h.core_reference, 5)}</div></div>`).join("")}</div>`;
-  html += `<div class="inspector-section"><h3>Competing proposals <span>${p.proposals.length} attempts</span></h3><p>${evolved ? "Phase-1 queue evidence; the member-likeness check runs after all proposals. Faded until the final claim." : "Production queue evidence. Faded attempts occur later than the visible reassignment frame."}</p><div style="margin-top:9px">${p.proposals.length ? p.proposals.map((e) => `<div class="proposal ${e.status} ${!proposalVisible(e) ? "future" : ""}"><div class="proposal-top"><button data-candidate="${e.cluster}">Cluster ${e.cluster}</button><strong>${num(e.cost, 4)}</strong></div><div class="proposal-detail">${e.status === "accepted" ? "Accepted → permanent owner" : e.status === "proposed" ? "Proposed → member-likeness check" : e.status === "rejected" ? "Un-claimed by member-likeness check" : e.status === "owned" ? `Skipped: already owned by cluster ${e.owner}` : e.status === "hopcap" ? "Not queued: single hop exceeds projection cap" : "Not queued: exceeds reach budget"}<br>via point ${e.parent} · after ${e.at} ${evolved ? "proposals" : "claims"}${!proposalVisible(e) ? " · future" : ""}</div></div>`).join("") : '<div class="empty-state">No recorded queue or over-budget attempt reached this point.</div>'}</div><div class="candidate-row"><select id="candidate-cluster" aria-label="Hypothetical source cluster">${Object.entries(
-    S.data.clusters,
-  )
-    .map(
-      ([c, r]) =>
-        `<option value="${c}" ${p.route?.cluster === Number(c) ? "selected" : ""}>Cluster ${c} · ${r.size} sources</option>`,
-    )
-    .join(
-      "",
-    )}</select><button id="compare-route">Compare route</button></div>${p.route ? `<div class="route-explanation">${esc(p.route.reason)}${p.route.cost !== undefined ? `<br><strong>Cost ${num(p.route.cost, 4)} · ${p.route.within_budget ? "within" : "outside"} budget</strong><br>${p.route.blockers.length ? "Competing ownership along route: " + p.route.blockers.join(", ") : "No competing-owned points on this route."}` : ""}</div>` : ""}</div>`;
-  html += `<div class="inspector-section"><h3>Graph neighbors <span>${p.neighbors.length}</span></h3><div class="neighbor-list">${p.neighbors.map((n) => `<button data-node="${n.node}" title="Original edge length ${num(n.length, 5)} · visible owner ${n.visible}">${n.node} <span style="color:${color(n.visible)}">●</span></button>`).join("")}</div></div><details class="inspector-section"><summary style="font-size:12px;cursor:pointer">Original features · ${p.features.length}</summary><div class="feature-table">${p.features.map((f) => `<div class="feature-row"><span>${esc(f.name)}</span><code>${num(f.value, 6)}</code></div>`).join("")}</div></details>`;
-  el.innerHTML = html;
+
+  const detailsState = new Map(Array.from(el.querySelectorAll("details[data-evidence-section]"),
+    (node) => [node.dataset.evidenceSection, node.open]));
+  function section(id, heading, content, open = false) {
+    return `<details class="inspector-section evidence-section" data-evidence-section="${id}" ${(detailsState.get(id) ?? open) ? "open" : ""}>
+      <summary>${heading}</summary>${content}</details>`;
+  }
+  const routeAvailable = !evolved && !S.data.meta.settings.density_clip && p.base < 0 &&
+    Object.keys(S.data.clusters).length > 0;
+  const check = p.check && atDecision ? `<div class="point-check">
+    <strong>Member-likeness rejection</strong>
+    <ul>${p.check.reasons.map((reason) => `<li>${esc(reason)}</li>`).join("")}</ul>
+    <div>Spacing ${num(p.check.ratio)} · fence ${num(p.check.spacing_min)}–${num(p.check.spacing_max)}</div>
+    <div>Centroid distance ${num(p.check.radius)} · band ${num(p.check.radius_min)}–${num(p.check.radius_max)}</div>
+    <div>Neighbor votes ${p.check.own_votes} for this cluster · ${p.check.rival_votes} for other clusters</div>
+  </div>` : "";
+  const hops = p.hops.length ? `
+    <div class="path-chain">${p.path.map((n, i) => `<button data-node="${n}" class="${i && !hopVisible(p.hops[i - 1]) ? "future" : ""}">${n}</button>`).join("<span>→</span>")}</div>
+    ${p.hops.map((h) => `<div class="hop-card ${hopVisible(h) ? "" : "future"}">
+      <div class="hop-top"><strong>${h.parent} → ${h.node}</strong><span>${hopVisible(h) ? "" : "Future · "}${h.rejected ? "Rejected proposal" : `claim ${h.claim}`}</span></div>
+      <div class="hop-details"><span>Edge / mean<b>${num(h.edge_ratio)}</b></span><span>Core / median<b>${num(h.density_ratio)}</b></span>
+      <span>Hop cost<b>${num(h.hop_cost, 4)}</b></span><span>Cumulative<b>${num(h.cumulative, 4)}</b></span></div></div>`).join("")}`
+    : '<p>No recorded reassignment path.</p>';
+  const statuses = {
+    accepted: "Accepted",
+    proposed: "Sent to member-likeness check",
+    rejected: "Rejected by member-likeness",
+    hopcap: "Blocked by single-hop cap",
+    budget: "Blocked by reach budget",
+  };
+  const proposalRows = p.proposals.length ? p.proposals.map((e) => `
+    <div class="proposal ${e.status} ${proposalVisible(e) ? "" : "future"}">
+      <div class="proposal-top"><strong>Cluster ${e.cluster}</strong><strong>${num(e.cost, 4)}</strong></div>
+      <div class="proposal-detail">${statuses[e.status] || `Already owned by cluster ${e.owner}`} · via <button class="point-link" data-node="${e.parent}">#${e.parent}</button><br>
+      After ${e.at} ${evolved ? "proposals" : "claims"}${proposalVisible(e) ? "" : " · future"}</div></div>`).join("")
+    : '<p>No recorded incoming attempts.</p>';
+  const route = routeAvailable ? `<div class="candidate-row">
+    <select id="candidate-cluster" aria-label="Hypothetical source cluster">${Object.entries(S.data.clusters).map(
+      ([c, r]) => `<option value="${c}" ${p.route?.cluster === Number(c) ? "selected" : ""}>Cluster ${c} · ${r.size} sources</option>`).join("")}</select>
+    <button id="compare-route">Compare route</button></div>
+    ${p.route ? `<div class="route-explanation">${esc(p.route.reason)}${p.route.cost !== undefined
+      ? `<br><strong>Cost ${num(p.route.cost, 4)} · ${p.route.within_budget ? "within" : "outside"} budget</strong>${p.route.blockers.length ? "<br>Competing owners along route: " + p.route.blockers.join(", ") : ""}` : ""}</div>` : ""}` : "";
+  const budget = p.context
+    ? `<p>Effective budget ${num(p.context.effective_reach, 4)}${p.context.faithful ? " · length-faithful projection" : ` · single-hop cap ${num(p.context.hop_cap, 2)}`}.</p>`
+    : "";
+  el.innerHTML = `<div class="point-heading"><h3>Point #${p.node}</h3><span class="tag">${p.truth < 0 ? "TRUE ANOMALY" : `TRUTH ${p.truth}`}</span></div>
+    <div class="point-outcome"><span class="tag ${outcome.tone}">${outcome.text}</span><small>Visible frame</small></div>
+    <p class="explanation">${esc(explanation)}</p>
+    <div class="point-stats">${[
+      ["Before", p.base < 0 ? "Unassigned" : p.base],
+      ["Visible", owner < 0 ? "Unassigned" : owner],
+      ["Final", p.final < 0 ? "Unassigned" : p.final],
+    ].map(([label, value]) => `<div class="point-stat"><small>${label}</small><strong>${value}</strong></div>`).join("")}</div>
+    ${check}
+    <div class="inspector-actions"><button id="note-point">Add note</button><button id="share-point">Point link</button></div>
+    ${section("path", `${p.rejected ? "Proposal path" : "Claim path"} <span>${p.hops.length} hops</span>`, hops, true)}
+    ${section("queue", `Queue attempts <span>${p.proposals.length}</span>`,
+      `${budget}${evolved && !atDecision ? "<p>The full proposal log becomes visible at the final decision.</p>" : ""}${proposalRows}${route}`, Boolean(p.route))}
+    ${ref ? section("source", `Source cluster <span>#${p.final}</span>`,
+      `<p>${ref.size} fixed sources · ${ref.anomalies} true anomalies<br>Mean internal edge ${num(ref.mean_edge, 5)}<br>Median core distance ${num(ref.core_reference, 5)}</p>`) : ""}
+    ${section("neighbors", `Graph neighbors <span>${p.neighbors.length}</span>`,
+      `<div class="neighbor-list">${p.neighbors.map((n) => `<button data-node="${n.node}" title="Original edge length ${num(n.length, 5)} · visible owner ${S.visible[n.node]}">${n.node} <span style="color:${color(S.visible[n.node])}">●</span></button>`).join("")}</div>`)}
+    ${section("features", `Standardized features <span>${p.features.length}</span>`,
+      `<p>Point core distance ${num(p.core, 5)}</p><div class="feature-table">${p.features.map((f) =>
+        `<div class="feature-row"><span>${esc(f.name)}</span><code>${num(f.value, 6)}</code></div>`).join("")}</div>`)}`;
   el.querySelectorAll("[data-node]").forEach(
     (b) => (b.onclick = safe(() => inspectPoint(Number(b.dataset.node)))),
   );
-  el.querySelectorAll("[data-candidate]").forEach(
-    (b) =>
-      (b.onclick = safe(() =>
-        inspectPoint(p.node, false, Number(b.dataset.candidate)),
-      )),
-  );
-  $("compare-route").onclick = safe(() =>
-    inspectPoint(p.node, false, Number($("candidate-cluster").value)),
-  );
+  if (routeAvailable)
+    $("compare-route").onclick = safe(() => inspectPoint(p.node, false, Number($("candidate-cluster").value)));
   $("note-point").onclick = () => {
     setTab("notes");
     $("note-text").focus();
   };
+  $("share-point").onclick = () => sharePoint(p.node);
 }
 async function refreshExperiments() {
   if (!S.name) return;
@@ -1318,6 +1466,17 @@ async function refreshExperiments() {
   $("experiment-count").textContent = rows.length;
   renderExperiments();
 }
+function renderRunStatus() {
+  const { meta } = S.data;
+  $("run-badge").textContent = meta.name;
+  $("stale-banner").classList.toggle("hidden", !meta.stale && !meta.historical);
+  $("stale-banner").textContent = meta.historical
+    ? "This experiment uses a saved baseline. Recalculate its settings from Experiments to compare on the latest case."
+    : "This case was recorded with earlier inputs or pipeline code. Refresh the case to bring it up to date.";
+  $("rerun").title = meta.recorded_at
+    ? "Last recorded " + new Date(meta.recorded_at).toLocaleString()
+    : "Record with the current DelTriC defaults";
+}
 function renderExperiments() {
   if (!S.data) {
     $("experiment-history").innerHTML =
@@ -1326,16 +1485,33 @@ function renderExperiments() {
   }
   const rows = [S.data.recorded_meta, ...S.experimentRows];
   $("experiment-history").innerHTML =
-    `<table><thead><tr><th>Run</th><th>Stage</th><th>Reach / penalty / density</th><th>Anomaly F1</th><th>ARI</th><th>Claims</th><th>Un-claimed</th><th>Absorbed</th><th></th></tr></thead><tbody>${rows.map((r) => `<tr class="${r.run_id === S.run ? "active-row" : ""}"><td>${esc(r.name)}<small>${r.created ? new Date(r.created).toLocaleString() : "Frozen pipeline baseline"}</small></td><td>${(r.settings?.stage || r.stage || "evolved") === "evolved" ? "Evolved" : "Cost gate"}</td><td>${r.settings ? `${r.settings.reach} / ${r.settings.penalty} / ${r.settings.density}${r.settings.density_clip ? " · floor" : ""}` : "Recorded settings"}</td><td>${num(r.after.f1)}</td><td>${num(r.after.ari_all)}</td><td>${r.run_id === "default" ? S.data.claims.length : r.claims ?? "—"}</td><td>${r.rejected ?? (r.run_id === "default" ? S.data.rejected?.length ?? 0 : "—")}</td><td>${r.run_id === "default" ? S.data.y.filter((y, i) => y < 0 && S.data.base[i] < 0 && S.data.recorded_final[i] >= 0).length : r.swallowed_anomalies}</td><td><button data-run="${r.run_id}">${r.run_id === S.run ? "Active" : "Open"}</button></td></tr>`).join("")}</tbody></table>`;
+    `<table><thead><tr><th>Run</th><th>Settings</th><th>F1</th><th>ARI</th><th>Claims</th><th>Rejected</th><th>Absorbed</th><th>Actions</th></tr></thead><tbody>${rows.map((r) => `<tr class="${r.run_id === S.run ? "active-row" : ""}">
+      <td>${esc(r.name)}<small>${r.rerun_of ? "Recalculated · " : ""}${r.created ? new Date(r.created).toLocaleString() : "Comparison baseline"}</small></td>
+      <td>${r.settings?.stage === "evolved" ? "Evolved" : "Cost gate"}<small>${r.settings ? `${r.settings.reach} / ${r.settings.penalty} / ${r.settings.density}${r.settings.density_clip ? " · floor" : ""}` : ""}</small></td>
+      <td>${num(r.after.f1)}</td><td>${num(r.after.ari_all)}</td>
+      <td>${r.claims ?? "—"}</td><td>${r.rejected ?? "—"}</td><td>${r.swallowed_anomalies ?? "—"}</td>
+      <td><div class="run-actions">
+        <button data-run="${r.run_id}" ${r.run_id === S.run ? "disabled" : ""}>${r.run_id === S.run ? "Active" : "Open"}</button>
+        ${r.run_id !== "default" ? `<button data-run-refresh="${r.run_id}" title="Reapply these settings to the latest recorded case">Recalculate</button>` : ""}
+      </div></td></tr>`).join("")}</tbody></table>`;
   $("experiment-history")
     .querySelectorAll("[data-run]")
     .forEach((b) => (b.onclick = safe(() => activateRun(b.dataset.run))));
+  $("experiment-history").querySelectorAll("[data-run-refresh]").forEach((b) => {
+    b.onclick = safe(async () => {
+      const name = S.name;
+      const result = await runJob("/api/experiment/refresh", { run: b.dataset.runRefresh });
+      if (result && S.name === name) {
+        await refreshExperiments();
+        await activateRun(result.run_id);
+      }
+    });
+  });
 }
 async function activateRun(run) {
   if (!hasData()) return;
   await saveWorkspace();
   pause();
-  clearTimeout(pointTimer);
   status("Opening saved run…");
   const token = ++S.loadToken;
   S.pointToken++;
@@ -1348,26 +1524,29 @@ async function activateRun(run) {
   S.evidence = null;
   S.region = [];
   S.selected = null;
+  S.findingPage = 0;
   configureClusters("all");
   for (const key of ["reach", "penalty", "density"])
     $(key).value = data.meta.settings[key];
   $("density-clip").checked = !!data.meta.settings.density_clip;
   $("stage").value = data.meta.settings.stage || "evolved";
+  updateStageOptions();
   $("timeline").max = total();
-  $("run-badge").textContent = data.meta.name;
+  renderRunStatus();
   setFrame(total());
   if (run !== "default") {
-    S.split = true;
-    $("view-a").value = "current";
-    $("view-b").value = "default";
-    applyLayout();
+    chooseComparison("recorded");
   }
   renderInspector();
   renderExperiments();
   noteContext();
   setTab("explore");
-  status("Saved run restored. Graph and original source clusters held fixed.");
+  status("Saved run restored.");
   scheduleSave();
+}
+function updateStageOptions() {
+  $("density-clip").disabled = $("stage").value !== "cost_gate";
+  if ($("density-clip").disabled) $("density-clip").checked = false;
 }
 function experimentSettings() {
   return {
@@ -1445,6 +1624,10 @@ function renderNotes() {
           const note = S.notes.find((n) => n.id === b.dataset.noteOpen);
           if (note.run !== S.run) await activateRun(note.run);
           setTab("explore");
+          if (note.scope) {
+            $("pipeline-mode").value = note.scope;
+            $("timeline").max = total();
+          }
           setFrame(note.frame || 0);
           if (note.node !== null && note.node !== undefined)
             await inspectPoint(note.node, true);
@@ -1472,6 +1655,14 @@ function download(blob, name) {
   a.click();
   setTimeout(() => URL.revokeObjectURL(url), 2000);
 }
+function sharePoint(node) {
+  const url = new URL(location.pathname, location.origin);
+  url.search = params({ point: node, frame: S.frame, scope: $("pipeline-mode").value });
+  $("point-link-url").value = url.href;
+  $("point-link-dialog").showModal();
+  $("point-link-url").focus();
+  $("point-link-url").select();
+}
 function bind() {
   ["search", "dataset-filter", "sort"].forEach((id) =>
     $(id).addEventListener(id === "search" ? "input" : "change", renderCatalog),
@@ -1479,16 +1670,30 @@ function bind() {
   document
     .querySelectorAll("[data-tab]")
     .forEach((b) => (b.onclick = () => setTab(b.dataset.tab)));
-  $("single").onclick = () => {
-    S.split = false;
-    applyLayout();
-    scheduleSave();
+  $("comparison").onchange = () => chooseComparison($("comparison").value);
+  $("stage").onchange = updateStageOptions;
+  $("quality-details").ontoggle = () => requestAnimationFrame(drawQuality);
+  $("view-rejections").onclick = () => setFindingFilter("rejected");
+  for (const id of ["finding-filter", "finding-search", "finding-sort"]) {
+    $(id).addEventListener(id === "finding-search" ? "input" : "change", () => {
+      S.findingPage = 0;
+      renderFindings();
+    });
+  }
+  $("finding-totals").onclick = (event) => {
+    const button = event.target.closest("[data-finding-filter]");
+    if (button) setFindingFilter(button.dataset.findingFilter);
   };
-  $("split").onclick = () => {
-    S.split = true;
-    applyLayout();
-    scheduleSave();
-  };
+  $("finding-list").onclick = safe((event) => {
+    const button = event.target.closest("[data-finding-node]");
+    if (button) return openFinding(Number(button.dataset.findingNode));
+  });
+  for (const [id, step] of [["finding-prev", -1], ["finding-next", 1]]) {
+    $(id).onclick = () => {
+      S.findingPage += step;
+      renderFindings();
+    };
+  }
   $("linked").onchange = () => {
     if (!$("linked").checked) {
       const cam = S.cameras[$("projection").value];
@@ -1518,6 +1723,7 @@ function bind() {
   ].forEach(
     (id) =>
       ($(id).onchange = () => {
+        if (id.startsWith("view-")) updateComparison();
         renderPlots();
         scheduleSave();
       }),
@@ -1562,15 +1768,13 @@ function bind() {
     setFrame(total());
   };
   $("first-harm").onclick = () => firstHarm(true);
-  $("inspect-first-harm").onclick = () => firstHarm(true);
   $("normal-claim").onclick = () => nextNormalClaim(true);
-  $("inspect-normal-claim").onclick = () => nextNormalClaim(true);
-  $("find-point").onclick = safe(() =>
-    inspectPoint(Number($("point-id").value), true),
-  );
+  const findPoint = () => $("point-id").value === "" ? $("point-id").focus()
+    : inspectPoint(Number($("point-id").value), true);
+  $("find-point").onclick = safe(findPoint);
   $("point-id").onkeydown = safe((e) => {
     if (e.key === "Enter")
-      return inspectPoint(Number($("point-id").value), true);
+      return findPoint();
   });
   $("quality").onclick = (e) => {
     if (!hasData()) return;
@@ -1579,16 +1783,18 @@ function bind() {
     setFrame(((e.clientX - rect.left - 10) / (rect.width - 20)) * total());
   };
   $("toggle-sidebar").onclick = () => {
-    if (window.innerWidth <= 1100)
+    if (window.innerWidth <= 1100) {
+      document.body.classList.remove("mobile-inspector");
       document.body.classList.toggle("mobile-sidebar");
-    else document.body.classList.toggle("no-sidebar");
+    } else document.body.classList.toggle("no-sidebar");
     requestAnimationFrame(renderPlots);
     scheduleSave();
   };
   $("toggle-inspector").onclick = () => {
-    if (window.innerWidth < 750)
+    if (window.innerWidth <= 750) {
+      document.body.classList.remove("mobile-sidebar");
       document.body.classList.toggle("mobile-inspector");
-    else document.body.classList.toggle("no-inspector");
+    } else document.body.classList.toggle("no-inspector");
     requestAnimationFrame(renderPlots);
     scheduleSave();
   };
@@ -1675,6 +1881,7 @@ function bind() {
       run: existing?.run ?? S.run,
       node: existing ? existing.node : S.selected,
       frame: existing ? existing.frame : S.frame,
+      scope: existing ? existing.scope : $("pipeline-mode").value,
       text: $("note-text").value,
       ...(id ? { id } : {}),
     });
@@ -1687,10 +1894,11 @@ function bind() {
   document.addEventListener("keydown", (e) => {
     if (
       ["INPUT", "TEXTAREA", "SELECT"].includes(e.target.tagName) ||
-      $("help-dialog").open
+      e.target.closest("dialog,summary") ||
+      $("help-dialog").open || $("point-link-dialog").open
     )
       return;
-    if (e.code === "Space") {
+    if (e.code === "Space" && e.target.tagName !== "BUTTON") {
       e.preventDefault();
       play();
     } else if (e.key === "ArrowRight") {
@@ -1703,11 +1911,12 @@ function bind() {
       setFrame(S.frame - 1);
     } else if (e.key.toLowerCase() === "f") plots.forEach((p) => p.fit());
     else if (e.key.toLowerCase() === "s") {
-      $(S.split ? "single" : "split").click();
+      chooseComparison(S.split ? "single" : "custom");
     } else if (e.key === "Escape") {
       S.region = [];
       S.selected = null;
       S.evidence = null;
+      S.pointToken++;
       document.body.classList.remove("mobile-inspector", "mobile-sidebar");
       renderInspector();
       regionSummary();
@@ -1727,7 +1936,7 @@ function bind() {
   });
   plots.forEach((p) => observer.observe(p.canvas));
   window.addEventListener("pagehide", () => {
-    if (S.data) {
+    if (S.data && !S.linkedView) {
       const blob = new Blob(
         [JSON.stringify({ dataset: S.name, state: stateSnapshot() })],
         { type: "application/json" },
@@ -1739,6 +1948,18 @@ function bind() {
 async function initialize() {
   bind();
   await refreshCatalog();
+  const link = new URLSearchParams(location.search);
+  const shared = S.catalog.find((r) => r.dataset === link.get("dataset") && r.ready);
+  if (shared) {
+    await openDataset(shared.dataset, { run: link.get("run"), restore: false, linkedView: true });
+    if (!S.data) return;
+    if (link.get("scope") === "full") $("pipeline-mode").value = "full";
+    $("timeline").max = total();
+    const frame = link.get("frame"), point = link.get("point");
+    if (frame !== null && Number.isFinite(Number(frame))) setFrame(Number(frame));
+    if (point !== null) await inspectPoint(Number(point));
+    return;
+  }
   const remembered = localStorage.getItem("deltric-last-dataset"),
     first =
       S.catalog.find((r) => r.dataset === remembered && r.ready) ||
@@ -1951,20 +2172,7 @@ function drawAnatomy() {
           focusCluster();
         }),
     );
-  const rejected = S.data.rejected || [];
-  $("rejected-table").innerHTML = rejected.length
-    ? `<table><thead><tr><th>Point</th><th>Truth</th><th>Proposed cluster</th><th>Proposal cost</th><th></th></tr></thead><tbody>${rejected.map((r) => `<tr><td>${r[0]}</td><td class="${S.data.y[r[0]] < 0 ? "negative" : ""}">${S.data.y[r[0]] < 0 ? "Anomaly" : S.data.y[r[0]]}</td><td>${r[1]}</td><td>${num(r[2], 4)}</td><td><button data-rejected-point="${r[0]}">Inspect ↗</button></td></tr>`).join("")}</tbody></table>`
-    : '<div class="empty-state">No proposals were un-claimed in this run (native 2-D data skips the member-likeness phase).</div>';
-  $("rejected-table")
-    .querySelectorAll("[data-rejected-point]")
-    .forEach(
-      (b) =>
-        (b.onclick = safe(async () => {
-          setTab("explore");
-          setFrame(total());
-          await inspectPoint(Number(b.dataset.rejectedPoint), true);
-        })),
-    );
+  $("view-rejections").textContent = `View member-likeness rejections (${compact(S.data.rejected.length)})`;
 }
 $("cluster-focus").onchange = focusCluster;
 window.addEventListener("resize", drawAnatomy);

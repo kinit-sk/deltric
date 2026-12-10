@@ -45,49 +45,40 @@ Connect first: `sudo tailscale up --login-server http://vpn.cloud.kinit.sk
 --accept-routes` (see the KInIT cluster wiki). The server still rejects
 foreign `Host` headers and cross-origin requests.
 
-## Investigating Gaia
+## Investigating a case
 
-1. Open **Gaia NGC 2632**, then **First harm**. The evolved stage proposes 64
-   points and the member-likeness check un-claims 50 of them; only 7 true
-   anomalies end up absorbed (the old cost gate absorbed 55). The
-   **Rejected by member-likeness** filter and the Cost-anatomy rejection table
-   list every un-claimed proposal.
-2. Use **Single** for a large canvas, **Split** for a comparison, or **Focus
-   mode** to give the graph the workspace. Scroll to zoom, drag to pan, and
-   click to inspect. Zoom survives scrubbing, selection, and reloads. Linked
-   views share a camera; unlinked views have independent cameras.
-3. Compare **Current frame**, **Before reassignment**, **Ground truth**,
-   **Recorded default**, and **Active run final**. Choose the graph projection,
-   PCA, or the stored Gaia feature pairs. Source-cluster focus isolates a
-   cluster's fixed sources and eventual claims; region selection uses Shift-drag.
-4. Replay individual claims or batches. **Full pipeline** includes reconstructed
-   seed/growth/restoration/pruning memberships before reassignment. **First
-   harm** jumps to the first newly absorbed true anomaly. Keyboard shortcuts:
-   Space plays/pauses, arrows step, F fits all, S splits, Escape clears selection.
-5. The inspector shows the winning path, every hop's edge length, cluster mean,
-   density ratio, hop cost, and cumulative cost. Competing attempts distinguish
-   proposals, existing ownership, over-budget attempts, single-hop-cap blocks,
-   and proposals later un-claimed by the member-likeness check. Future evidence
-   is faded; evolved queue evidence appears once the replay reaches the final
-   claim, because the check runs after the whole proposal phase. Click a path
-   point or graph neighbor to follow the investigation.
-6. **Cost anatomy** compares successful normal/anomaly claim costs, hop ratios,
-   and source contamination. Click a ratio point or source-cluster table row
-   to investigate it in the main canvas.
-7. **Experiments** saves reach/penalty/density variants and reach sweeps, with
-   a stage selector: **Evolved** (the shipped default: dimension-adjusted reach,
-   a single-hop cap on distorting projections, and the member-likeness check)
-   or **Cost gate** (the previous plain density-Dijkstra stage). The
-   density-floor switch runs the cost gate's `density_clip=True` variant.
-   Every experiment holds the graph, source labels, and core distances fixed.
-   Opening one automatically compares it with its recorded default. Experiments
-   retain a frozen baseline snapshot even after a fresh dataset run.
-8. **Notebook** saves editable observations with their run, selected point,
-   and replay frame. **Return to evidence** restores that context. Unsubmitted
-   draft text is also included in the saved workspace.
-9. **PNG** downloads the main canvas. **Export evidence** downloads metadata,
-   claims, queue attempts, notes, selected-point evidence, and workspace state.
-   A run-evidence copy is also written to `data/exports/`.
+1. Open a recorded dataset. **Findings** lists absorbed anomalies, member-likeness
+   rejections, normal claims that disagree with the source majority, and normals
+   still unassigned. Sort by cost or claim order, or search for a point ID. A row
+   opens Explore at the relevant claim or final decision.
+2. In **Explore**, choose **After / before**, **After / truth**, or
+   **Active / recorded** from the comparison selector. **Plot settings** contains
+   graph layers, source-cluster focus, linked cameras, and PNG export. Scroll to
+   zoom, drag to pan, click to inspect, or Shift-drag to select a region. **Focus
+   mode** expands the plot.
+3. Switch between reassignment and the reconstructed **Full pipeline**.
+   **First harm** opens the first absorbed anomaly. **Next normal claim** cycles
+   through claims whose truth matches the destination's fixed-source majority.
+   Space plays or pauses, arrows step, F fits, S splits, and Escape clears selection.
+4. The inspector shows the claim or proposal path and the cost of each hop.
+   For a member-likeness rejection, it lists the checks that fired, the measured
+   spacing and centroid distance, their thresholds, and neighbor votes.
+   **Queue attempts** also shows budget, ownership, and single-hop-cap evidence.
+5. **Cost anatomy** compares accepted claim costs, hop ratios, and source
+   contamination. Click a ratio point to inspect it. **Experiments** compares
+   saved runs and can recalculate a run's settings on the latest recorded case.
+   **Findings → Changes vs recorded default** shows whose final assignment differs.
+6. **Point link** opens a shareable dataset, run, point, and frame. Opening a
+   point link leaves the saved workspace alone. A link to the recorded default
+   follows later refreshes of that case. Saved experiment links use their frozen
+   baseline. **Notebook** saves observations with the run, point, and frame.
+   **Export evidence** downloads metrics, claims, rejections, queue attempts,
+   notes, and the visible workspace.
+
+In the refreshed **Gaia NGC 2632** run, reassignment recovered nine normals,
+absorbed no true anomalies, and rejected 11 proposals. For a run with both
+outcomes, compare **Absorbed anomalies** and **Member-likeness rejections** in
+**Gaia IC 2391**.
 
 ## Normal examples
 
@@ -105,12 +96,12 @@ inspector states the destination's majority label.
 | `blobs_varied_density__d2__n2000__anom10` | Reassignment helps: F1 0.51 → 0.72, ARI 0.73 → 0.91. All 199 normal claims match; only 4 anomalies are absorbed. Point 1136 (claim 3) is a one-hop claim from source 828 into cluster 66: 368 fixed sources, no anomalies, cost 2.37. |
 | `11_v2_moons_2d_2500__anom10` | F1 +0.13. All 149 normal claims match, but 29 anomalies are absorbed. This mixed case shows good and bad claims side by side. Normal claims start at claim 9 (point 1057). |
 | `other/square` | A clean run: 146 normal claims, all matching, and no anomalies in the data. |
-| `gaia_ic_2391` | The Gaia counterpart: four normal claims survive the evolved member-likeness check (four more proposals are un-claimed), no absorbed anomalies, F1 unchanged. Compare its hop costs with NGC 2632. |
+| `gaia_ic_2391` | Two normal claims and five absorbed anomalies survive the check. Eight proposals are rejected. Compare the decisions with NGC 2632. |
 | `varied_2d_5c` | 351 normal claims; 47 land in a cluster with a different majority label. Use the **mismatch** filter to see where clean claims still go to the wrong cluster. |
-| `adbench_mammography` | New case, biggest F1 gain (+0.22): 3,009 claims, the member-likeness check un-claims 175 proposals, only 14 anomalies absorbed. |
-| `candidates/colleague/training/2d__other__hdbscan` | New case, worst F1 regression (−0.10): 98 anomalies absorbed with no rejections — native 2-D skips the member-likeness phase, so the cost gate alone decides. |
-| `testing/real_world/hcv` | New real-world case: 14 of 18 proposals un-claimed by the check; compare its rejection reasons with the Gaia clusters. |
-| `59_h2mg_64_50`, `61_h2mg_64_70` | New high-dimensional (64-D) Gaussian mixtures without labelled anomalies: 112 / 127 recovered points, ARI-only evaluation. |
+| `adbench_mammography` | F1 +0.17. Of 3,204 accepted claims, 18 are true anomalies. A further 260 proposals were rejected. |
+| `candidates/colleague/training/2d__other__hdbscan` | F1 −0.10: 98 anomalies absorbed with no rejections — native 2-D skips the member-likeness phase, so the cost gate alone decides. |
+| `testing/real_world/hcv` | The check rejected 14 of 18 proposals; compare its rejection reasons with the Gaia clusters. |
+| `59_h2mg_64_50`, `61_h2mg_64_70` | High-dimensional (64-D) Gaussian mixtures without labelled anomalies: 112 / 127 recovered points, ARI-only evaluation. |
 
 A majority match is evidence, not proof. Gaia cases contain only one normal
 class, so every normal claim matches there.
@@ -127,13 +118,24 @@ Place additional compatible datasets under `deltric_minimal/data/`, and reload
 the app. Without true anomalies, F1 is unavailable rather than zero.
 
 Existing diagnostic cases are read from
-`deltric_minimal/studies/results/reassignment_diagnostics/cases/`. New cases
-are stored here and take precedence over that original cache. A changed dataset
-or pipeline fingerprint is marked in the UI. Reassignment is always replayed
-against the current production stage (evolved by default) and checked against
-the saved final labels. A case that no longer replays must be regenerated.
-Cases recorded before the evolved stage became the default carry the old
-`diagnostics-v2` fingerprint and are marked stale until re-recorded.
+`deltric_minimal/studies/results/reassignment_diagnostics/cases/`. The Lab
+prefers its own published recordings when both caches contain a dataset. The
+**Needs refresh** dataset filter finds older fingerprints. **Refresh case**
+always runs the current estimator and publishes the result after the Lab
+independently verifies the recorded labels, claims, and rejections. An
+interrupted or failed refresh leaves the previous recording available.
+
+From the repository root, recalculate the existing cache and reapply saved
+experiment settings to the refreshed cases:
+
+```bash
+./deltric_lab/run.sh --refresh-cache --refresh-experiments --workers 2 --timeout 900
+```
+
+This command processes recorded development datasets. It prints each result,
+stores per-case logs under `data/logs/`, and exits nonzero on failure.
+Recalculated experiments are saved as linked runs, keeping the original run
+IDs and frozen snapshots available for notes and point links.
 
 ## Files and persistence
 
@@ -142,13 +144,14 @@ deltric_lab/
   run.sh               Local launcher
   server.py            HTTP endpoints, saved records, local background jobs
   engine.py            Production queue observation and evidence calculations
+  cases.py             Case discovery, refresh, and atomic publication
   test_engine.py       Trace and cost correctness tests
   static/
     index.html         Workspace interface
-    style.css          Light theme and responsive layout
+    style.css          Workspace layout and responsive styles
     app.js             Canvas navigation, replay, inspectors, saved state
   data/                Generated local work; ignored by Git
-    cases/             Recorded pipeline cases (.npz + .json)
+    cases/             Active case metadata and immutable array artifacts
     experiments/       Immutable results and settings (.npz + .json)
     snapshots/         Frozen baseline graph/data used by experiments
     notes/             Editable observations and evidence links (.json)
@@ -159,9 +162,8 @@ deltric_lab/
 
 The Python engine observes the production stages with `sys.settrace`, including
 the exact ownership, budget, hop-cap, and member-likeness branches. It does not
-replace them with a second implementation. Only one local compute job runs at
-a time; the browser
-remains interactive. By default the server binds to loopback and accepts
+replace them with a second implementation. Browser jobs run one at a time. The command-line batch can run multiple
+case recordings in parallel. By default the server binds to loopback and accepts
 same-origin local requests; `--host`/`--public-host` extend this to a named
 interface and hostname for the tailnet deployment. The interface makes no
 external requests.
@@ -208,11 +210,11 @@ deltric_minimal/.venv/bin/python deltric_lab/test_engine.py
 
 Checks cover production parity, competing ownership, over-budget attempts,
 temporal visibility, cumulative hop arithmetic, zero reach, density floor,
-and fixed sources.
+fixed sources, exact rejection evidence, and retention after a refresh timeout.
 
 Browser regressions (with the local server running) also verify actual canvas
 edge coordinates, multi-hop selections, temporal outcomes, filters, projections,
-and separate recorded/active traces:
+separate recorded/active traces, comparison presets, Findings, and point links:
 
 ```bash
 playwright-cli open http://127.0.0.1:8765

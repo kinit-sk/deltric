@@ -4,26 +4,25 @@ from __future__ import annotations
 
 import argparse
 from collections import OrderedDict
-from concurrent.futures import ThreadPoolExecutor
+from concurrent.futures import ThreadPoolExecutor, as_completed
 from datetime import datetime, timezone
+import hashlib
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 import json
 import mimetypes
 from pathlib import Path
-import subprocess
-import sys
+from tempfile import NamedTemporaryFile
 import threading
-import time
 from urllib.parse import parse_qs, urlparse
 import uuid
 import webbrowser
 
 import numpy as np
+import cases
 import engine
 
 ROOT = Path(__file__).resolve().parent
 DATA = ROOT / 'data'
-LEGACY = engine.diag.OUT
 STATIC = ROOT / 'static'
 LOCK = threading.RLock()
 TRACE_LOCK = threading.Lock()
@@ -54,9 +53,18 @@ def clean(value):
 
 
 def write_json(path, value):
-    temporary = path.with_suffix('.tmp')
-    temporary.write_text(json.dumps(clean(value), ensure_ascii=False, indent=2, allow_nan=False))
-    temporary.replace(path)
+    cases.write_json(path, clean(value))
+
+
+def write_arrays(path, **arrays):
+    handle = NamedTemporaryFile(dir=path.parent, delete=False)
+    temporary = Path(handle.name)
+    try:
+        with handle:
+            np.savez_compressed(handle, **arrays)
+        temporary.replace(path)
+    finally:
+        temporary.unlink(missing_ok=True)
 
 
 def identifier(value):
@@ -68,58 +76,52 @@ def identifier(value):
     return value
 
 
-def dataset_path(name):
-    path = (engine.ROOT / 'deltric_minimal' / 'data' / (str(name) + '.npz')).resolve()
-    source_root = (engine.ROOT / 'deltric_minimal' / 'data').resolve()
-    if not path.is_relative_to(source_root) or not path.is_file():
-        raise ValueError('Unknown dataset')
-    if any(p in {'holdout', 'source', 'raw'} for p in path.relative_to(source_root).parts):
-        raise ValueError('This runner uses development datasets; holdout/source/raw directories are excluded')
-    return path
-
-
-def case_index():
-    rows = {}
-    for out in (LEGACY, DATA):
-        for path in sorted((out / 'cases').glob('*.json')):
-            try:
-                row = json.loads(path.read_text())
-                if path.with_suffix('.npz').exists():
-                    rows[row['dataset']] = (out, row)
-            except (ValueError, KeyError):
-                continue
-    return rows
+def saved_experiment(run):
+    root = DATA / 'experiments'
+    path = root / (identifier(run) + '.json')
+    if path.exists():
+        return path, json.loads(path.read_text())
+    # Older data bundles can store the public run ID under a different filename.
+    for path in root.glob('*.json'):
+        row = json.loads(path.read_text())
+        if row.get('run_id') == run:
+            return path, row
+    raise ValueError('Saved experiment was not found')
 
 
 def record(name, run='default'):
-    key = (name, run)
+    source = cases.dataset_path(name)
+    arrays, row = cases.find(DATA, name)
+    version = row.get('artifact', row['fingerprint'])
+    current = cases.current_fingerprint(source)
+    key = (name, run, version, current)
     with TRACE_LOCK:
         if key in CACHE:
             CACHE.move_to_end(key)
             return CACHE[key]
-        cases = case_index()
-        if name not in cases:
-            raise ValueError('Dataset has no recorded case. Run it first.')
-        out, row = cases[name]
-        base = engine.load_case(out, row)
         saved = None
         if run != 'default':
-            saved = json.loads((DATA / 'experiments' / (identifier(run) + '.json')).read_text())
+            experiment_path, saved = saved_experiment(run)
             if saved['dataset'] != name:
                 raise ValueError('Experiment belongs to a different dataset')
-            snapshot = DATA / 'snapshots' / identifier(saved['fingerprint'])
+            snapshot = DATA / 'snapshots' / identifier(saved.get('snapshot', saved['fingerprint']))
             if snapshot.with_suffix('.json').exists() and snapshot.with_suffix('.npz').exists():
                 row = json.loads(snapshot.with_suffix('.json').read_text())
-                with np.load(snapshot.with_suffix('.npz'), allow_pickle=False) as a:
-                    base = {k: a[k].copy() for k in a.files}
-        sidecar = Path(row['source']).with_suffix('.json')
+                arrays = snapshot.with_suffix('.npz')
+        sidecar = source.with_suffix('.json')
         metadata = json.loads(sidecar.read_text()) if sidecar.exists() else {}
-        row = {**row, 'feature_names': metadata.get('features', []), 'run_id': 'default',
+        names = row.get('feature_names', metadata.get('features', []))
+        with np.load(arrays, allow_pickle=False) as bundle:
+            base = {field: bundle[field] for field in bundle.files}
+        for left, right in [('ra', 'dec'), ('pmra', 'pmdec'), ('parallax', 'pmra')]:
+            if left in names and right in names:
+                base[f'{left} / {right}'] = base['X'][:, [names.index(left), names.index(right)]]
+        row = {**row, 'feature_names': names, 'run_id': 'default',
                'name': 'Recorded default',
                'settings': {**row['settings'], 'density_clip': False,
-                            'stage': row.get('stage', 'evolved')}}
-        source = dataset_path(name)
-        row['stale'] = row.get('fingerprint') != engine.diag.fingerprint(source, row.get('stage', 'evolved'))
+                            'stage': row.get('stage', 'cost_gate')}}
+        row['stale'] = row.get('fingerprint') != current
+        row['historical'] = run != 'default' and row.get('artifact', row['fingerprint']) != version
         if run == 'default':
             data = engine.replay(base, row['settings'])
             if not np.array_equal(data['final'], base['final']):
@@ -128,10 +130,10 @@ def record(name, run='default'):
             default_meta = row.copy()
             if saved.get('fingerprint') != row.get('fingerprint'):
                 raise ValueError('Experiment uses an older case. Re-run its settings against the current recorded case.')
-            row = {**row, **saved, 'stale': row['stale']}
+            row = {**row, **saved, 'stale': row['stale'], 'historical': row['historical']}
             data = engine.replay(base, row['settings'])
             data['_recorded_meta'] = default_meta
-            with np.load(DATA / 'experiments' / (identifier(run) + '.npz'), allow_pickle=False) as a:
+            with np.load(experiment_path.with_suffix('.npz'), allow_pickle=False) as a:
                 if not np.array_equal(data['final'], a['final']):
                     raise ValueError('Experiment no longer replays. Re-run its settings.')
         result = (data, row, base)
@@ -146,24 +148,31 @@ def settings_from(body):
     result = {k: float(source[k]) for k in ('reach', 'penalty', 'density')}
     if not all(np.isfinite(v) and 0 <= v <= 10000 for v in result.values()):
         raise ValueError('Settings must be finite numbers between 0 and 10,000')
-    result['density_clip'] = bool(source.get('density_clip', False))
     stage = source.get('stage', 'evolved')
     if stage not in ('evolved', 'cost_gate'):
         raise ValueError('Stage must be evolved or cost_gate')
     result['stage'] = stage
+    result['density_clip'] = stage == 'cost_gate' and bool(source.get('density_clip', False))
+    if 'density_k' in source:
+        result['density_k'] = int(source['density_k'])
+        if not 1 <= result['density_k'] <= 10000:
+            raise ValueError('Density neighbors must be between 1 and 10,000')
     return result
 
 
-def experiment(name, settings, title):
+def experiment(name, settings, title, *, rerun_of=None):
     _, default, base = record(name)
     with TRACE_LOCK:
         data = engine.replay(base, settings)
         data['_recorded_meta'] = default
     run = uuid.uuid4().hex
     after = engine.diag.scores(base['y'], data['final'])
+    baseline = default.get('artifact', default['fingerprint'])
+    snapshot_id = hashlib.sha256(f'{name}\n{baseline}'.encode()).hexdigest()
     meta = {**default, 'dataset': name, 'run_id': run,
         'name': title or f"Reach {settings['reach']:g} · penalty {settings['penalty']:g} · density {settings['density']:g}",
-        'created': now(), 'settings': settings, 'stage': settings.get('stage', 'evolved'),
+        'created': now(), 'settings': settings, 'stage': settings['stage'],
+        'snapshot': snapshot_id, 'rerun_of': rerun_of,
         'after': after, 'claims': len(data['claims']),
         'proposed': len(data['claims']) + len(data.get('rejected', [])),
         'rejected': len(data.get('rejected', [])),
@@ -172,18 +181,25 @@ def experiment(name, settings, title):
         'delta': {k: after[k] - default['before'][k] if default['before'][k] is not None else None
                   for k in ('ari_all', 'ari_clean', 'f1', 'recall')}}
     with LOCK:
-        snapshot = DATA / 'snapshots' / identifier(default['fingerprint'])
-        if not snapshot.with_suffix('.npz').exists():
-            np.savez_compressed(snapshot.with_suffix('.npz'), **{k: v for k, v in base.items() if isinstance(v, np.ndarray)})
+        snapshot = DATA / 'snapshots' / snapshot_id
+        if not (snapshot.with_suffix('.npz').exists() and snapshot.with_suffix('.json').exists()):
+            write_arrays(snapshot.with_suffix('.npz'), **{k: v for k, v in base.items() if isinstance(v, np.ndarray)})
             write_json(snapshot.with_suffix('.json'), default)
-        np.savez_compressed(DATA / 'experiments' / (run + '.npz'), final=data['final'],
+        write_arrays(DATA / 'experiments' / (run + '.npz'), final=data['final'],
             claims=data['claims'], rejected=data.get('rejected', np.empty((0, 5))))
         write_json(DATA / 'experiments' / (run + '.json'), meta)
-    with TRACE_LOCK:
-        CACHE[(name, run)] = (data, meta, base)
-        while len(CACHE) > 5:
-            CACHE.popitem(last=False)
     return meta
+
+
+def refresh_experiment(saved):
+    name = saved['dataset']
+    _, default, _ = record(name)
+    baseline = default.get('artifact', default['fingerprint'])
+    for row in experiments(name):
+        if row.get('rerun_of') == saved['run_id'] and row.get('artifact', row['fingerprint']) == baseline:
+            return row
+    settings = settings_from(saved)
+    return experiment(name, settings, saved['name'], rerun_of=saved['run_id'])
 
 
 def job(kind, fn):
@@ -205,19 +221,21 @@ def experiments(name):
 
 
 def catalog():
-    evaluated = case_index()
+    evaluated = cases.index(DATA)
     rows = []
-    source_root = engine.ROOT / 'deltric_minimal' / 'data'
+    source_root = cases.SOURCE_ROOT
     for path in sorted(source_root.rglob('*.npz')):
         relative = path.relative_to(source_root)
-        if any(p in {'holdout', 'source', 'raw'} for p in relative.parts):
+        if cases.EXCLUDED.intersection(relative.parts):
             continue
         name = relative.with_suffix('').as_posix()
         row = dict(dataset=name, ready=name in evaluated, bytes=path.stat().st_size)
         if name in evaluated:
             meta = evaluated[name][1]
             row.update(n=meta['n'], d=meta['d'], delta=meta['delta'], after=meta['after'],
-                swallowed_anomalies=meta['swallowed_anomalies'], recovered_normals=meta['recovered_normals'])
+                swallowed_anomalies=meta['swallowed_anomalies'], recovered_normals=meta['recovered_normals'],
+                stale=meta['fingerprint'] != cases.current_fingerprint(path),
+                recorded_at=meta.get('recorded_at'))
         else:
             # Metadata is cheap; opening every compressed X array is not.
             sidecar = path.with_suffix('.json')
@@ -229,6 +247,42 @@ def catalog():
                     pass
         rows.append(row)
     return rows
+
+
+def refresh_cache(timeout, workers, refresh_experiments):
+    entries = cases.index(DATA)
+    names = sorted(entries, key=lambda name: entries[name][1].get('seconds', 0), reverse=True)
+    stamp = datetime.now(timezone.utc).strftime('%Y%m%dT%H%M%SZ')
+    succeeded = set()
+    errors = 0
+    with ThreadPoolExecutor(max_workers=workers) as pool:
+        jobs = {pool.submit(cases.refresh, DATA, name, timeout,
+                            DATA / 'logs' / stamp / (cases.case_key(name) + '.log')): name
+                for name in names}
+        for task in as_completed(jobs):
+            name = jobs[task]
+            try:
+                row = task.result()
+            except Exception as error:
+                errors += 1
+                print(f'Failed {name}: {error}', flush=True)
+            else:
+                succeeded.add(name)
+                print(f'Recorded {name} ({row["claims"]} claims)', flush=True)
+    if refresh_experiments:
+        for name in sorted(succeeded):
+            for saved in experiments(name):
+                if saved.get('rerun_of'):
+                    continue
+                try:
+                    row = refresh_experiment(saved)
+                except Exception as error:
+                    errors += 1
+                    print(f'Failed experiment {saved["run_id"]}: {error}', flush=True)
+                else:
+                    print(f'Recalculated experiment {saved["run_id"]} → {row["run_id"]}', flush=True)
+    print(f'{len(succeeded)}/{len(names)} cases refreshed, {errors} failures', flush=True)
+    return int(bool(errors or not names))
 
 
 class Handler(BaseHTTPRequestHandler):
@@ -277,7 +331,7 @@ class Handler(BaseHTTPRequestHandler):
                 return self.respond(sorted([r for r in rows if r['dataset'] == name], key=lambda r: r['created'], reverse=True))
             if parsed.path == '/api/workspace':
                 path = DATA / 'workspaces' / (name.replace('/', '__') + '.json')
-                dataset_path(name)
+                cases.dataset_path(name)
                 return self.respond(json.loads(path.read_text()) if path.exists() else {})
             if parsed.path == '/api/job':
                 return self.respond(JOBS[query['id']])
@@ -286,7 +340,8 @@ class Handler(BaseHTTPRequestHandler):
                 notes = [json.loads(p.read_text()) for p in (DATA / 'notes').glob('*.json')]
                 notes = [r for r in notes if r['dataset'] == name]
                 payload = dict(meta=meta, notes=notes, claims=data['claims'],
-                    timeline=data['timeline'], proposals=data['_events'])
+                    timeline=data['timeline'], proposals=data['_events'], rejected=data['rejected'],
+                    rejection_checks=data['_checks'], context=data['_context'])
                 if 'node' in query:
                     payload['point'] = engine.point_evidence(data, meta, int(query['node']), int(query.get('count', len(data['claims']))))
                 with LOCK:
@@ -318,11 +373,17 @@ class Handler(BaseHTTPRequestHandler):
                 raise ValueError('Invalid request size')
             body = json.loads(self.rfile.read(length))
             name = body.get('dataset')
-            dataset_path(name)
+            cases.dataset_path(name)
             route = urlparse(self.path).path
             if route == '/api/experiment':
                 settings = settings_from(body)
                 return self.respond(job('experiment', lambda state: experiment(name, settings, str(body.get('name', ''))[:200])))
+            if route == '/api/experiment/refresh':
+                previous = identifier(body['run'])
+                _, saved = saved_experiment(previous)
+                if saved['dataset'] != name:
+                    raise ValueError('Experiment belongs to a different dataset')
+                return self.respond(job('experiment', lambda state: refresh_experiment(saved)))
             if route == '/api/sweep':
                 settings = settings_from(body)
                 values = [float(v) for v in body['reaches']]
@@ -340,19 +401,7 @@ class Handler(BaseHTTPRequestHandler):
                 def evaluate(state):
                     log = DATA / 'logs' / (state['id'] + '.log')
                     state['progress'] = f'Clustering {name} · time limit {timeout}s'
-                    with log.open('w') as handle:
-                        try:
-                            process = subprocess.run([sys.executable, str(engine.ROOT / 'deltric_minimal' / 'studies' / 'reassignment_diagnostics.py'),
-                                '_one', '--dataset', name, '--out', str(DATA)], stdout=handle,
-                                stderr=subprocess.STDOUT, timeout=timeout)
-                        except subprocess.TimeoutExpired:
-                            raise ValueError(f'Run exceeded {timeout}s. Log: {log}')
-                    if process.returncode:
-                        raise ValueError(f'Run failed. {log.read_text()[-1800:]}')
-                    with TRACE_LOCK:
-                        for key in list(CACHE):
-                            if key[0] == name:
-                                CACHE.pop(key)
+                    cases.refresh(DATA, name, timeout, log)
                     return dict(dataset=name, log=str(log))
                 return self.respond(job('evaluate', evaluate))
             if route == '/api/notes':
@@ -368,6 +417,9 @@ class Handler(BaseHTTPRequestHandler):
                     note = dict(id=note_id, dataset=name, run=identifier(body.get('run', 'default')),
                         node=body.get('node'), frame=body.get('frame'), text=text,
                         created=existing.get('created', now()), updated=now())
+                    scope = body.get('scope', existing.get('scope'))
+                    if scope in ('reassignment', 'full'):
+                        note['scope'] = scope
                     write_json(path, note)
                 return self.respond(note)
             if route == '/api/workspace':
@@ -376,7 +428,7 @@ class Handler(BaseHTTPRequestHandler):
                     write_json(path, body.get('state', {}))
                 return self.respond({'saved': True})
             raise ValueError('Unknown action')
-        except (ValueError, KeyError, TypeError) as error:
+        except (ValueError, KeyError, TypeError, FileNotFoundError) as error:
             self.respond({'error': str(error)}, 400)
         except Exception as error:
             self.respond({'error': f'{type(error).__name__}: {error}'}, 500)
@@ -390,7 +442,20 @@ def main():
     parser.add_argument('--public-host', default=None,
         help='hostname or IP teammates use; also accepted in Host/Origin checks')
     parser.add_argument('--no-browser', action='store_true')
+    parser.add_argument('--refresh-cache', action='store_true',
+        help='recalculate all recorded development cases and exit')
+    parser.add_argument('--refresh-experiments', action='store_true',
+        help='also run saved experiment settings against refreshed baselines')
+    parser.add_argument('--workers', type=int, choices=range(1, 5), default=1,
+        help='parallel case refresh workers')
+    parser.add_argument('--timeout', type=int, default=240, help='estimator timeout per cached case in seconds')
     args = parser.parse_args()
+    if args.refresh_cache:
+        if args.timeout < 10:
+            parser.error('--timeout must be at least 10 seconds')
+        return refresh_cache(args.timeout, args.workers, args.refresh_experiments)
+    if args.refresh_experiments:
+        parser.error('--refresh-experiments requires --refresh-cache')
     global PUBLIC_HOST
     PUBLIC_HOST = args.public_host
     server = ThreadingHTTPServer((args.host, args.port), Handler)
@@ -409,4 +474,4 @@ def main():
 
 
 if __name__ == '__main__':
-    main()
+    raise SystemExit(main())

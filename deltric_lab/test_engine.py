@@ -1,7 +1,30 @@
 """Meaningful trace checks: production parity, timing, budgets, and hop arithmetic."""
 import unittest
+from pathlib import Path
+import subprocess
+from tempfile import TemporaryDirectory
+from unittest.mock import patch
 import numpy as np
+import cases
 import engine
+
+
+class CaseRecordingTests(unittest.TestCase):
+    def test_timeout_keeps_the_previous_case_readable(self):
+        with TemporaryDirectory() as directory:
+            data = Path(directory)
+            path = data / 'cases' / 'gaia_ngc_2632.json'
+            path.parent.mkdir()
+            np.savez(path.with_suffix('.npz'), final=[0, -1])
+            cases.write_json(path, {'dataset': 'gaia_ngc_2632', 'fingerprint': 'previous'})
+            with patch.object(cases.subprocess, 'run', side_effect=subprocess.TimeoutExpired('estimator', 10)):
+                with self.assertRaisesRegex(ValueError, 'exceeded 10s'):
+                    cases.refresh(data, 'gaia_ngc_2632', 10, data / 'refresh.log')
+            arrays, row = cases.find(data, 'gaia_ngc_2632')
+            self.assertEqual(row['fingerprint'], 'previous')
+            with np.load(arrays, allow_pickle=False) as bundle:
+                np.testing.assert_array_equal(bundle['final'], [0, -1])
+            self.assertFalse(any(path.parent.glob('.record-*')))
 
 
 class EvidenceTests(unittest.TestCase):
@@ -98,14 +121,14 @@ class EvolvedEvidenceTests(unittest.TestCase):
 
     @classmethod
     def setUpClass(cls):
-        import json
-        from pathlib import Path
-        root = Path(__file__).resolve().parents[1]
-        cases = root / 'deltric_minimal/studies/results/reassignment_diagnostics/cases'
-        row = json.loads((cases / 'gaia_ngc_2632.json').read_text())
+        try:
+            arrays, row = cases.find(Path(__file__).resolve().parent / 'data', 'gaia_ngc_2632')
+        except ValueError as error:
+            raise unittest.SkipTest('Record Gaia NGC 2632 to check the real-case replay') from error
         if row.get('stage') != 'evolved':
             raise unittest.SkipTest('Gaia NGC 2632 case not yet re-recorded with the evolved stage')
-        cls.data = engine.load_case(cases.parent, row)
+        with np.load(arrays, allow_pickle=False) as bundle:
+            cls.data = {field: bundle[field] for field in bundle.files}
         cls.settings = {**row['settings'], 'stage': 'evolved', 'density_clip': False}
         cls.meta = dict(settings=cls.settings)
         cls.replay_run = engine.replay(cls.data, cls.settings)
@@ -136,9 +159,15 @@ class EvolvedEvidenceTests(unittest.TestCase):
         self.assertTrue(all(not e['visible'] for e in early['proposals']))
         self.assertTrue(any(e['status'] == 'rejected' and e['visible'] for e in final['proposals']))
         self.assertTrue(any(e['status'] == 'proposed' for e in final['proposals']))
+        self.assertTrue(final['check']['reasons'])
+        self.assertGreater(len(final['path']), 1)
+        self.assertTrue(final['hops'][-1]['rejected'])
+        self.assertFalse(early['hops'][-1]['visible'])
+        self.assertAlmostEqual(sum(h['hop_cost'] for h in final['hops']),
+                               final['hops'][-1]['cumulative'])
 
     def test_evolved_context_matches_production_budget(self):
-        context = engine.evolved_context(self.data, self.settings)
+        context = self.replay_run['_context']
         _, info = engine.evolved_gate(self.data['base'], self.data['edges'],
             self.data['lengths'], self.data['X'], self.data['xy'],
             penalty_power=self.settings['penalty'], reach=self.settings['reach'],
