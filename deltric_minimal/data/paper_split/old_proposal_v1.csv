@@ -1,0 +1,74 @@
+split,dataset,kind,domain,family,n,d,k,n_anom,max_ari,best_method,source,note
+train,01_shapes_2d_compound_easy_3600_k6__anom10.npz,synthetic,synthetic 2D non-convex,own shapes v1,4000,2,6.0,400,0.806,deltric,local,
+train,moons__d50__n2000__anom10.npz,synthetic,synthetic high-d non-convex,own moons,2222,50,2.0,222,0.708,umap_hdbscan,local,
+train,blobs_varied_density__d100__n2000__anom10.npz,synthetic,synthetic varied density,own blobs,2222,100,5.0,222,0.954,birch,local,
+train,blobs_informative_subspace__d50__n2000__anom10.npz,synthetic,synthetic subspace,own blobs,2222,50,5.0,222,0.543,kmeans,local,
+train,clusters_on_swiss_roll__d100__n2000__anom10.npz,synthetic,synthetic manifold,own manifolds,2222,100,5.0,222,0.531,genie,local,
+train,10_v3_close_scurves_50d_5000_k6__anom10.npz,synthetic,synthetic hard manifold,own shapes v3,5556,50,6.0,556,0.282,kmeans,local,
+train,blobs_large_2d_20c__anom10.npz,synthetic,synthetic many clusters,own blobs,5556,2,20.0,556,0.523,kmeans,local,
+train,other/chameleon_t7_10k.npz,synthetic,synthetic 2D + noise,chameleon,10000,2,9.0,926,0.949,hdbscan,local,
+train,other/hdbscan.npz,synthetic,synthetic 2D + noise,hdbscan demo,2309,2,6.0,510,0.779,hdbscan,local,
+train,candidates/colleague/training/2d__graves__zigzag_outliers.npz,synthetic,synthetic 2D + outliers,graves,280,2,3.0,30,0.988,hdbscan,local,
+train,61_h2mg_64_70.npz,synthetic,synthetic Gaussian mixture 64-d,h2mg,2048,64,2.0,0,0.466,kmeans,local,
+train,gaia_ngc_2516.npz,real,real astronomy,gaia,1834,7,1.0,183,0.966,umap_hdbscan,local,
+train,testing/real_world/anuran_frogs.npz,real,real bioacoustics,anuran,7195,22,7.0,330,0.739,hdbscan,local,
+train,testing/real_world/dry_bean.npz,real,real tabular (imaging),dry bean,13611,16,6.0,522,0.669,kmeans,local,
+train,testing/real_world/hcv.npz,real,real medical,hcv,589,12,1.0,63,0.64,birch,local,
+train,text_support_tickets__qwen3emb06b.npz,real,real text embedding,support tickets,800,1024,8.0,120,0.558,kmeans,local,
+train,digits.npz,real,real image 8x8,optdigits/sklearn,1797,64,10.0,0,0.777,deltric,local,
+train,candidates/colleague/training/multidim__mnist__fashion.npz,real,real image 784-d,fashion-mnist,3000,784,10.0,0,0.359,kmeans,local,
+holdout,D46_mnist_test,real,image,mnist_test,10000,784,9.0,1009,0.518,deltric,holdout_n50k (Perun),
+holdout,D22_landsat_full_uci146,real,remote sensing tabular,landsat_full_uci146,6435,36,5.0,626,0.593,genie,holdout_n50k (Perun),
+holdout,D14_breastw_wisconsin_original,real,medical tabular,breastw_wisconsin_original,683,9,1.0,239,0.858,birch,holdout_n50k (Perun),
+holdout,D16_wine_cultivars,real,chemistry tabular,wine_cultivars,129,13,2.0,10,0.745,kmeans,holdout_n50k (Perun),
+holdout,D24_dermatology,real,medical tabular,dermatology,366,34,5.0,20,0.902,birch,holdout_n50k (Perun),
+holdout,D30_hai,real,ICS time series,hai,50000,79,1.0,1114,0.227,hdbscan,holdout_n50k (Perun),
+holdout,D34_daphnet,real,wearable time series,daphnet,50000,9,2.0,2889,0.241,genie,holdout_n50k (Perun),
+holdout,D53_orl_att,real,image faces,orl_att,400,10304,38.0,20,0.655,birch,holdout_n50k (Perun),
+holdout,D55_reuters21578,real,text embedding,reuters21578,8772,768,10.0,570,0.419,umap_hdbscan,holdout_n50k (Perun),
+holdout,D58_dbpedia14,real,text embedding,dbpedia14,50000,768,12.0,7142,0.679,kmeans,holdout_n50k (Perun),
+holdout,D62_cellbench_10x_5cl,real,scRNA,cellbench_10x_5cl,3822,50,4.0,434,0.981,birch,holdout_n50k (Perun),
+holdout,D66_gtex_v8,real,bulk RNA,gtex_v8,17382,50,50.0,32,0.707,birch,holdout_n50k (Perun),
+holdout,D67_allen_visp_alm,real,scRNA,allen_visp_alm,22939,50,133.0,198,0.498,kmeans,holdout_n50k (Perun),
+holdout,D68_tabula_muris_droplet,real,scRNA,tabula_muris_droplet,50000,50,27.0,961,0.653,umap_hdbscan,holdout_n50k (Perun),
+holdout,D69_tabula_sapiens_v2,real,scRNA,tabula_sapiens_v2,50000,50,21.0,11512,0.367,deltric,holdout_n50k (Perun),
+holdout,D70_nyc_taxi_2026_01,real,geospatial,nyc_taxi_2026_01,50000,16,6.0,251,0.594,birch,holdout_n50k (Perun),
+holdout,D73_nyc_parking_violations,real,geospatial,nyc_parking_violations,50000,11,39.0,672,0.482,deltric,holdout_n50k (Perun),
+holdout,D86_kepler_koi,real,astronomy,kepler_koi,9564,34,2.0,4839,0.222,genie,holdout_n50k (Perun),
+holdout,D88_wisdm_v11_actitracker,real,wearable HAR,wisdm_v11_actitracker,5348,20,6.0,0,0.328,kmeans,holdout_n50k (Perun),
+holdout,D90_cytof_levine32,real,CyTOF,cytof_levine32,50000,32,,2167,0.956,umap_hdbscan,batch2 (Perun),batch2
+holdout,D91_cytof_samusik_all,real,CyTOF,cytof_samusik_all,50000,39,,5358,0.788,kmeans,batch2 (Perun),batch2
+holdout,D95_hsi_salinas,real,hyperspectral,hsi_salinas,50000,204,,2821,0.603,hdbscan,batch2 (Perun),batch2
+holdout,D96_hsi_pavia_university,real,hyperspectral,hsi_pavia_university,39892,103,,798,0.545,deltric,batch2 (Perun),batch2
+holdout,D102_tep_rieth,real,process control,tep_rieth,50000,52,,1016,0.581,umap_hdbscan,batch2 (Perun),batch2
+holdout,D103_aps_scania,real,truck sensor failures,aps_scania,50000,161,,905,0.507,birch,batch2 (Perun),"batch2, added after baseline run 204616"
+holdout,D107_oakland3d,real,LiDAR point cloud 3-d,oakland3d,50000,3,,955,0.488,hdbscan,batch2 (Perun),"batch2, added after baseline run 204616"
+holdout,D108_cicids2017,real,network intrusion,cicids2017,50000,70,,710,0.306,birch,batch2 (Perun),"batch2, added after baseline run 204616"
+holdout,D99_medmnist_blood,real,microscopy images,medmnist_blood,14044,2352,,281,0.314,kmeans,batch2 (Perun),"batch2, added after baseline run 204616"
+reserve,D94_hsi_indian_pines,real,hyperspectral,hsi_indian_pines,10249,200,,187,0.253,birch,batch2 (Perun),"3rd hyperspectral set, borderline"
+holdout,holdout/additional_anomaly/adbench_pageblocks.npz,real,document layout,adbench_pageblocks,5393,10,1.0,510,0.366,deltric,local,
+holdout,holdout/additional_anomaly/adbench_stamps.npz,real,forensics tabular,adbench_stamps,340,9,1.0,31,0.741,umap_hdbscan,local,
+holdout,holdout/extra/adbench_mvtec_wood.npz,real,image embedding (industrial),adbench_mvtec_wood,326,512,1.0,60,0.315,deltric,local,passes on DelTriC only
+holdout,holdout/extra/adbench_skin.npz,real,pixel colour 3-d,adbench_skin,20000,3,1.0,4151,0.79,genie,local,
+holdout,holdout/odds_shuttle.npz,real,aerospace sensors,odds_shuttle,20000,9,1.0,1430,0.959,kmeans,local,colleague shuttle copy dropped
+holdout,holdout/real_world/htru2.npz,real,radio astronomy,htru2,17898,8,1.0,1639,0.782,birch,local,
+holdout,holdout/extra/isolet.npz,real,speech features,isolet,7650,617,25.0,153,0.507,birch,local,
+holdout,holdout/real_world/mice_protein.npz,real,proteomics,mice_protein,995,77,7.0,50,0.251,genie,local,borderline 0.25
+holdout,holdout/real_world/sdss_colors.npz,real,astronomy photometry,sdss_colors,12632,5,2.0,632,0.692,genie,local,
+holdout,holdout/extra/uci_har.npz,real,smartphone HAR 561-d,uci_har,9026,561,5.0,271,0.53,deltric,local,colleague har copy dropped
+holdout,holdout/real_world/gaia_orion.npz,real,astronomy (Gaia),gaia_orion,20000,5,13.0,18637,0.445,hdbscan,local,judgment: same survey as dev gaia_* (different region)
+holdout,holdout/other/chameleon_t4_8k.npz,synthetic,synthetic 2D + noise,chameleon,8000,2,6.0,761,0.92,deltric,local,judgment: t5/t7 are dev
+holdout,holdout/other/chameleon_t8_8k.npz,synthetic,synthetic 2D + noise,chameleon,8000,2,8.0,346,0.778,hdbscan,local,judgment: t5/t7 are dev
+holdout,holdout/extra/sipu_unbalance_noise.npz,synthetic,synthetic 2D unbalanced + noise,sipu,6701,2,8.0,201,0.995,hdbscan,local,
+holdout,holdout/extra/fcps_target.npz,synthetic,synthetic 2D + outliers,fcps,770,2,2.0,12,1.0,hdbscan,local,colleague training copy dropped
+holdout,candidates/colleague/validation/curated_2d__sipu__compound.npz,synthetic,synthetic 2D mixed density,sipu,399,2,6.0,0,0.854,umap_hdbscan,local,
+holdout,candidates/colleague/validation/curated_2d__sipu__pathbased.npz,synthetic,synthetic 2D non-convex,sipu,300,2,3.0,0,0.643,hdbscan,local,
+holdout,candidates/colleague/validation/synthetic_2d__sipu__spiral.npz,synthetic,synthetic 2D spirals,sipu,312,2,3.0,0,1.0,genie,local,
+holdout,candidates/colleague/validation/synthetic_multidim__fcps__atom.npz,synthetic,synthetic 3D nested,fcps,800,3,2.0,0,1.0,genie,local,
+holdout,candidates/colleague/validation/synthetic_multidim__fcps__chainlink.npz,synthetic,synthetic 3D linked rings,fcps,1000,3,2.0,0,1.0,genie,local,
+holdout,candidates/colleague/training/2d__fcps__engytime.npz,synthetic,synthetic 2D overlapping Gaussians,fcps,4096,2,2.0,0,0.812,kmeans,local,moved from colleague training
+holdout,candidates/colleague/validation/synthetic_2d__wut__cross.npz,synthetic,synthetic 2D crossing lines,wut,2000,2,4.0,0,0.463,genie,local,
+holdout,candidates/colleague/validation/synthetic_2d__wut__graph.npz,synthetic,synthetic 2D graph-like,wut,2500,2,10.0,0,0.492,genie,local,
+holdout,candidates/colleague/validation/synthetic_multidim__wut__trapped_lovers.npz,synthetic,synthetic 3D nested,wut,5000,3,3.0,0,1.0,genie,local,
+holdout,candidates/colleague/validation/synthetic_multidim__g2mg__g2mg_128_60.npz,synthetic,synthetic 128-d Gaussian mixture,g2mg,2048,128,2.0,0,0.522,kmeans,local,
+holdout,candidates/colleague/validation/synthetic_multidim__g2mg__g2mg_32_30.npz,synthetic,synthetic 32-d Gaussian mixture,g2mg,2048,32,2.0,0,0.944,kmeans,local,
