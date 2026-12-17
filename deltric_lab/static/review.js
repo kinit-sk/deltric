@@ -7,7 +7,7 @@ const VERDICTS = [
 ];
 const TITLES = { umap: 'UMAP', tsne: 't-SNE', raw: 'Raw coordinates (2-D)' };
 const $ = (id) => document.getElementById(id);
-const state = { sets: [], verdicts: {}, current: null, filter: localStorage.getItem('rv-filter') || 'review' };
+const state = { sets: [], verdicts: {}, current: null, filter: localStorage.getItem('rv-split-filter') || 'review' };
 
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 const fmt = (n) => Number(n).toLocaleString('en-US');
@@ -32,8 +32,8 @@ function renderList() {
   const done = review.filter((s) => state.verdicts[s.id]?.verdict).length;
   $('progress').textContent = `${done} of ${review.length} sets to review have a verdict`;
   $('bar').style.width = review.length ? `${(100 * done) / review.length}%` : '0';
-  $('filter').options[0].textContent = `To review (${review.length})`;
-  $('filter').options[1].textContent = `All sets in the split (${state.sets.length})`;
+  $('filter').options[0].textContent = `Train + holdout (${review.length})`;
+  $('filter').options[1].textContent = `Including reserve (${state.sets.length})`;
   $('list').innerHTML = sets
     .map((s) => `<li data-id="${esc(s.id)}" class="${s.id === state.current ? 'active' : ''}"><span class="dot ${esc(state.verdicts[s.id]?.verdict || '')}"></span><span class="name" title="${esc(s.dataset)}">${esc(label(s))}</span></li>`)
     .join('') || '<li>Nothing left in this filter.</li>';
@@ -136,7 +136,9 @@ async function load() {
   $('foot').innerHTML = `Plots: ${esc(data.method || '')}. <a href="/api/label-review/export.csv">Download all verdicts (CSV)</a>.` +
     (data.missing?.length ? ` Not yet available: ${data.missing.map(esc).join(', ')}.` : '');
   const fromHash = decodeURIComponent(location.hash.slice(1));
-  if (!state.current) state.current = state.sets.some((s) => s.id === fromHash) ? fromHash : visible()[0]?.id;
+  const sets = visible();
+  const target = state.current || fromHash;
+  state.current = sets.some((s) => s.id === target) ? target : sets[0]?.id;
   render();
 }
 
@@ -151,7 +153,9 @@ $('annotator').addEventListener('change', () => {
 });
 $('filter').addEventListener('change', () => {
   state.filter = $('filter').value;
-  localStorage.setItem('rv-filter', state.filter);
+  localStorage.setItem('rv-split-filter', state.filter);
+  const sets = visible();
+  if (!sets.some((s) => s.id === state.current)) state.current = sets[0]?.id;
   render();
 });
 $('list').addEventListener('click', (e) => {

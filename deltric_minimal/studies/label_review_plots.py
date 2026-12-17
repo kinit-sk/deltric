@@ -7,8 +7,7 @@
 
 Points are colored by truth class only; true anomalies (y = -1) are black crosses.
 No clustering result or score appears in the plots or the manifest, so the review is
-blind to the methods. `review` marks the sets that need a manual verdict: no method
-without a given k (DelTriC, HDBSCAN, UMAP+HDBSCAN, OPTICS) reaches ari_all >= 0.2.
+blind to the methods. The review covers all train and holdout sets. The reserve is optional.
 """
 import argparse
 import csv
@@ -96,7 +95,7 @@ def main():
             domain=row["domain"], stratum=row["stratum"], n_full=int(z["n_full"]), n_plot=len(y),
             d=int(z["d"]), classes=[dict(label=int(l), count=int(c), color=colors[l])
                                     for l, c in zip(labels, counts)],
-            n_anomaly=n_anom, review=row["pass_no_oracle_0.2"] != "True", images=images))
+            n_anomaly=n_anom, review=row["split"] in ("train", "holdout"), images=images))
         print(f"{name}: {', '.join(images)}", flush=True)
     manifest = dict(source="deltric_minimal/data/paper_split/split.csv", n_max=10000,
                     method=("standardize; PCA to 50 if d > 50; UMAP n_neighbors=15 min_dist=0.1; "

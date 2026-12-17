@@ -47,7 +47,7 @@
     }
    ],
    "n_anomaly": 400,
-   "review": false,
+   "review": true,
    "images": {
     "umap": "01_shapes_2d_compound_easy_3600_k6__anom10__umap.png",
     "tsne": "01_shapes_2d_compound_easy_3600_k6__anom10__tsne.png",
@@ -78,7 +78,7 @@
     }
    ],
    "n_anomaly": 222,
-   "review": false,
+   "review": true,
    "images": {
     "umap": "moons__d50__n2000__anom10__umap.png",
     "tsne": "moons__d50__n2000__anom10__tsne.png"
@@ -123,7 +123,7 @@
     }
    ],
    "n_anomaly": 222,
-   "review": false,
+   "review": true,
    "images": {
     "umap": "blobs_varied_density__d100__n2000__anom10__umap.png",
     "tsne": "blobs_varied_density__d100__n2000__anom10__tsne.png"
@@ -168,7 +168,7 @@
     }
    ],
    "n_anomaly": 222,
-   "review": false,
+   "review": true,
    "images": {
     "umap": "clusters_on_swiss_roll__d100__n2000__anom10__umap.png",
     "tsne": "clusters_on_swiss_roll__d100__n2000__anom10__tsne.png"
@@ -218,7 +218,7 @@
     }
    ],
    "n_anomaly": 556,
-   "review": false,
+   "review": true,
    "images": {
     "umap": "10_v3_close_scurves_50d_5000_k6__anom10__umap.png",
     "tsne": "10_v3_close_scurves_50d_5000_k6__anom10__tsne.png"
@@ -283,7 +283,7 @@
     }
    ],
    "n_anomaly": 926,
-   "review": false,
+   "review": true,
    "images": {
     "umap": "other__chameleon_t7_10k__umap.png",
     "tsne": "other__chameleon_t7_10k__tsne.png",
@@ -319,7 +319,7 @@
     }
    ],
    "n_anomaly": 30,
-   "review": false,
+   "review": true,
    "images": {
     "umap": "candidates__colleague__training__2d__graves__zigzag_outliers__umap.png",
     "tsne": "candidates__colleague__training__2d__graves__zigzag_outliers__tsne.png",
@@ -350,7 +350,7 @@
     }
    ],
    "n_anomaly": 0,
-   "review": false,
+   "review": true,
    "images": {
     "umap": "61_h2mg_64_70__umap.png",
     "tsne": "61_h2mg_64_70__tsne.png"
@@ -375,7 +375,7 @@
     }
    ],
    "n_anomaly": 183,
-   "review": false,
+   "review": true,
    "images": {
     "umap": "gaia_ngc_2516__umap.png",
     "tsne": "gaia_ngc_2516__tsne.png"
@@ -430,7 +430,7 @@
     }
    ],
    "n_anomaly": 330,
-   "review": false,
+   "review": true,
    "images": {
     "umap": "testing__real_world__anuran_frogs__umap.png",
     "tsne": "testing__real_world__anuran_frogs__tsne.png"
@@ -480,7 +480,7 @@
     }
    ],
    "n_anomaly": 384,
-   "review": false,
+   "review": true,
    "images": {
     "umap": "testing__real_world__dry_bean__umap.png",
     "tsne": "testing__real_world__dry_bean__tsne.png"
@@ -575,7 +575,7 @@
     }
    ],
    "n_anomaly": 0,
-   "review": false,
+   "review": true,
    "images": {
     "umap": "digits__umap.png",
     "tsne": "digits__tsne.png"
@@ -645,7 +645,7 @@
     }
    ],
    "n_anomaly": 0,
-   "review": false,
+   "review": true,
    "images": {
     "umap": "candidates__colleague__training__multidim__mnist__fashion__umap.png",
     "tsne": "candidates__colleague__training__multidim__mnist__fashion__tsne.png"
@@ -710,7 +710,7 @@
     }
    ],
    "n_anomaly": 929,
-   "review": false,
+   "review": true,
    "images": {
     "umap": "D45_usps__umap.png",
     "tsne": "D45_usps__tsne.png"
@@ -750,7 +750,7 @@
     }
    ],
    "n_anomaly": 24,
-   "review": false,
+   "review": true,
    "images": {
     "umap": "D36_ecg5000__umap.png",
     "tsne": "D36_ecg5000__tsne.png"
@@ -1245,7 +1245,7 @@
     }
    ],
    "n_anomaly": 360,
-   "review": false,
+   "review": true,
    "images": {
     "umap": "D49_coil100__umap.png",
     "tsne": "D49_coil100__tsne.png"
@@ -1355,7 +1355,7 @@
     }
    ],
    "n_anomaly": 740,
-   "review": false,
+   "review": true,
    "images": {
     "umap": "D54_20newsgroups_embedded__umap.png",
     "tsne": "D54_20newsgroups_embedded__tsne.png"
@@ -1565,7 +1565,7 @@
     }
    ],
    "n_anomaly": 1009,
-   "review": false,
+   "review": true,
    "images": {
     "umap": "D46_mnist_test__umap.png",
     "tsne": "D46_mnist_test__tsne.png"
@@ -1610,7 +1610,7 @@
     }
    ],
    "n_anomaly": 626,
-   "review": false,
+   "review": true,
    "images": {
     "umap": "D22_landsat_full_uci146__umap.png",
     "tsne": "D22_landsat_full_uci146__tsne.png"
@@ -1665,7 +1665,7 @@
     }
    ],
    "n_anomaly": 10,
-   "review": false,
+   "review": true,
    "images": {
     "umap": "D16_wine_cultivars__umap.png",
     "tsne": "D16_wine_cultivars__tsne.png"
@@ -1710,7 +1710,7 @@
     }
    ],
    "n_anomaly": 20,
-   "review": false,
+   "review": true,
    "images": {
     "umap": "D24_dermatology__umap.png",
     "tsne": "D24_dermatology__tsne.png"
@@ -1735,7 +1735,7 @@
     }
    ],
    "n_anomaly": 223,
-   "review": false,
+   "review": true,
    "images": {
     "umap": "D30_hai__umap.png",
     "tsne": "D30_hai__tsne.png"
@@ -2045,7 +2045,7 @@
     }
    ],
    "n_anomaly": 570,
-   "review": false,
+   "review": true,
    "images": {
     "umap": "D55_reuters21578__umap.png",
     "tsne": "D55_reuters21578__tsne.png"
@@ -2125,7 +2125,7 @@
     }
    ],
    "n_anomaly": 1428,
-   "review": false,
+   "review": true,
    "images": {
     "umap": "D58_dbpedia14__umap.png",
     "tsne": "D58_dbpedia14__tsne.png"
@@ -2165,7 +2165,7 @@
     }
    ],
    "n_anomaly": 434,
-   "review": false,
+   "review": true,
    "images": {
     "umap": "D62_cellbench_10x_5cl__umap.png",
     "tsne": "D62_cellbench_10x_5cl__tsne.png"
@@ -2435,7 +2435,7 @@
     }
    ],
    "n_anomaly": 19,
-   "review": false,
+   "review": true,
    "images": {
     "umap": "D66_gtex_v8__umap.png",
     "tsne": "D66_gtex_v8__tsne.png"
@@ -3120,7 +3120,7 @@
     }
    ],
    "n_anomaly": 86,
-   "review": false,
+   "review": true,
    "images": {
     "umap": "D67_allen_visp_alm__umap.png",
     "tsne": "D67_allen_visp_alm__tsne.png"
@@ -3275,7 +3275,7 @@
     }
    ],
    "n_anomaly": 192,
-   "review": false,
+   "review": true,
    "images": {
     "umap": "D68_tabula_muris_droplet__umap.png",
     "tsne": "D68_tabula_muris_droplet__tsne.png"
@@ -3400,7 +3400,7 @@
     }
    ],
    "n_anomaly": 2299,
-   "review": false,
+   "review": true,
    "images": {
     "umap": "D69_tabula_sapiens_v2__umap.png",
     "tsne": "D69_tabula_sapiens_v2__tsne.png"
@@ -3665,7 +3665,7 @@
     }
    ],
    "n_anomaly": 135,
-   "review": false,
+   "review": true,
    "images": {
     "umap": "D73_nyc_parking_violations__umap.png",
     "tsne": "D73_nyc_parking_violations__tsne.png"
@@ -3805,7 +3805,7 @@
     }
    ],
    "n_anomaly": 434,
-   "review": false,
+   "review": true,
    "images": {
     "umap": "D90_cytof_levine32__umap.png",
     "tsne": "D90_cytof_levine32__tsne.png"
@@ -3865,7 +3865,7 @@
     }
    ],
    "n_anomaly": 1072,
-   "review": false,
+   "review": true,
    "images": {
     "umap": "D91_cytof_samusik_all__umap.png",
     "tsne": "D91_cytof_samusik_all__tsne.png"
@@ -3950,7 +3950,7 @@
     }
    ],
    "n_anomaly": 564,
-   "review": false,
+   "review": true,
    "images": {
     "umap": "D95_hsi_salinas__umap.png",
     "tsne": "D95_hsi_salinas__tsne.png"
@@ -4010,7 +4010,7 @@
     }
    ],
    "n_anomaly": 201,
-   "review": false,
+   "review": true,
    "images": {
     "umap": "D96_hsi_pavia_university__umap.png",
     "tsne": "D96_hsi_pavia_university__tsne.png"
@@ -4035,7 +4035,7 @@
     }
    ],
    "n_anomaly": 204,
-   "review": false,
+   "review": true,
    "images": {
     "umap": "D102_tep_rieth__umap.png",
     "tsne": "D102_tep_rieth__tsne.png"
@@ -4095,7 +4095,7 @@
     }
    ],
    "n_anomaly": 192,
-   "review": false,
+   "review": true,
    "images": {
     "umap": "D107_oakland3d__umap.png",
     "tsne": "D107_oakland3d__tsne.png"
@@ -4215,7 +4215,7 @@
     }
    ],
    "n_anomaly": 510,
-   "review": false,
+   "review": true,
    "images": {
     "umap": "holdout__additional_anomaly__adbench_pageblocks__umap.png",
     "tsne": "holdout__additional_anomaly__adbench_pageblocks__tsne.png"
@@ -4240,7 +4240,7 @@
     }
    ],
    "n_anomaly": 31,
-   "review": false,
+   "review": true,
    "images": {
     "umap": "holdout__additional_anomaly__adbench_stamps__umap.png",
     "tsne": "holdout__additional_anomaly__adbench_stamps__tsne.png"
@@ -4265,7 +4265,7 @@
     }
    ],
    "n_anomaly": 60,
-   "review": false,
+   "review": true,
    "images": {
     "umap": "holdout__extra__adbench_mvtec_wood__umap.png",
     "tsne": "holdout__extra__adbench_mvtec_wood__tsne.png"
@@ -4340,7 +4340,7 @@
     }
    ],
    "n_anomaly": 916,
-   "review": false,
+   "review": true,
    "images": {
     "umap": "holdout__real_world__htru2__umap.png",
     "tsne": "holdout__real_world__htru2__tsne.png"
@@ -4485,7 +4485,7 @@
     }
    ],
    "n_anomaly": 153,
-   "review": false,
+   "review": true,
    "images": {
     "umap": "holdout__extra__isolet__umap.png",
     "tsne": "holdout__extra__isolet__tsne.png"
@@ -4540,7 +4540,7 @@
     }
    ],
    "n_anomaly": 50,
-   "review": false,
+   "review": true,
    "images": {
     "umap": "holdout__real_world__mice_protein__umap.png",
     "tsne": "holdout__real_world__mice_protein__tsne.png"
@@ -4570,7 +4570,7 @@
     }
    ],
    "n_anomaly": 500,
-   "review": false,
+   "review": true,
    "images": {
     "umap": "holdout__real_world__sdss_colors__umap.png",
     "tsne": "holdout__real_world__sdss_colors__tsne.png"
@@ -4615,7 +4615,7 @@
     }
    ],
    "n_anomaly": 271,
-   "review": false,
+   "review": true,
    "images": {
     "umap": "holdout__extra__uci_har__umap.png",
     "tsne": "holdout__extra__uci_har__tsne.png"
@@ -4675,7 +4675,7 @@
     }
    ],
    "n_anomaly": 201,
-   "review": false,
+   "review": true,
    "images": {
     "umap": "holdout__extra__sipu_unbalance_noise__umap.png",
     "tsne": "holdout__extra__sipu_unbalance_noise__tsne.png",
@@ -4706,7 +4706,7 @@
     }
    ],
    "n_anomaly": 12,
-   "review": false,
+   "review": true,
    "images": {
     "umap": "holdout__extra__fcps_target__umap.png",
     "tsne": "holdout__extra__fcps_target__tsne.png",
@@ -4757,7 +4757,7 @@
     }
    ],
    "n_anomaly": 0,
-   "review": false,
+   "review": true,
    "images": {
     "umap": "candidates__colleague__validation__curated_2d__sipu__compound__umap.png",
     "tsne": "candidates__colleague__validation__curated_2d__sipu__compound__tsne.png",
@@ -4793,7 +4793,7 @@
     }
    ],
    "n_anomaly": 0,
-   "review": false,
+   "review": true,
    "images": {
     "umap": "candidates__colleague__validation__curated_2d__sipu__pathbased__umap.png",
     "tsne": "candidates__colleague__validation__curated_2d__sipu__pathbased__tsne.png",
@@ -4829,7 +4829,7 @@
     }
    ],
    "n_anomaly": 0,
-   "review": false,
+   "review": true,
    "images": {
     "umap": "candidates__colleague__validation__synthetic_2d__sipu__spiral__umap.png",
     "tsne": "candidates__colleague__validation__synthetic_2d__sipu__spiral__tsne.png",
@@ -4860,7 +4860,7 @@
     }
    ],
    "n_anomaly": 0,
-   "review": false,
+   "review": true,
    "images": {
     "umap": "candidates__colleague__validation__synthetic_multidim__fcps__atom__umap.png",
     "tsne": "candidates__colleague__validation__synthetic_multidim__fcps__atom__tsne.png"
@@ -4890,7 +4890,7 @@
     }
    ],
    "n_anomaly": 0,
-   "review": false,
+   "review": true,
    "images": {
     "umap": "candidates__colleague__validation__synthetic_multidim__fcps__chainlink__umap.png",
     "tsne": "candidates__colleague__validation__synthetic_multidim__fcps__chainlink__tsne.png"
@@ -5032,7 +5032,7 @@
     }
    ],
    "n_anomaly": 0,
-   "review": false,
+   "review": true,
    "images": {
     "umap": "candidates__colleague__validation__synthetic_2d__wut__graph__umap.png",
     "tsne": "candidates__colleague__validation__synthetic_2d__wut__graph__tsne.png",
@@ -5068,7 +5068,7 @@
     }
    ],
    "n_anomaly": 0,
-   "review": false,
+   "review": true,
    "images": {
     "umap": "candidates__colleague__validation__synthetic_multidim__wut__trapped_lovers__umap.png",
     "tsne": "candidates__colleague__validation__synthetic_multidim__wut__trapped_lovers__tsne.png"
@@ -5148,7 +5148,7 @@
     }
    ],
    "n_anomaly": 183,
-   "review": true,
+   "review": false,
    "images": {
     "umap": "D94_hsi_indian_pines__umap.png",
     "tsne": "D94_hsi_indian_pines__tsne.png"
