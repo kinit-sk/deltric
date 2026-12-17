@@ -2,3 +2,7 @@ data/*
 !data/.gitkeep
 __pycache__/
 output/
+!data/label_review/
+data/label_review/*
+!data/label_review/manifest.json
+!data/label_review/img/

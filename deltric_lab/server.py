@@ -17,9 +17,13 @@ from urllib.parse import parse_qs, urlparse
 import uuid
 import webbrowser
 
-import numpy as np
-import cases
-import engine
+import sys
+
+REVIEW_ONLY = __name__ == '__main__' and '--review-only' in sys.argv
+if not REVIEW_ONLY:
+    import numpy as np
+    import cases
+    import engine
 
 ROOT = Path(__file__).resolve().parent
 DATA = ROOT / 'data'
@@ -30,8 +34,11 @@ POOL = ThreadPoolExecutor(max_workers=1, thread_name_prefix='lab-job')
 CACHE = OrderedDict()
 JOBS = {}
 PUBLIC_HOST = None
-for folder in ('cases', 'experiments', 'snapshots', 'notes', 'workspaces', 'logs', 'exports'):
+for folder in ('cases', 'experiments', 'snapshots', 'notes', 'workspaces', 'logs', 'exports',
+               'label_review/img', 'label_review/annotations'):
     (DATA / folder).mkdir(parents=True, exist_ok=True)
+REVIEW = DATA / 'label_review'
+VERDICTS = ('follows', 'partly', 'none', 'unsure')
 
 
 def now():
@@ -285,13 +292,41 @@ def refresh_cache(timeout, workers, refresh_experiments):
     return int(bool(errors or not names))
 
 
+def review_annotator(value):
+    name = ' '.join(str(value or '').split())
+    if not 1 <= len(name) <= 60:
+        raise ValueError('Enter your name (1–60 characters)')
+    slug = ''.join(c if c.isalnum() else '-' for c in name.lower()).strip('-') or 'annotator'
+    return name, REVIEW / 'annotations' / (slug + '.json')
+
+
+def review_manifest():
+    path = REVIEW / 'manifest.json'
+    return json.loads(path.read_text()) if path.exists() else dict(sets=[], missing=[])
+
+
+def review_export():
+    sets = {s['id']: s for s in review_manifest()['sets']}
+    rows = ['annotator,dataset,split,verdict,comment,updated']
+    def cell(v):
+        v = str(v if v is not None else '')
+        return '"' + v.replace('"', '""') + '"' if any(c in v for c in ',"\n') else v
+    for path in sorted((REVIEW / 'annotations').glob('*.json')):
+        record = json.loads(path.read_text())
+        for set_id, row in sorted(record['verdicts'].items()):
+            meta = sets.get(set_id, {})
+            rows.append(','.join(cell(v) for v in (record['annotator'], meta.get('dataset', set_id),
+                meta.get('split'), row.get('verdict'), row.get('comment'), row.get('updated'))))
+    return ('\n'.join(rows) + '\n').encode()
+
+
 class Handler(BaseHTTPRequestHandler):
     def log_message(self, format, *args):
         if args and str(args[0]).split(' ')[0] not in ('GET', 'POST'):
             super().log_message(format, *args)
 
     def respond(self, value, code=200):
-        payload = json.dumps(clean(value), ensure_ascii=False, allow_nan=False).encode()
+        payload = json.dumps(value if REVIEW_ONLY else clean(value), ensure_ascii=False, allow_nan=False).encode()
         self.send_response(code)
         self.send_header('Content-Type', 'application/json; charset=utf-8')
         self.send_header('Content-Length', str(len(payload)))
@@ -312,6 +347,12 @@ class Handler(BaseHTTPRequestHandler):
         if not self.valid_host():
             return self.respond({'error': 'Local origin required'}, 403)
         parsed = urlparse(self.path)
+        if REVIEW_ONLY:
+            if parsed.path == '/':
+                parsed = parsed._replace(path='/review')
+            if parsed.path not in ('/review', '/review.js', '/style.css', '/api/label-review',
+                                   '/api/label-review/export.csv') and not parsed.path.startswith('/label-review/img/'):
+                return self.respond({'error': 'Not found'}, 404)
         query = {k: v[0] for k, v in parse_qs(parsed.query).items()}
         name, run = query.get('dataset'), query.get('run', 'default')
         try:
@@ -347,13 +388,33 @@ class Handler(BaseHTTPRequestHandler):
                 with LOCK:
                     write_json(DATA / 'exports' / (name.replace('/', '__') + '_' + identifier(run) + '.json'), payload)
                 return self.respond(payload)
-            files = {'/': 'index.html', '/app.js': 'app.js', '/style.css': 'style.css'}
-            if parsed.path not in files:
+            if parsed.path == '/api/label-review':
+                manifest = review_manifest()
+                verdicts = {}
+                if query.get('annotator'):
+                    _, path = review_annotator(query['annotator'])
+                    verdicts = json.loads(path.read_text())['verdicts'] if path.exists() else {}
+                return self.respond(dict(manifest, verdicts=verdicts))
+            files = {'/': 'index.html', '/app.js': 'app.js', '/style.css': 'style.css',
+                     '/review': 'review.html', '/review.js': 'review.js'}
+            if parsed.path == '/api/label-review/export.csv':
+                path, payload, kind = None, review_export(), 'text/csv; charset=utf-8'
+            elif parsed.path.startswith('/label-review/img/'):
+                name = identifier(parsed.path.rsplit('/', 1)[1])
+                if not name.endswith('.png'):
+                    return self.respond({'error': 'Not found'}, 404)
+                path = REVIEW / 'img' / name
+                payload, kind = path.read_bytes(), 'image/png'
+            elif parsed.path in files:
+                path = STATIC / files[parsed.path]
+                payload = path.read_bytes()
+                kind = mimetypes.guess_type(path.name)[0] or 'application/octet-stream'
+            else:
                 return self.respond({'error': 'Not found'}, 404)
-            path = STATIC / files[parsed.path]
-            payload = path.read_bytes()
             self.send_response(200)
-            self.send_header('Content-Type', mimetypes.guess_type(path.name)[0] or 'application/octet-stream')
+            if parsed.path == '/api/label-review/export.csv':
+                self.send_header('Content-Disposition', 'attachment; filename="label-review.csv"')
+            self.send_header('Content-Type', kind)
             self.send_header('Content-Length', str(len(payload)))
             self.send_header('Cache-Control', 'no-cache')
             self.send_header('X-Content-Type-Options', 'nosniff')
@@ -372,9 +433,31 @@ class Handler(BaseHTTPRequestHandler):
             if length < 1 or length > 200000:
                 raise ValueError('Invalid request size')
             body = json.loads(self.rfile.read(length))
+            route = urlparse(self.path).path
+            if route == '/api/label-review':
+                annotator, path = review_annotator(body.get('annotator'))
+                set_id = str(body.get('id', ''))
+                if set_id not in {s['id'] for s in review_manifest()['sets']}:
+                    raise ValueError('Unknown review set')
+                verdict = body.get('verdict')
+                if verdict is not None and verdict not in VERDICTS:
+                    raise ValueError('Unknown verdict')
+                comment = str(body.get('comment', '')).strip()[:4000]
+                with LOCK:
+                    record = json.loads(path.read_text()) if path.exists() else dict(annotator=annotator, verdicts={})
+                    if verdict is None and not comment:
+                        record['verdicts'].pop(set_id, None)
+                    else:
+                        record['verdicts'][set_id] = dict(verdict=verdict, comment=comment, updated=now())
+                    record['annotator'] = annotator
+                    with NamedTemporaryFile('w', encoding='utf-8', dir=path.parent, delete=False) as tmp:
+                        json.dump(record, tmp, ensure_ascii=False, indent=2)
+                    Path(tmp.name).replace(path)
+                return self.respond(dict(saved=True, verdicts=record['verdicts']))
+            if REVIEW_ONLY:
+                return self.respond({'error': 'Not found'}, 404)
             name = body.get('dataset')
             cases.dataset_path(name)
-            route = urlparse(self.path).path
             if route == '/api/experiment':
                 settings = settings_from(body)
                 return self.respond(job('experiment', lambda state: experiment(name, settings, str(body.get('name', ''))[:200])))
@@ -436,6 +519,7 @@ class Handler(BaseHTTPRequestHandler):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--review-only', action='store_true', help='run the label review using only standard Python')
     parser.add_argument('--port', type=int, default=8765)
     parser.add_argument('--host', default='127.0.0.1',
         help='bind address; use the VPN interface address for tailnet-only serving')
@@ -450,6 +534,8 @@ def main():
         help='parallel case refresh workers')
     parser.add_argument('--timeout', type=int, default=240, help='estimator timeout per cached case in seconds')
     args = parser.parse_args()
+    if args.review_only and (args.refresh_cache or args.host not in ('localhost', '127.0.0.1') or args.public_host):
+        parser.error('--review-only runs locally without cache refresh')
     if args.refresh_cache:
         if args.timeout < 10:
             parser.error('--timeout must be at least 10 seconds')
@@ -461,6 +547,8 @@ def main():
     server = ThreadingHTTPServer((args.host, args.port), Handler)
     display = args.public_host or args.host
     url = f'http://{display}:{server.server_port}'
+    if args.review_only:
+        url += '/review'
     print(f'DelTriC Lab → {url}\nSaved work → {DATA}', flush=True)
     if not args.no_browser:
         webbrowser.open(url)

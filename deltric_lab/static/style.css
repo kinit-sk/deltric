@@ -156,6 +156,19 @@ h3 {
 .header-actions button {
   font-size: 12px;
 }
+.header-actions .tablink {
+  font-size: 12px;
+  padding: 8px 11px;
+  border-radius: 7px;
+  color: var(--accent);
+  background: var(--accent-bg);
+  text-decoration: none;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.header-actions .tablink:hover {
+  background: #e2e6ff;
+}
 .iconbutton {
   font-size: 18px;
   padding: 5px 8px;

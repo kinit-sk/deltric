@@ -1,0 +1,5159 @@
+{
+ "source": "deltric_minimal/data/paper_split/split.csv",
+ "n_max": 10000,
+ "method": "standardize; PCA to 50 if d > 50; UMAP n_neighbors=15 min_dist=0.1; t-SNE perplexity 30, PCA init; seed 0; stratified subsample <= 10k rows",
+ "sets": [
+  {
+   "id": "01_shapes_2d_compound_easy_3600_k6__anom10",
+   "dataset": "01_shapes_2d_compound_easy_3600_k6__anom10.npz",
+   "order": 0,
+   "split": "train",
+   "kind": "synthetic",
+   "domain": "2D non-convex + injected anomalies",
+   "stratum": "clusters + rare anomalies",
+   "n_full": 4000,
+   "n_plot": 4000,
+   "d": 2,
+   "classes": [
+    {
+     "label": 0,
+     "count": 600,
+     "color": "#1f77b4"
+    },
+    {
+     "label": 1,
+     "count": 600,
+     "color": "#ff7f0e"
+    },
+    {
+     "label": 2,
+     "count": 600,
+     "color": "#2ca02c"
+    },
+    {
+     "label": 3,
+     "count": 600,
+     "color": "#d62728"
+    },
+    {
+     "label": 4,
+     "count": 454,
+     "color": "#9467bd"
+    },
+    {
+     "label": 5,
+     "count": 746,
+     "color": "#8c564b"
+    }
+   ],
+   "n_anomaly": 400,
+   "review": false,
+   "images": {
+    "umap": "01_shapes_2d_compound_easy_3600_k6__anom10__umap.png",
+    "tsne": "01_shapes_2d_compound_easy_3600_k6__anom10__tsne.png",
+    "raw": "01_shapes_2d_compound_easy_3600_k6__anom10__raw.png"
+   }
+  },
+  {
+   "id": "moons__d50__n2000__anom10",
+   "dataset": "moons__d50__n2000__anom10.npz",
+   "order": 1,
+   "split": "train",
+   "kind": "synthetic",
+   "domain": "high-d non-convex",
+   "stratum": "clusters + rare anomalies",
+   "n_full": 2222,
+   "n_plot": 2222,
+   "d": 50,
+   "classes": [
+    {
+     "label": 0,
+     "count": 1000,
+     "color": "#1f77b4"
+    },
+    {
+     "label": 1,
+     "count": 1000,
+     "color": "#ff7f0e"
+    }
+   ],
+   "n_anomaly": 222,
+   "review": false,
+   "images": {
+    "umap": "moons__d50__n2000__anom10__umap.png",
+    "tsne": "moons__d50__n2000__anom10__tsne.png"
+   }
+  },
+  {
+   "id": "blobs_varied_density__d100__n2000__anom10",
+   "dataset": "blobs_varied_density__d100__n2000__anom10.npz",
+   "order": 2,
+   "split": "train",
+   "kind": "synthetic",
+   "domain": "varied density, 100-d",
+   "stratum": "clusters + rare anomalies",
+   "n_full": 2222,
+   "n_plot": 2222,
+   "d": 100,
+   "classes": [
+    {
+     "label": 0,
+     "count": 395,
+     "color": "#1f77b4"
+    },
+    {
+     "label": 1,
+     "count": 397,
+     "color": "#ff7f0e"
+    },
+    {
+     "label": 2,
+     "count": 394,
+     "color": "#2ca02c"
+    },
+    {
+     "label": 3,
+     "count": 377,
+     "color": "#d62728"
+    },
+    {
+     "label": 4,
+     "count": 437,
+     "color": "#9467bd"
+    }
+   ],
+   "n_anomaly": 222,
+   "review": false,
+   "images": {
+    "umap": "blobs_varied_density__d100__n2000__anom10__umap.png",
+    "tsne": "blobs_varied_density__d100__n2000__anom10__tsne.png"
+   }
+  },
+  {
+   "id": "clusters_on_swiss_roll__d100__n2000__anom10",
+   "dataset": "clusters_on_swiss_roll__d100__n2000__anom10.npz",
+   "order": 3,
+   "split": "train",
+   "kind": "synthetic",
+   "domain": "clusters on a manifold",
+   "stratum": "clusters + rare anomalies",
+   "n_full": 2222,
+   "n_plot": 2222,
+   "d": 100,
+   "classes": [
+    {
+     "label": 0,
+     "count": 400,
+     "color": "#1f77b4"
+    },
+    {
+     "label": 1,
+     "count": 400,
+     "color": "#ff7f0e"
+    },
+    {
+     "label": 2,
+     "count": 400,
+     "color": "#2ca02c"
+    },
+    {
+     "label": 3,
+     "count": 400,
+     "color": "#d62728"
+    },
+    {
+     "label": 4,
+     "count": 400,
+     "color": "#9467bd"
+    }
+   ],
+   "n_anomaly": 222,
+   "review": false,
+   "images": {
+    "umap": "clusters_on_swiss_roll__d100__n2000__anom10__umap.png",
+    "tsne": "clusters_on_swiss_roll__d100__n2000__anom10__tsne.png"
+   }
+  },
+  {
+   "id": "10_v3_close_scurves_50d_5000_k6__anom10",
+   "dataset": "10_v3_close_scurves_50d_5000_k6__anom10.npz",
+   "order": 4,
+   "split": "train",
+   "kind": "synthetic",
+   "domain": "close S-curves, 50-d",
+   "stratum": "clusters + rare anomalies",
+   "n_full": 5556,
+   "n_plot": 5556,
+   "d": 50,
+   "classes": [
+    {
+     "label": 0,
+     "count": 833,
+     "color": "#1f77b4"
+    },
+    {
+     "label": 1,
+     "count": 833,
+     "color": "#ff7f0e"
+    },
+    {
+     "label": 2,
+     "count": 834,
+     "color": "#2ca02c"
+    },
+    {
+     "label": 3,
+     "count": 833,
+     "color": "#d62728"
+    },
+    {
+     "label": 4,
+     "count": 833,
+     "color": "#9467bd"
+    },
+    {
+     "label": 5,
+     "count": 834,
+     "color": "#8c564b"
+    }
+   ],
+   "n_anomaly": 556,
+   "review": false,
+   "images": {
+    "umap": "10_v3_close_scurves_50d_5000_k6__anom10__umap.png",
+    "tsne": "10_v3_close_scurves_50d_5000_k6__anom10__tsne.png"
+   }
+  },
+  {
+   "id": "other__chameleon_t7_10k",
+   "dataset": "other/chameleon_t7_10k.npz",
+   "order": 5,
+   "split": "train",
+   "kind": "synthetic",
+   "domain": "2D shapes + noise",
+   "stratum": "clusters + rare anomalies",
+   "n_full": 10000,
+   "n_plot": 10000,
+   "d": 2,
+   "classes": [
+    {
+     "label": 0,
+     "count": 2722,
+     "color": "#1f77b4"
+    },
+    {
+     "label": 1,
+     "count": 2198,
+     "color": "#ff7f0e"
+    },
+    {
+     "label": 2,
+     "count": 1031,
+     "color": "#2ca02c"
+    },
+    {
+     "label": 3,
+     "count": 975,
+     "color": "#d62728"
+    },
+    {
+     "label": 4,
+     "count": 615,
+     "color": "#9467bd"
+    },
+    {
+     "label": 5,
+     "count": 589,
+     "color": "#8c564b"
+    },
+    {
+     "label": 6,
+     "count": 349,
+     "color": "#e377c2"
+    },
+    {
+     "label": 7,
+     "count": 332,
+     "color": "#7f7f7f"
+    },
+    {
+     "label": 8,
+     "count": 263,
+     "color": "#bcbd22"
+    }
+   ],
+   "n_anomaly": 926,
+   "review": false,
+   "images": {
+    "umap": "other__chameleon_t7_10k__umap.png",
+    "tsne": "other__chameleon_t7_10k__tsne.png",
+    "raw": "other__chameleon_t7_10k__raw.png"
+   }
+  },
+  {
+   "id": "candidates__colleague__training__2d__graves__zigzag_outliers",
+   "dataset": "candidates/colleague/training/2d__graves__zigzag_outliers.npz",
+   "order": 6,
+   "split": "train",
+   "kind": "synthetic",
+   "domain": "2D + outliers",
+   "stratum": "clusters + rare anomalies",
+   "n_full": 280,
+   "n_plot": 280,
+   "d": 2,
+   "classes": [
+    {
+     "label": 0,
+     "count": 150,
+     "color": "#1f77b4"
+    },
+    {
+     "label": 1,
+     "count": 50,
+     "color": "#ff7f0e"
+    },
+    {
+     "label": 2,
+     "count": 50,
+     "color": "#2ca02c"
+    }
+   ],
+   "n_anomaly": 30,
+   "review": false,
+   "images": {
+    "umap": "candidates__colleague__training__2d__graves__zigzag_outliers__umap.png",
+    "tsne": "candidates__colleague__training__2d__graves__zigzag_outliers__tsne.png",
+    "raw": "candidates__colleague__training__2d__graves__zigzag_outliers__raw.png"
+   }
+  },
+  {
+   "id": "61_h2mg_64_70",
+   "dataset": "61_h2mg_64_70.npz",
+   "order": 7,
+   "split": "train",
+   "kind": "synthetic",
+   "domain": "Gaussian mixture, 64-d",
+   "stratum": "clustering only",
+   "n_full": 2048,
+   "n_plot": 2048,
+   "d": 64,
+   "classes": [
+    {
+     "label": 1,
+     "count": 1024,
+     "color": "#1f77b4"
+    },
+    {
+     "label": 2,
+     "count": 1024,
+     "color": "#ff7f0e"
+    }
+   ],
+   "n_anomaly": 0,
+   "review": false,
+   "images": {
+    "umap": "61_h2mg_64_70__umap.png",
+    "tsne": "61_h2mg_64_70__tsne.png"
+   }
+  },
+  {
+   "id": "gaia_ngc_2516",
+   "dataset": "gaia_ngc_2516.npz",
+   "order": 8,
+   "split": "train",
+   "kind": "real",
+   "domain": "astronomy",
+   "stratum": "anomaly vs normal (k=1)",
+   "n_full": 1834,
+   "n_plot": 1834,
+   "d": 7,
+   "classes": [
+    {
+     "label": 0,
+     "count": 1651,
+     "color": "#1f77b4"
+    }
+   ],
+   "n_anomaly": 183,
+   "review": false,
+   "images": {
+    "umap": "gaia_ngc_2516__umap.png",
+    "tsne": "gaia_ngc_2516__tsne.png"
+   }
+  },
+  {
+   "id": "testing__real_world__anuran_frogs",
+   "dataset": "testing/real_world/anuran_frogs.npz",
+   "order": 9,
+   "split": "train",
+   "kind": "real",
+   "domain": "bioacoustics",
+   "stratum": "clusters + rare anomalies",
+   "n_full": 7195,
+   "n_plot": 7195,
+   "d": 22,
+   "classes": [
+    {
+     "label": 0,
+     "count": 3478,
+     "color": "#1f77b4"
+    },
+    {
+     "label": 1,
+     "count": 1121,
+     "color": "#ff7f0e"
+    },
+    {
+     "label": 2,
+     "count": 672,
+     "color": "#2ca02c"
+    },
+    {
+     "label": 3,
+     "count": 542,
+     "color": "#d62728"
+    },
+    {
+     "label": 4,
+     "count": 472,
+     "color": "#9467bd"
+    },
+    {
+     "label": 5,
+     "count": 310,
+     "color": "#8c564b"
+    },
+    {
+     "label": 6,
+     "count": 270,
+     "color": "#e377c2"
+    }
+   ],
+   "n_anomaly": 330,
+   "review": false,
+   "images": {
+    "umap": "testing__real_world__anuran_frogs__umap.png",
+    "tsne": "testing__real_world__anuran_frogs__tsne.png"
+   }
+  },
+  {
+   "id": "testing__real_world__dry_bean",
+   "dataset": "testing/real_world/dry_bean.npz",
+   "order": 10,
+   "split": "train",
+   "kind": "real",
+   "domain": "tabular (imaging features)",
+   "stratum": "clusters + rare anomalies",
+   "n_full": 13611,
+   "n_plot": 10000,
+   "d": 16,
+   "classes": [
+    {
+     "label": 0,
+     "count": 2605,
+     "color": "#1f77b4"
+    },
+    {
+     "label": 1,
+     "count": 1937,
+     "color": "#ff7f0e"
+    },
+    {
+     "label": 2,
+     "count": 1489,
+     "color": "#2ca02c"
+    },
+    {
+     "label": 3,
+     "count": 1416,
+     "color": "#d62728"
+    },
+    {
+     "label": 4,
+     "count": 1198,
+     "color": "#9467bd"
+    },
+    {
+     "label": 5,
+     "count": 971,
+     "color": "#8c564b"
+    }
+   ],
+   "n_anomaly": 384,
+   "review": false,
+   "images": {
+    "umap": "testing__real_world__dry_bean__umap.png",
+    "tsne": "testing__real_world__dry_bean__tsne.png"
+   }
+  },
+  {
+   "id": "testing__real_world__hcv",
+   "dataset": "testing/real_world/hcv.npz",
+   "order": 11,
+   "split": "train",
+   "kind": "real",
+   "domain": "medical tabular",
+   "stratum": "anomaly vs normal (k=1)",
+   "n_full": 589,
+   "n_plot": 589,
+   "d": 12,
+   "classes": [
+    {
+     "label": 0,
+     "count": 526,
+     "color": "#1f77b4"
+    }
+   ],
+   "n_anomaly": 63,
+   "review": true,
+   "images": {
+    "umap": "testing__real_world__hcv__umap.png",
+    "tsne": "testing__real_world__hcv__tsne.png"
+   }
+  },
+  {
+   "id": "digits",
+   "dataset": "digits.npz",
+   "order": 12,
+   "split": "train",
+   "kind": "real",
+   "domain": "image 8x8",
+   "stratum": "clustering only",
+   "n_full": 1797,
+   "n_plot": 1797,
+   "d": 64,
+   "classes": [
+    {
+     "label": 0,
+     "count": 178,
+     "color": "#1f77b4"
+    },
+    {
+     "label": 1,
+     "count": 182,
+     "color": "#ff7f0e"
+    },
+    {
+     "label": 2,
+     "count": 177,
+     "color": "#2ca02c"
+    },
+    {
+     "label": 3,
+     "count": 183,
+     "color": "#d62728"
+    },
+    {
+     "label": 4,
+     "count": 181,
+     "color": "#9467bd"
+    },
+    {
+     "label": 5,
+     "count": 182,
+     "color": "#8c564b"
+    },
+    {
+     "label": 6,
+     "count": 181,
+     "color": "#e377c2"
+    },
+    {
+     "label": 7,
+     "count": 179,
+     "color": "#7f7f7f"
+    },
+    {
+     "label": 8,
+     "count": 174,
+     "color": "#bcbd22"
+    },
+    {
+     "label": 9,
+     "count": 180,
+     "color": "#17becf"
+    }
+   ],
+   "n_anomaly": 0,
+   "review": false,
+   "images": {
+    "umap": "digits__umap.png",
+    "tsne": "digits__tsne.png"
+   }
+  },
+  {
+   "id": "candidates__colleague__training__multidim__mnist__fashion",
+   "dataset": "candidates/colleague/training/multidim__mnist__fashion.npz",
+   "order": 13,
+   "split": "train",
+   "kind": "real",
+   "domain": "image 784-d",
+   "stratum": "clustering only",
+   "n_full": 3000,
+   "n_plot": 3000,
+   "d": 784,
+   "classes": [
+    {
+     "label": 0,
+     "count": 300,
+     "color": "#1f77b4"
+    },
+    {
+     "label": 1,
+     "count": 300,
+     "color": "#ff7f0e"
+    },
+    {
+     "label": 2,
+     "count": 300,
+     "color": "#2ca02c"
+    },
+    {
+     "label": 3,
+     "count": 300,
+     "color": "#d62728"
+    },
+    {
+     "label": 4,
+     "count": 300,
+     "color": "#9467bd"
+    },
+    {
+     "label": 5,
+     "count": 300,
+     "color": "#8c564b"
+    },
+    {
+     "label": 6,
+     "count": 300,
+     "color": "#e377c2"
+    },
+    {
+     "label": 7,
+     "count": 300,
+     "color": "#7f7f7f"
+    },
+    {
+     "label": 8,
+     "count": 300,
+     "color": "#bcbd22"
+    },
+    {
+     "label": 9,
+     "count": 300,
+     "color": "#17becf"
+    }
+   ],
+   "n_anomaly": 0,
+   "review": false,
+   "images": {
+    "umap": "candidates__colleague__training__multidim__mnist__fashion__umap.png",
+    "tsne": "candidates__colleague__training__multidim__mnist__fashion__tsne.png"
+   }
+  },
+  {
+   "id": "D45_usps",
+   "dataset": "D45_usps",
+   "order": 14,
+   "split": "train",
+   "kind": "real",
+   "domain": "image 16x16 digits",
+   "stratum": "clusters + rare anomalies",
+   "n_full": 9298,
+   "n_plot": 9298,
+   "d": 256,
+   "classes": [
+    {
+     "label": 0,
+     "count": 1553,
+     "color": "#1f77b4"
+    },
+    {
+     "label": 1,
+     "count": 1269,
+     "color": "#ff7f0e"
+    },
+    {
+     "label": 2,
+     "count": 852,
+     "color": "#2ca02c"
+    },
+    {
+     "label": 3,
+     "count": 834,
+     "color": "#d62728"
+    },
+    {
+     "label": 4,
+     "count": 824,
+     "color": "#9467bd"
+    },
+    {
+     "label": 5,
+     "count": 821,
+     "color": "#8c564b"
+    },
+    {
+     "label": 6,
+     "count": 792,
+     "color": "#e377c2"
+    },
+    {
+     "label": 7,
+     "count": 716,
+     "color": "#7f7f7f"
+    },
+    {
+     "label": 8,
+     "count": 708,
+     "color": "#bcbd22"
+    }
+   ],
+   "n_anomaly": 929,
+   "review": false,
+   "images": {
+    "umap": "D45_usps__umap.png",
+    "tsne": "D45_usps__tsne.png"
+   }
+  },
+  {
+   "id": "D36_ecg5000",
+   "dataset": "D36_ecg5000",
+   "order": 15,
+   "split": "train",
+   "kind": "real",
+   "domain": "ECG time series",
+   "stratum": "clusters + rare anomalies",
+   "n_full": 5000,
+   "n_plot": 5000,
+   "d": 140,
+   "classes": [
+    {
+     "label": 0,
+     "count": 2919,
+     "color": "#1f77b4"
+    },
+    {
+     "label": 1,
+     "count": 1767,
+     "color": "#ff7f0e"
+    },
+    {
+     "label": 2,
+     "count": 194,
+     "color": "#2ca02c"
+    },
+    {
+     "label": 3,
+     "count": 96,
+     "color": "#d62728"
+    }
+   ],
+   "n_anomaly": 24,
+   "review": false,
+   "images": {
+    "umap": "D36_ecg5000__umap.png",
+    "tsne": "D36_ecg5000__tsne.png"
+   }
+  },
+  {
+   "id": "D49_coil100",
+   "dataset": "D49_coil100",
+   "order": 16,
+   "split": "train",
+   "kind": "real",
+   "domain": "object images 49152-d",
+   "stratum": "clusters + rare anomalies",
+   "n_full": 7200,
+   "n_plot": 7200,
+   "d": 49152,
+   "classes": [
+    {
+     "label": 0,
+     "count": 72,
+     "color": "#f22424"
+    },
+    {
+     "label": 1,
+     "count": 72,
+     "color": "#6d94f2"
+    },
+    {
+     "label": 2,
+     "count": 72,
+     "color": "#639917"
+    },
+    {
+     "label": 3,
+     "count": 72,
+     "color": "#f224d9"
+    },
+    {
+     "label": 4,
+     "count": 72,
+     "color": "#6df2dc"
+    },
+    {
+     "label": 5,
+     "count": 72,
+     "color": "#995d17"
+    },
+    {
+     "label": 6,
+     "count": 72,
+     "color": "#5824f2"
+    },
+    {
+     "label": 7,
+     "count": 72,
+     "color": "#73f26d"
+    },
+    {
+     "label": 8,
+     "count": 72,
+     "color": "#991742"
+    },
+    {
+     "label": 9,
+     "count": 72,
+     "color": "#24a5f2"
+    },
+    {
+     "label": 10,
+     "count": 72,
+     "color": "#e7f26d"
+    },
+    {
+     "label": 11,
+     "count": 72,
+     "color": "#7e1799"
+    },
+    {
+     "label": 12,
+     "count": 72,
+     "color": "#24f28b"
+    },
+    {
+     "label": 13,
+     "count": 72,
+     "color": "#f2896d"
+    },
+    {
+     "label": 14,
+     "count": 72,
+     "color": "#172299"
+    },
+    {
+     "label": 15,
+     "count": 72,
+     "color": "#72f224"
+    },
+    {
+     "label": 16,
+     "count": 72,
+     "color": "#f26dc6"
+    },
+    {
+     "label": 17,
+     "count": 72,
+     "color": "#179499"
+    },
+    {
+     "label": 18,
+     "count": 72,
+     "color": "#f2be24"
+    },
+    {
+     "label": 19,
+     "count": 72,
+     "color": "#aa6df2"
+    },
+    {
+     "label": 20,
+     "count": 72,
+     "color": "#17992c"
+    },
+    {
+     "label": 21,
+     "count": 72,
+     "color": "#f2243f"
+    },
+    {
+     "label": 22,
+     "count": 72,
+     "color": "#6da5f2"
+    },
+    {
+     "label": 23,
+     "count": 72,
+     "color": "#739917"
+    },
+    {
+     "label": 24,
+     "count": 72,
+     "color": "#f224f2"
+    },
+    {
+     "label": 25,
+     "count": 72,
+     "color": "#6df2cb"
+    },
+    {
+     "label": 26,
+     "count": 72,
+     "color": "#994d17"
+    },
+    {
+     "label": 27,
+     "count": 72,
+     "color": "#3d24f2"
+    },
+    {
+     "label": 28,
+     "count": 72,
+     "color": "#84f26d"
+    },
+    {
+     "label": 29,
+     "count": 72,
+     "color": "#991753"
+    },
+    {
+     "label": 30,
+     "count": 72,
+     "color": "#24c0f2"
+    },
+    {
+     "label": 31,
+     "count": 72,
+     "color": "#f2ec6d"
+    },
+    {
+     "label": 32,
+     "count": 72,
+     "color": "#6d1799"
+    },
+    {
+     "label": 33,
+     "count": 72,
+     "color": "#24f271"
+    },
+    {
+     "label": 34,
+     "count": 72,
+     "color": "#f2786d"
+    },
+    {
+     "label": 35,
+     "count": 72,
+     "color": "#173399"
+    },
+    {
+     "label": 36,
+     "count": 72,
+     "color": "#8cf224"
+    },
+    {
+     "label": 37,
+     "count": 72,
+     "color": "#f26dd7"
+    },
+    {
+     "label": 38,
+     "count": 72,
+     "color": "#17998e"
+    },
+    {
+     "label": 39,
+     "count": 72,
+     "color": "#f2a424"
+    },
+    {
+     "label": 40,
+     "count": 72,
+     "color": "#996df2"
+    },
+    {
+     "label": 41,
+     "count": 72,
+     "color": "#17991c"
+    },
+    {
+     "label": 42,
+     "count": 72,
+     "color": "#f22459"
+    },
+    {
+     "label": 43,
+     "count": 72,
+     "color": "#6db6f2"
+    },
+    {
+     "label": 44,
+     "count": 72,
+     "color": "#849917"
+    },
+    {
+     "label": 45,
+     "count": 72,
+     "color": "#d724f2"
+    },
+    {
+     "label": 46,
+     "count": 72,
+     "color": "#6df2ba"
+    },
+    {
+     "label": 47,
+     "count": 72,
+     "color": "#993c17"
+    },
+    {
+     "label": 48,
+     "count": 72,
+     "color": "#2426f2"
+    },
+    {
+     "label": 49,
+     "count": 72,
+     "color": "#95f26d"
+    },
+    {
+     "label": 50,
+     "count": 72,
+     "color": "#991764"
+    },
+    {
+     "label": 51,
+     "count": 72,
+     "color": "#24daf2"
+    },
+    {
+     "label": 52,
+     "count": 72,
+     "color": "#f2db6d"
+    },
+    {
+     "label": 53,
+     "count": 72,
+     "color": "#5d1799"
+    },
+    {
+     "label": 54,
+     "count": 72,
+     "color": "#24f256"
+    },
+    {
+     "label": 55,
+     "count": 72,
+     "color": "#f26d74"
+    },
+    {
+     "label": 56,
+     "count": 72,
+     "color": "#174399"
+    },
+    {
+     "label": 57,
+     "count": 72,
+     "color": "#a7f224"
+    },
+    {
+     "label": 58,
+     "count": 72,
+     "color": "#f26de8"
+    },
+    {
+     "label": 59,
+     "count": 72,
+     "color": "#17997d"
+    },
+    {
+     "label": 60,
+     "count": 72,
+     "color": "#f28a24"
+    },
+    {
+     "label": 61,
+     "count": 72,
+     "color": "#886df2"
+    },
+    {
+     "label": 62,
+     "count": 72,
+     "color": "#239917"
+    },
+    {
+     "label": 63,
+     "count": 72,
+     "color": "#f22473"
+    },
+    {
+     "label": 64,
+     "count": 72,
+     "color": "#6dc7f2"
+    },
+    {
+     "label": 65,
+     "count": 72,
+     "color": "#959917"
+    },
+    {
+     "label": 66,
+     "count": 72,
+     "color": "#bd24f2"
+    },
+    {
+     "label": 67,
+     "count": 72,
+     "color": "#6df2a9"
+    },
+    {
+     "label": 68,
+     "count": 72,
+     "color": "#992b17"
+    },
+    {
+     "label": 69,
+     "count": 72,
+     "color": "#2440f2"
+    },
+    {
+     "label": 70,
+     "count": 72,
+     "color": "#a6f26d"
+    },
+    {
+     "label": 71,
+     "count": 72,
+     "color": "#991774"
+    },
+    {
+     "label": 72,
+     "count": 72,
+     "color": "#24f2f0"
+    },
+    {
+     "label": 73,
+     "count": 72,
+     "color": "#f2ca6d"
+    },
+    {
+     "label": 74,
+     "count": 72,
+     "color": "#4c1799"
+    },
+    {
+     "label": 75,
+     "count": 72,
+     "color": "#24f23c"
+    },
+    {
+     "label": 76,
+     "count": 72,
+     "color": "#f26d85"
+    },
+    {
+     "label": 77,
+     "count": 72,
+     "color": "#175499"
+    },
+    {
+     "label": 78,
+     "count": 72,
+     "color": "#c1f224"
+    },
+    {
+     "label": 79,
+     "count": 72,
+     "color": "#eb6df2"
+    },
+    {
+     "label": 80,
+     "count": 72,
+     "color": "#17996c"
+    },
+    {
+     "label": 81,
+     "count": 72,
+     "color": "#f26f24"
+    },
+    {
+     "label": 82,
+     "count": 72,
+     "color": "#776df2"
+    },
+    {
+     "label": 83,
+     "count": 72,
+     "color": "#339917"
+    },
+    {
+     "label": 84,
+     "count": 72,
+     "color": "#f2248e"
+    },
+    {
+     "label": 85,
+     "count": 72,
+     "color": "#6dd8f2"
+    },
+    {
+     "label": 86,
+     "count": 72,
+     "color": "#998d17"
+    },
+    {
+     "label": 87,
+     "count": 72,
+     "color": "#a324f2"
+    },
+    {
+     "label": 88,
+     "count": 72,
+     "color": "#6df298"
+    },
+    {
+     "label": 89,
+     "count": 72,
+     "color": "#991b17"
+    },
+    {
+     "label": 90,
+     "count": 72,
+     "color": "#245af2"
+    },
+    {
+     "label": 91,
+     "count": 72,
+     "color": "#b7f26d"
+    },
+    {
+     "label": 92,
+     "count": 72,
+     "color": "#991785"
+    },
+    {
+     "label": 93,
+     "count": 72,
+     "color": "#24f2d6"
+    },
+    {
+     "label": 94,
+     "count": 72,
+     "color": "#f2b96d"
+    }
+   ],
+   "n_anomaly": 360,
+   "review": false,
+   "images": {
+    "umap": "D49_coil100__umap.png",
+    "tsne": "D49_coil100__tsne.png"
+   }
+  },
+  {
+   "id": "D54_20newsgroups_embedded",
+   "dataset": "D54_20newsgroups_embedded",
+   "order": 17,
+   "split": "train",
+   "kind": "real",
+   "domain": "text embedding",
+   "stratum": "clusters + rare anomalies",
+   "n_full": 18170,
+   "n_plot": 10000,
+   "d": 768,
+   "classes": [
+    {
+     "label": 0,
+     "count": 534,
+     "color": "#1f77b4"
+    },
+    {
+     "label": 1,
+     "count": 534,
+     "color": "#ff7f0e"
+    },
+    {
+     "label": 2,
+     "count": 531,
+     "color": "#2ca02c"
+    },
+    {
+     "label": 3,
+     "count": 528,
+     "color": "#d62728"
+    },
+    {
+     "label": 4,
+     "count": 527,
+     "color": "#9467bd"
+    },
+    {
+     "label": 5,
+     "count": 527,
+     "color": "#8c564b"
+    },
+    {
+     "label": 6,
+     "count": 526,
+     "color": "#e377c2"
+    },
+    {
+     "label": 7,
+     "count": 526,
+     "color": "#7f7f7f"
+    },
+    {
+     "label": 8,
+     "count": 525,
+     "color": "#bcbd22"
+    },
+    {
+     "label": 9,
+     "count": 521,
+     "color": "#17becf"
+    },
+    {
+     "label": 10,
+     "count": 521,
+     "color": "#aec7e8"
+    },
+    {
+     "label": 11,
+     "count": 520,
+     "color": "#ffbb78"
+    },
+    {
+     "label": 12,
+     "count": 513,
+     "color": "#98df8a"
+    },
+    {
+     "label": 13,
+     "count": 510,
+     "color": "#ff9896"
+    },
+    {
+     "label": 14,
+     "count": 509,
+     "color": "#c5b0d5"
+    },
+    {
+     "label": 15,
+     "count": 496,
+     "color": "#c49c94"
+    },
+    {
+     "label": 16,
+     "count": 485,
+     "color": "#f7b6d2"
+    },
+    {
+     "label": 17,
+     "count": 427,
+     "color": "#c7c7c7"
+    }
+   ],
+   "n_anomaly": 740,
+   "review": false,
+   "images": {
+    "umap": "D54_20newsgroups_embedded__umap.png",
+    "tsne": "D54_20newsgroups_embedded__tsne.png"
+   }
+  },
+  {
+   "id": "D25_gas_drift_batches",
+   "dataset": "D25_gas_drift_batches",
+   "order": 18,
+   "split": "train",
+   "kind": "real",
+   "domain": "chemical sensor array",
+   "stratum": "clusters + rare anomalies",
+   "n_full": 13910,
+   "n_plot": 10000,
+   "d": 128,
+   "classes": [
+    {
+     "label": 0,
+     "count": 2163,
+     "color": "#1f77b4"
+    },
+    {
+     "label": 1,
+     "count": 2103,
+     "color": "#ff7f0e"
+    },
+    {
+     "label": 2,
+     "count": 1844,
+     "color": "#2ca02c"
+    },
+    {
+     "label": 3,
+     "count": 1392,
+     "color": "#d62728"
+    },
+    {
+     "label": 4,
+     "count": 1318,
+     "color": "#9467bd"
+    }
+   ],
+   "n_anomaly": 1180,
+   "review": true,
+   "images": {
+    "umap": "D25_gas_drift_batches__umap.png",
+    "tsne": "D25_gas_drift_batches__tsne.png"
+   }
+  },
+  {
+   "id": "D33_pamap2",
+   "dataset": "D33_pamap2",
+   "order": 19,
+   "split": "train",
+   "kind": "real",
+   "domain": "wearable activity",
+   "stratum": "clusters + rare anomalies",
+   "n_full": 2724953,
+   "n_plot": 10000,
+   "d": 52,
+   "classes": [
+    {
+     "label": 0,
+     "count": 1137,
+     "color": "#1f77b4"
+    },
+    {
+     "label": 1,
+     "count": 876,
+     "color": "#ff7f0e"
+    },
+    {
+     "label": 2,
+     "count": 875,
+     "color": "#2ca02c"
+    },
+    {
+     "label": 3,
+     "count": 706,
+     "color": "#d62728"
+    },
+    {
+     "label": 4,
+     "count": 697,
+     "color": "#9467bd"
+    },
+    {
+     "label": 5,
+     "count": 690,
+     "color": "#8c564b"
+    },
+    {
+     "label": 6,
+     "count": 687,
+     "color": "#e377c2"
+    },
+    {
+     "label": 7,
+     "count": 679,
+     "color": "#7f7f7f"
+    },
+    {
+     "label": 8,
+     "count": 643,
+     "color": "#bcbd22"
+    },
+    {
+     "label": 9,
+     "count": 604,
+     "color": "#17becf"
+    },
+    {
+     "label": 10,
+     "count": 430,
+     "color": "#aec7e8"
+    },
+    {
+     "label": 11,
+     "count": 386,
+     "color": "#ffbb78"
+    },
+    {
+     "label": 12,
+     "count": 367,
+     "color": "#98df8a"
+    },
+    {
+     "label": 13,
+     "count": 361,
+     "color": "#ff9896"
+    },
+    {
+     "label": 14,
+     "count": 307,
+     "color": "#c5b0d5"
+    },
+    {
+     "label": 15,
+     "count": 201,
+     "color": "#c49c94"
+    }
+   ],
+   "n_anomaly": 354,
+   "review": true,
+   "images": {
+    "umap": "D33_pamap2__umap.png",
+    "tsne": "D33_pamap2__tsne.png"
+   }
+  },
+  {
+   "id": "D46_mnist_test",
+   "dataset": "D46_mnist_test",
+   "order": 20,
+   "split": "holdout",
+   "kind": "real",
+   "domain": "image",
+   "stratum": "clusters + rare anomalies",
+   "n_full": 10000,
+   "n_plot": 10000,
+   "d": 784,
+   "classes": [
+    {
+     "label": 0,
+     "count": 1135,
+     "color": "#1f77b4"
+    },
+    {
+     "label": 1,
+     "count": 1032,
+     "color": "#ff7f0e"
+    },
+    {
+     "label": 2,
+     "count": 1028,
+     "color": "#2ca02c"
+    },
+    {
+     "label": 3,
+     "count": 1010,
+     "color": "#d62728"
+    },
+    {
+     "label": 4,
+     "count": 982,
+     "color": "#9467bd"
+    },
+    {
+     "label": 5,
+     "count": 980,
+     "color": "#8c564b"
+    },
+    {
+     "label": 6,
+     "count": 974,
+     "color": "#e377c2"
+    },
+    {
+     "label": 7,
+     "count": 958,
+     "color": "#7f7f7f"
+    },
+    {
+     "label": 8,
+     "count": 892,
+     "color": "#bcbd22"
+    }
+   ],
+   "n_anomaly": 1009,
+   "review": false,
+   "images": {
+    "umap": "D46_mnist_test__umap.png",
+    "tsne": "D46_mnist_test__tsne.png"
+   }
+  },
+  {
+   "id": "D22_landsat_full_uci146",
+   "dataset": "D22_landsat_full_uci146",
+   "order": 21,
+   "split": "holdout",
+   "kind": "real",
+   "domain": "remote sensing tabular",
+   "stratum": "clusters + rare anomalies",
+   "n_full": 6435,
+   "n_plot": 6435,
+   "d": 36,
+   "classes": [
+    {
+     "label": 0,
+     "count": 1533,
+     "color": "#1f77b4"
+    },
+    {
+     "label": 1,
+     "count": 1508,
+     "color": "#ff7f0e"
+    },
+    {
+     "label": 2,
+     "count": 1358,
+     "color": "#2ca02c"
+    },
+    {
+     "label": 3,
+     "count": 707,
+     "color": "#d62728"
+    },
+    {
+     "label": 4,
+     "count": 703,
+     "color": "#9467bd"
+    }
+   ],
+   "n_anomaly": 626,
+   "review": false,
+   "images": {
+    "umap": "D22_landsat_full_uci146__umap.png",
+    "tsne": "D22_landsat_full_uci146__tsne.png"
+   }
+  },
+  {
+   "id": "D14_breastw_wisconsin_original",
+   "dataset": "D14_breastw_wisconsin_original",
+   "order": 22,
+   "split": "holdout",
+   "kind": "real",
+   "domain": "medical tabular",
+   "stratum": "non-rare anomaly class (>=25%)",
+   "n_full": 683,
+   "n_plot": 683,
+   "d": 9,
+   "classes": [
+    {
+     "label": 0,
+     "count": 444,
+     "color": "#1f77b4"
+    }
+   ],
+   "n_anomaly": 239,
+   "review": true,
+   "images": {
+    "umap": "D14_breastw_wisconsin_original__umap.png",
+    "tsne": "D14_breastw_wisconsin_original__tsne.png"
+   }
+  },
+  {
+   "id": "D16_wine_cultivars",
+   "dataset": "D16_wine_cultivars",
+   "order": 23,
+   "split": "holdout",
+   "kind": "real",
+   "domain": "chemistry tabular",
+   "stratum": "clusters + rare anomalies",
+   "n_full": 129,
+   "n_plot": 129,
+   "d": 13,
+   "classes": [
+    {
+     "label": 0,
+     "count": 71,
+     "color": "#1f77b4"
+    },
+    {
+     "label": 1,
+     "count": 48,
+     "color": "#ff7f0e"
+    }
+   ],
+   "n_anomaly": 10,
+   "review": false,
+   "images": {
+    "umap": "D16_wine_cultivars__umap.png",
+    "tsne": "D16_wine_cultivars__tsne.png"
+   }
+  },
+  {
+   "id": "D24_dermatology",
+   "dataset": "D24_dermatology",
+   "order": 24,
+   "split": "holdout",
+   "kind": "real",
+   "domain": "medical tabular",
+   "stratum": "clusters + rare anomalies",
+   "n_full": 366,
+   "n_plot": 366,
+   "d": 34,
+   "classes": [
+    {
+     "label": 0,
+     "count": 112,
+     "color": "#1f77b4"
+    },
+    {
+     "label": 1,
+     "count": 72,
+     "color": "#ff7f0e"
+    },
+    {
+     "label": 2,
+     "count": 61,
+     "color": "#2ca02c"
+    },
+    {
+     "label": 3,
+     "count": 52,
+     "color": "#d62728"
+    },
+    {
+     "label": 4,
+     "count": 49,
+     "color": "#9467bd"
+    }
+   ],
+   "n_anomaly": 20,
+   "review": false,
+   "images": {
+    "umap": "D24_dermatology__umap.png",
+    "tsne": "D24_dermatology__tsne.png"
+   }
+  },
+  {
+   "id": "D30_hai",
+   "dataset": "D30_hai",
+   "order": 25,
+   "split": "holdout",
+   "kind": "real",
+   "domain": "ICS time series",
+   "stratum": "anomaly vs normal (k=1)",
+   "n_full": 402005,
+   "n_plot": 10000,
+   "d": 79,
+   "classes": [
+    {
+     "label": 0,
+     "count": 9777,
+     "color": "#1f77b4"
+    }
+   ],
+   "n_anomaly": 223,
+   "review": false,
+   "images": {
+    "umap": "D30_hai__umap.png",
+    "tsne": "D30_hai__tsne.png"
+   }
+  },
+  {
+   "id": "D34_daphnet",
+   "dataset": "D34_daphnet",
+   "order": 26,
+   "split": "holdout",
+   "kind": "real",
+   "domain": "wearable time series",
+   "stratum": "clusters + rare anomalies",
+   "n_full": 1917887,
+   "n_plot": 10000,
+   "d": 9,
+   "classes": [
+    {
+     "label": 0,
+     "count": 5370,
+     "color": "#1f77b4"
+    },
+    {
+     "label": 1,
+     "count": 4051,
+     "color": "#ff7f0e"
+    }
+   ],
+   "n_anomaly": 579,
+   "review": true,
+   "images": {
+    "umap": "D34_daphnet__umap.png",
+    "tsne": "D34_daphnet__tsne.png"
+   }
+  },
+  {
+   "id": "D53_orl_att",
+   "dataset": "D53_orl_att",
+   "order": 27,
+   "split": "holdout",
+   "kind": "real",
+   "domain": "image faces",
+   "stratum": "clusters + rare anomalies",
+   "n_full": 400,
+   "n_plot": 400,
+   "d": 10304,
+   "classes": [
+    {
+     "label": 0,
+     "count": 10,
+     "color": "#f22424"
+    },
+    {
+     "label": 1,
+     "count": 10,
+     "color": "#6d94f2"
+    },
+    {
+     "label": 2,
+     "count": 10,
+     "color": "#639917"
+    },
+    {
+     "label": 3,
+     "count": 10,
+     "color": "#f224d9"
+    },
+    {
+     "label": 4,
+     "count": 10,
+     "color": "#6df2dc"
+    },
+    {
+     "label": 5,
+     "count": 10,
+     "color": "#995d17"
+    },
+    {
+     "label": 6,
+     "count": 10,
+     "color": "#5824f2"
+    },
+    {
+     "label": 7,
+     "count": 10,
+     "color": "#73f26d"
+    },
+    {
+     "label": 8,
+     "count": 10,
+     "color": "#991742"
+    },
+    {
+     "label": 9,
+     "count": 10,
+     "color": "#24a5f2"
+    },
+    {
+     "label": 10,
+     "count": 10,
+     "color": "#e7f26d"
+    },
+    {
+     "label": 11,
+     "count": 10,
+     "color": "#7e1799"
+    },
+    {
+     "label": 12,
+     "count": 10,
+     "color": "#24f28b"
+    },
+    {
+     "label": 13,
+     "count": 10,
+     "color": "#f2896d"
+    },
+    {
+     "label": 14,
+     "count": 10,
+     "color": "#172299"
+    },
+    {
+     "label": 15,
+     "count": 10,
+     "color": "#72f224"
+    },
+    {
+     "label": 16,
+     "count": 10,
+     "color": "#f26dc6"
+    },
+    {
+     "label": 17,
+     "count": 10,
+     "color": "#179499"
+    },
+    {
+     "label": 18,
+     "count": 10,
+     "color": "#f2be24"
+    },
+    {
+     "label": 19,
+     "count": 10,
+     "color": "#aa6df2"
+    },
+    {
+     "label": 20,
+     "count": 10,
+     "color": "#17992c"
+    },
+    {
+     "label": 21,
+     "count": 10,
+     "color": "#f2243f"
+    },
+    {
+     "label": 22,
+     "count": 10,
+     "color": "#6da5f2"
+    },
+    {
+     "label": 23,
+     "count": 10,
+     "color": "#739917"
+    },
+    {
+     "label": 24,
+     "count": 10,
+     "color": "#f224f2"
+    },
+    {
+     "label": 25,
+     "count": 10,
+     "color": "#6df2cb"
+    },
+    {
+     "label": 26,
+     "count": 10,
+     "color": "#994d17"
+    },
+    {
+     "label": 27,
+     "count": 10,
+     "color": "#3d24f2"
+    },
+    {
+     "label": 28,
+     "count": 10,
+     "color": "#84f26d"
+    },
+    {
+     "label": 29,
+     "count": 10,
+     "color": "#991753"
+    },
+    {
+     "label": 30,
+     "count": 10,
+     "color": "#24c0f2"
+    },
+    {
+     "label": 31,
+     "count": 10,
+     "color": "#f2ec6d"
+    },
+    {
+     "label": 32,
+     "count": 10,
+     "color": "#6d1799"
+    },
+    {
+     "label": 33,
+     "count": 10,
+     "color": "#24f271"
+    },
+    {
+     "label": 34,
+     "count": 10,
+     "color": "#f2786d"
+    },
+    {
+     "label": 35,
+     "count": 10,
+     "color": "#173399"
+    },
+    {
+     "label": 36,
+     "count": 10,
+     "color": "#8cf224"
+    },
+    {
+     "label": 37,
+     "count": 10,
+     "color": "#f26dd7"
+    }
+   ],
+   "n_anomaly": 20,
+   "review": true,
+   "images": {
+    "umap": "D53_orl_att__umap.png",
+    "tsne": "D53_orl_att__tsne.png"
+   }
+  },
+  {
+   "id": "D55_reuters21578",
+   "dataset": "D55_reuters21578",
+   "order": 28,
+   "split": "holdout",
+   "kind": "real",
+   "domain": "text embedding",
+   "stratum": "clusters + rare anomalies",
+   "n_full": 8772,
+   "n_plot": 8772,
+   "d": 768,
+   "classes": [
+    {
+     "label": 0,
+     "count": 3922,
+     "color": "#1f77b4"
+    },
+    {
+     "label": 1,
+     "count": 2359,
+     "color": "#ff7f0e"
+    },
+    {
+     "label": 2,
+     "count": 404,
+     "color": "#2ca02c"
+    },
+    {
+     "label": 3,
+     "count": 359,
+     "color": "#d62728"
+    },
+    {
+     "label": 4,
+     "count": 305,
+     "color": "#9467bd"
+    },
+    {
+     "label": 5,
+     "count": 284,
+     "color": "#8c564b"
+    },
+    {
+     "label": 6,
+     "count": 157,
+     "color": "#e377c2"
+    },
+    {
+     "label": 7,
+     "count": 153,
+     "color": "#7f7f7f"
+    },
+    {
+     "label": 8,
+     "count": 143,
+     "color": "#bcbd22"
+    },
+    {
+     "label": 9,
+     "count": 116,
+     "color": "#17becf"
+    }
+   ],
+   "n_anomaly": 570,
+   "review": false,
+   "images": {
+    "umap": "D55_reuters21578__umap.png",
+    "tsne": "D55_reuters21578__tsne.png"
+   }
+  },
+  {
+   "id": "D58_dbpedia14",
+   "dataset": "D58_dbpedia14",
+   "order": 29,
+   "split": "holdout",
+   "kind": "real",
+   "domain": "text embedding",
+   "stratum": "clusters + rare anomalies",
+   "n_full": 630000,
+   "n_plot": 10000,
+   "d": 768,
+   "classes": [
+    {
+     "label": 0,
+     "count": 715,
+     "color": "#1f77b4"
+    },
+    {
+     "label": 1,
+     "count": 715,
+     "color": "#ff7f0e"
+    },
+    {
+     "label": 2,
+     "count": 715,
+     "color": "#2ca02c"
+    },
+    {
+     "label": 3,
+     "count": 715,
+     "color": "#d62728"
+    },
+    {
+     "label": 4,
+     "count": 714,
+     "color": "#9467bd"
+    },
+    {
+     "label": 5,
+     "count": 714,
+     "color": "#8c564b"
+    },
+    {
+     "label": 6,
+     "count": 714,
+     "color": "#e377c2"
+    },
+    {
+     "label": 7,
+     "count": 714,
+     "color": "#7f7f7f"
+    },
+    {
+     "label": 8,
+     "count": 714,
+     "color": "#bcbd22"
+    },
+    {
+     "label": 9,
+     "count": 714,
+     "color": "#17becf"
+    },
+    {
+     "label": 10,
+     "count": 714,
+     "color": "#aec7e8"
+    },
+    {
+     "label": 11,
+     "count": 714,
+     "color": "#ffbb78"
+    }
+   ],
+   "n_anomaly": 1428,
+   "review": false,
+   "images": {
+    "umap": "D58_dbpedia14__umap.png",
+    "tsne": "D58_dbpedia14__tsne.png"
+   }
+  },
+  {
+   "id": "D62_cellbench_10x_5cl",
+   "dataset": "D62_cellbench_10x_5cl",
+   "order": 30,
+   "split": "holdout",
+   "kind": "real",
+   "domain": "scRNA",
+   "stratum": "clusters + rare anomalies",
+   "n_full": 3822,
+   "n_plot": 3822,
+   "d": 50,
+   "classes": [
+    {
+     "label": 0,
+     "count": 1237,
+     "color": "#1f77b4"
+    },
+    {
+     "label": 1,
+     "count": 840,
+     "color": "#ff7f0e"
+    },
+    {
+     "label": 2,
+     "count": 744,
+     "color": "#2ca02c"
+    },
+    {
+     "label": 3,
+     "count": 567,
+     "color": "#d62728"
+    }
+   ],
+   "n_anomaly": 434,
+   "review": false,
+   "images": {
+    "umap": "D62_cellbench_10x_5cl__umap.png",
+    "tsne": "D62_cellbench_10x_5cl__tsne.png"
+   }
+  },
+  {
+   "id": "D66_gtex_v8",
+   "dataset": "D66_gtex_v8",
+   "order": 31,
+   "split": "holdout",
+   "kind": "real",
+   "domain": "bulk RNA",
+   "stratum": "clusters + rare anomalies",
+   "n_full": 17382,
+   "n_plot": 10000,
+   "d": 50,
+   "classes": [
+    {
+     "label": 0,
+     "count": 461,
+     "color": "#f22424"
+    },
+    {
+     "label": 1,
+     "count": 434,
+     "color": "#6d94f2"
+    },
+    {
+     "label": 2,
+     "count": 403,
+     "color": "#639917"
+    },
+    {
+     "label": 3,
+     "count": 381,
+     "color": "#f224d9"
+    },
+    {
+     "label": 4,
+     "count": 381,
+     "color": "#6df2dc"
+    },
+    {
+     "label": 5,
+     "count": 375,
+     "color": "#995d17"
+    },
+    {
+     "label": 6,
+     "count": 356,
+     "color": "#5824f2"
+    },
+    {
+     "label": 7,
+     "count": 347,
+     "color": "#73f26d"
+    },
+    {
+     "label": 8,
+     "count": 332,
+     "color": "#991742"
+    },
+    {
+     "label": 9,
+     "count": 319,
+     "color": "#24a5f2"
+    },
+    {
+     "label": 10,
+     "count": 311,
+     "color": "#e7f26d"
+    },
+    {
+     "label": 11,
+     "count": 296,
+     "color": "#7e1799"
+    },
+    {
+     "label": 12,
+     "count": 290,
+     "color": "#24f28b"
+    },
+    {
+     "label": 13,
+     "count": 264,
+     "color": "#f2896d"
+    },
+    {
+     "label": 14,
+     "count": 248,
+     "color": "#172299"
+    },
+    {
+     "label": 15,
+     "count": 248,
+     "color": "#72f224"
+    },
+    {
+     "label": 16,
+     "count": 247,
+     "color": "#f26dc6"
+    },
+    {
+     "label": 17,
+     "count": 233,
+     "color": "#179499"
+    },
+    {
+     "label": 18,
+     "count": 216,
+     "color": "#f2be24"
+    },
+    {
+     "label": 19,
+     "count": 215,
+     "color": "#aa6df2"
+    },
+    {
+     "label": 20,
+     "count": 208,
+     "color": "#17992c"
+    },
+    {
+     "label": 21,
+     "count": 206,
+     "color": "#f2243f"
+    },
+    {
+     "label": 22,
+     "count": 189,
+     "color": "#6da5f2"
+    },
+    {
+     "label": 23,
+     "count": 163,
+     "color": "#739917"
+    },
+    {
+     "label": 24,
+     "count": 149,
+     "color": "#f224f2"
+    },
+    {
+     "label": 25,
+     "count": 147,
+     "color": "#6df2cb"
+    },
+    {
+     "label": 26,
+     "count": 142,
+     "color": "#994d17"
+    },
+    {
+     "label": 27,
+     "count": 142,
+     "color": "#3d24f2"
+    },
+    {
+     "label": 28,
+     "count": 141,
+     "color": "#84f26d"
+    },
+    {
+     "label": 29,
+     "count": 139,
+     "color": "#991753"
+    },
+    {
+     "label": 30,
+     "count": 139,
+     "color": "#24c0f2"
+    },
+    {
+     "label": 31,
+     "count": 138,
+     "color": "#f2ec6d"
+    },
+    {
+     "label": 32,
+     "count": 130,
+     "color": "#6d1799"
+    },
+    {
+     "label": 33,
+     "count": 124,
+     "color": "#24f271"
+    },
+    {
+     "label": 34,
+     "count": 120,
+     "color": "#f2786d"
+    },
+    {
+     "label": 35,
+     "count": 118,
+     "color": "#173399"
+    },
+    {
+     "label": 36,
+     "count": 116,
+     "color": "#8cf224"
+    },
+    {
+     "label": 37,
+     "count": 114,
+     "color": "#f26dd7"
+    },
+    {
+     "label": 38,
+     "count": 108,
+     "color": "#17998e"
+    },
+    {
+     "label": 39,
+     "count": 104,
+     "color": "#f2a424"
+    },
+    {
+     "label": 40,
+     "count": 101,
+     "color": "#996df2"
+    },
+    {
+     "label": 41,
+     "count": 100,
+     "color": "#17991c"
+    },
+    {
+     "label": 42,
+     "count": 93,
+     "color": "#f22459"
+    },
+    {
+     "label": 43,
+     "count": 92,
+     "color": "#6db6f2"
+    },
+    {
+     "label": 44,
+     "count": 90,
+     "color": "#849917"
+    },
+    {
+     "label": 45,
+     "count": 88,
+     "color": "#d724f2"
+    },
+    {
+     "label": 46,
+     "count": 82,
+     "color": "#6df2ba"
+    },
+    {
+     "label": 47,
+     "count": 80,
+     "color": "#993c17"
+    },
+    {
+     "label": 48,
+     "count": 49,
+     "color": "#2426f2"
+    },
+    {
+     "label": 49,
+     "count": 12,
+     "color": "#95f26d"
+    }
+   ],
+   "n_anomaly": 19,
+   "review": false,
+   "images": {
+    "umap": "D66_gtex_v8__umap.png",
+    "tsne": "D66_gtex_v8__tsne.png"
+   }
+  },
+  {
+   "id": "D67_allen_visp_alm",
+   "dataset": "D67_allen_visp_alm",
+   "order": 32,
+   "split": "holdout",
+   "kind": "real",
+   "domain": "scRNA",
+   "stratum": "clusters + rare anomalies",
+   "n_full": 22939,
+   "n_plot": 10000,
+   "d": 50,
+   "classes": [
+    {
+     "label": 0,
+     "count": 585,
+     "color": "#f22424"
+    },
+    {
+     "label": 1,
+     "count": 447,
+     "color": "#6d94f2"
+    },
+    {
+     "label": 2,
+     "count": 337,
+     "color": "#639917"
+    },
+    {
+     "label": 3,
+     "count": 325,
+     "color": "#f224d9"
+    },
+    {
+     "label": 4,
+     "count": 286,
+     "color": "#6df2dc"
+    },
+    {
+     "label": 5,
+     "count": 285,
+     "color": "#995d17"
+    },
+    {
+     "label": 6,
+     "count": 260,
+     "color": "#5824f2"
+    },
+    {
+     "label": 7,
+     "count": 241,
+     "color": "#73f26d"
+    },
+    {
+     "label": 8,
+     "count": 217,
+     "color": "#991742"
+    },
+    {
+     "label": 9,
+     "count": 214,
+     "color": "#24a5f2"
+    },
+    {
+     "label": 10,
+     "count": 209,
+     "color": "#e7f26d"
+    },
+    {
+     "label": 11,
+     "count": 170,
+     "color": "#7e1799"
+    },
+    {
+     "label": 12,
+     "count": 162,
+     "color": "#24f28b"
+    },
+    {
+     "label": 13,
+     "count": 149,
+     "color": "#f2896d"
+    },
+    {
+     "label": 14,
+     "count": 147,
+     "color": "#172299"
+    },
+    {
+     "label": 15,
+     "count": 145,
+     "color": "#72f224"
+    },
+    {
+     "label": 16,
+     "count": 137,
+     "color": "#f26dc6"
+    },
+    {
+     "label": 17,
+     "count": 120,
+     "color": "#179499"
+    },
+    {
+     "label": 18,
+     "count": 117,
+     "color": "#f2be24"
+    },
+    {
+     "label": 19,
+     "count": 114,
+     "color": "#aa6df2"
+    },
+    {
+     "label": 20,
+     "count": 114,
+     "color": "#17992c"
+    },
+    {
+     "label": 21,
+     "count": 97,
+     "color": "#f2243f"
+    },
+    {
+     "label": 22,
+     "count": 96,
+     "color": "#6da5f2"
+    },
+    {
+     "label": 23,
+     "count": 94,
+     "color": "#739917"
+    },
+    {
+     "label": 24,
+     "count": 94,
+     "color": "#f224f2"
+    },
+    {
+     "label": 25,
+     "count": 93,
+     "color": "#6df2cb"
+    },
+    {
+     "label": 26,
+     "count": 91,
+     "color": "#994d17"
+    },
+    {
+     "label": 27,
+     "count": 91,
+     "color": "#3d24f2"
+    },
+    {
+     "label": 28,
+     "count": 90,
+     "color": "#84f26d"
+    },
+    {
+     "label": 29,
+     "count": 90,
+     "color": "#991753"
+    },
+    {
+     "label": 30,
+     "count": 89,
+     "color": "#24c0f2"
+    },
+    {
+     "label": 31,
+     "count": 88,
+     "color": "#f2ec6d"
+    },
+    {
+     "label": 32,
+     "count": 87,
+     "color": "#6d1799"
+    },
+    {
+     "label": 33,
+     "count": 86,
+     "color": "#24f271"
+    },
+    {
+     "label": 34,
+     "count": 85,
+     "color": "#f2786d"
+    },
+    {
+     "label": 35,
+     "count": 84,
+     "color": "#173399"
+    },
+    {
+     "label": 36,
+     "count": 84,
+     "color": "#8cf224"
+    },
+    {
+     "label": 37,
+     "count": 84,
+     "color": "#f26dd7"
+    },
+    {
+     "label": 38,
+     "count": 83,
+     "color": "#17998e"
+    },
+    {
+     "label": 39,
+     "count": 82,
+     "color": "#f2a424"
+    },
+    {
+     "label": 40,
+     "count": 81,
+     "color": "#996df2"
+    },
+    {
+     "label": 41,
+     "count": 79,
+     "color": "#17991c"
+    },
+    {
+     "label": 42,
+     "count": 79,
+     "color": "#f22459"
+    },
+    {
+     "label": 43,
+     "count": 75,
+     "color": "#6db6f2"
+    },
+    {
+     "label": 44,
+     "count": 74,
+     "color": "#849917"
+    },
+    {
+     "label": 45,
+     "count": 73,
+     "color": "#d724f2"
+    },
+    {
+     "label": 46,
+     "count": 72,
+     "color": "#6df2ba"
+    },
+    {
+     "label": 47,
+     "count": 71,
+     "color": "#993c17"
+    },
+    {
+     "label": 48,
+     "count": 70,
+     "color": "#2426f2"
+    },
+    {
+     "label": 49,
+     "count": 64,
+     "color": "#95f26d"
+    },
+    {
+     "label": 50,
+     "count": 62,
+     "color": "#991764"
+    },
+    {
+     "label": 51,
+     "count": 60,
+     "color": "#24daf2"
+    },
+    {
+     "label": 52,
+     "count": 55,
+     "color": "#f2db6d"
+    },
+    {
+     "label": 53,
+     "count": 54,
+     "color": "#5d1799"
+    },
+    {
+     "label": 54,
+     "count": 53,
+     "color": "#24f256"
+    },
+    {
+     "label": 55,
+     "count": 53,
+     "color": "#f26d74"
+    },
+    {
+     "label": 56,
+     "count": 52,
+     "color": "#174399"
+    },
+    {
+     "label": 57,
+     "count": 50,
+     "color": "#a7f224"
+    },
+    {
+     "label": 58,
+     "count": 49,
+     "color": "#f26de8"
+    },
+    {
+     "label": 59,
+     "count": 49,
+     "color": "#17997d"
+    },
+    {
+     "label": 60,
+     "count": 49,
+     "color": "#f28a24"
+    },
+    {
+     "label": 61,
+     "count": 49,
+     "color": "#886df2"
+    },
+    {
+     "label": 62,
+     "count": 48,
+     "color": "#239917"
+    },
+    {
+     "label": 63,
+     "count": 47,
+     "color": "#f22473"
+    },
+    {
+     "label": 64,
+     "count": 47,
+     "color": "#6dc7f2"
+    },
+    {
+     "label": 65,
+     "count": 47,
+     "color": "#959917"
+    },
+    {
+     "label": 66,
+     "count": 46,
+     "color": "#bd24f2"
+    },
+    {
+     "label": 67,
+     "count": 46,
+     "color": "#6df2a9"
+    },
+    {
+     "label": 68,
+     "count": 46,
+     "color": "#992b17"
+    },
+    {
+     "label": 69,
+     "count": 46,
+     "color": "#2440f2"
+    },
+    {
+     "label": 70,
+     "count": 45,
+     "color": "#a6f26d"
+    },
+    {
+     "label": 71,
+     "count": 45,
+     "color": "#991774"
+    },
+    {
+     "label": 72,
+     "count": 45,
+     "color": "#24f2f0"
+    },
+    {
+     "label": 73,
+     "count": 44,
+     "color": "#f2ca6d"
+    },
+    {
+     "label": 74,
+     "count": 43,
+     "color": "#4c1799"
+    },
+    {
+     "label": 75,
+     "count": 42,
+     "color": "#24f23c"
+    },
+    {
+     "label": 76,
+     "count": 39,
+     "color": "#f26d85"
+    },
+    {
+     "label": 77,
+     "count": 38,
+     "color": "#175499"
+    },
+    {
+     "label": 78,
+     "count": 38,
+     "color": "#c1f224"
+    },
+    {
+     "label": 79,
+     "count": 38,
+     "color": "#eb6df2"
+    },
+    {
+     "label": 80,
+     "count": 36,
+     "color": "#17996c"
+    },
+    {
+     "label": 81,
+     "count": 36,
+     "color": "#f26f24"
+    },
+    {
+     "label": 82,
+     "count": 34,
+     "color": "#776df2"
+    },
+    {
+     "label": 83,
+     "count": 33,
+     "color": "#339917"
+    },
+    {
+     "label": 84,
+     "count": 33,
+     "color": "#f2248e"
+    },
+    {
+     "label": 85,
+     "count": 33,
+     "color": "#6dd8f2"
+    },
+    {
+     "label": 86,
+     "count": 33,
+     "color": "#998d17"
+    },
+    {
+     "label": 87,
+     "count": 32,
+     "color": "#a324f2"
+    },
+    {
+     "label": 88,
+     "count": 31,
+     "color": "#6df298"
+    },
+    {
+     "label": 89,
+     "count": 30,
+     "color": "#991b17"
+    },
+    {
+     "label": 90,
+     "count": 30,
+     "color": "#245af2"
+    },
+    {
+     "label": 91,
+     "count": 30,
+     "color": "#b7f26d"
+    },
+    {
+     "label": 92,
+     "count": 30,
+     "color": "#991785"
+    },
+    {
+     "label": 93,
+     "count": 30,
+     "color": "#24f2d6"
+    },
+    {
+     "label": 94,
+     "count": 29,
+     "color": "#f2b96d"
+    },
+    {
+     "label": 95,
+     "count": 28,
+     "color": "#3b1799"
+    },
+    {
+     "label": 96,
+     "count": 28,
+     "color": "#27f224"
+    },
+    {
+     "label": 97,
+     "count": 28,
+     "color": "#f26d96"
+    },
+    {
+     "label": 98,
+     "count": 28,
+     "color": "#176499"
+    },
+    {
+     "label": 99,
+     "count": 27,
+     "color": "#dbf224"
+    },
+    {
+     "label": 100,
+     "count": 26,
+     "color": "#da6df2"
+    },
+    {
+     "label": 101,
+     "count": 26,
+     "color": "#17995c"
+    },
+    {
+     "label": 102,
+     "count": 26,
+     "color": "#f25524"
+    },
+    {
+     "label": 103,
+     "count": 25,
+     "color": "#6d74f2"
+    },
+    {
+     "label": 104,
+     "count": 25,
+     "color": "#449917"
+    },
+    {
+     "label": 105,
+     "count": 25,
+     "color": "#f224a8"
+    },
+    {
+     "label": 106,
+     "count": 25,
+     "color": "#6de9f2"
+    },
+    {
+     "label": 107,
+     "count": 25,
+     "color": "#997c17"
+    },
+    {
+     "label": 108,
+     "count": 24,
+     "color": "#8824f2"
+    },
+    {
+     "label": 109,
+     "count": 24,
+     "color": "#6df287"
+    },
+    {
+     "label": 110,
+     "count": 23,
+     "color": "#991724"
+    },
+    {
+     "label": 111,
+     "count": 23,
+     "color": "#2475f2"
+    },
+    {
+     "label": 112,
+     "count": 23,
+     "color": "#c8f26d"
+    },
+    {
+     "label": 113,
+     "count": 21,
+     "color": "#991795"
+    },
+    {
+     "label": 114,
+     "count": 21,
+     "color": "#24f2bc"
+    },
+    {
+     "label": 115,
+     "count": 20,
+     "color": "#f2a86d"
+    },
+    {
+     "label": 116,
+     "count": 20,
+     "color": "#2b1799"
+    },
+    {
+     "label": 117,
+     "count": 20,
+     "color": "#41f224"
+    },
+    {
+     "label": 118,
+     "count": 19,
+     "color": "#f26da7"
+    },
+    {
+     "label": 119,
+     "count": 18,
+     "color": "#177599"
+    },
+    {
+     "label": 120,
+     "count": 18,
+     "color": "#f2ef24"
+    },
+    {
+     "label": 121,
+     "count": 18,
+     "color": "#c96df2"
+    },
+    {
+     "label": 122,
+     "count": 17,
+     "color": "#17994b"
+    },
+    {
+     "label": 123,
+     "count": 17,
+     "color": "#f23b24"
+    },
+    {
+     "label": 124,
+     "count": 17,
+     "color": "#6d85f2"
+    },
+    {
+     "label": 125,
+     "count": 16,
+     "color": "#559917"
+    },
+    {
+     "label": 126,
+     "count": 16,
+     "color": "#f224c2"
+    },
+    {
+     "label": 127,
+     "count": 16,
+     "color": "#6df2eb"
+    },
+    {
+     "label": 128,
+     "count": 15,
+     "color": "#996b17"
+    },
+    {
+     "label": 129,
+     "count": 14,
+     "color": "#6e24f2"
+    },
+    {
+     "label": 130,
+     "count": 14,
+     "color": "#6df276"
+    },
+    {
+     "label": 131,
+     "count": 14,
+     "color": "#991734"
+    },
+    {
+     "label": 132,
+     "count": 12,
+     "color": "#248ff2"
+    }
+   ],
+   "n_anomaly": 86,
+   "review": false,
+   "images": {
+    "umap": "D67_allen_visp_alm__umap.png",
+    "tsne": "D67_allen_visp_alm__tsne.png"
+   }
+  },
+  {
+   "id": "D68_tabula_muris_droplet",
+   "dataset": "D68_tabula_muris_droplet",
+   "order": 33,
+   "split": "holdout",
+   "kind": "real",
+   "domain": "scRNA",
+   "stratum": "clusters + rare anomalies",
+   "n_full": 54837,
+   "n_plot": 10000,
+   "d": 50,
+   "classes": [
+    {
+     "label": 0,
+     "count": 2047,
+     "color": "#f22424"
+    },
+    {
+     "label": 1,
+     "count": 1556,
+     "color": "#6d94f2"
+    },
+    {
+     "label": 2,
+     "count": 1110,
+     "color": "#639917"
+    },
+    {
+     "label": 3,
+     "count": 926,
+     "color": "#f224d9"
+    },
+    {
+     "label": 4,
+     "count": 604,
+     "color": "#6df2dc"
+    },
+    {
+     "label": 5,
+     "count": 440,
+     "color": "#995d17"
+    },
+    {
+     "label": 6,
+     "count": 350,
+     "color": "#5824f2"
+    },
+    {
+     "label": 7,
+     "count": 319,
+     "color": "#73f26d"
+    },
+    {
+     "label": 8,
+     "count": 252,
+     "color": "#991742"
+    },
+    {
+     "label": 9,
+     "count": 217,
+     "color": "#24a5f2"
+    },
+    {
+     "label": 10,
+     "count": 212,
+     "color": "#e7f26d"
+    },
+    {
+     "label": 11,
+     "count": 203,
+     "color": "#7e1799"
+    },
+    {
+     "label": 12,
+     "count": 184,
+     "color": "#24f28b"
+    },
+    {
+     "label": 13,
+     "count": 169,
+     "color": "#f2896d"
+    },
+    {
+     "label": 14,
+     "count": 152,
+     "color": "#172299"
+    },
+    {
+     "label": 15,
+     "count": 152,
+     "color": "#72f224"
+    },
+    {
+     "label": 16,
+     "count": 141,
+     "color": "#f26dc6"
+    },
+    {
+     "label": 17,
+     "count": 122,
+     "color": "#179499"
+    },
+    {
+     "label": 18,
+     "count": 100,
+     "color": "#f2be24"
+    },
+    {
+     "label": 19,
+     "count": 79,
+     "color": "#aa6df2"
+    },
+    {
+     "label": 20,
+     "count": 73,
+     "color": "#17992c"
+    },
+    {
+     "label": 21,
+     "count": 72,
+     "color": "#f2243f"
+    },
+    {
+     "label": 22,
+     "count": 70,
+     "color": "#6da5f2"
+    },
+    {
+     "label": 23,
+     "count": 68,
+     "color": "#739917"
+    },
+    {
+     "label": 24,
+     "count": 64,
+     "color": "#f224f2"
+    },
+    {
+     "label": 25,
+     "count": 64,
+     "color": "#6df2cb"
+    },
+    {
+     "label": 26,
+     "count": 62,
+     "color": "#994d17"
+    }
+   ],
+   "n_anomaly": 192,
+   "review": false,
+   "images": {
+    "umap": "D68_tabula_muris_droplet__umap.png",
+    "tsne": "D68_tabula_muris_droplet__tsne.png"
+   }
+  },
+  {
+   "id": "D69_tabula_sapiens_v2",
+   "dataset": "D69_tabula_sapiens_v2",
+   "order": 34,
+   "split": "holdout",
+   "kind": "real",
+   "domain": "scRNA",
+   "stratum": "clusters + rare anomalies",
+   "n_full": 1033200,
+   "n_plot": 10000,
+   "d": 50,
+   "classes": [
+    {
+     "label": 0,
+     "count": 1084,
+     "color": "#f22424"
+    },
+    {
+     "label": 1,
+     "count": 922,
+     "color": "#6d94f2"
+    },
+    {
+     "label": 2,
+     "count": 771,
+     "color": "#639917"
+    },
+    {
+     "label": 3,
+     "count": 710,
+     "color": "#f224d9"
+    },
+    {
+     "label": 4,
+     "count": 663,
+     "color": "#6df2dc"
+    },
+    {
+     "label": 5,
+     "count": 614,
+     "color": "#995d17"
+    },
+    {
+     "label": 6,
+     "count": 308,
+     "color": "#5824f2"
+    },
+    {
+     "label": 7,
+     "count": 308,
+     "color": "#73f26d"
+    },
+    {
+     "label": 8,
+     "count": 268,
+     "color": "#991742"
+    },
+    {
+     "label": 9,
+     "count": 252,
+     "color": "#24a5f2"
+    },
+    {
+     "label": 10,
+     "count": 241,
+     "color": "#e7f26d"
+    },
+    {
+     "label": 11,
+     "count": 223,
+     "color": "#7e1799"
+    },
+    {
+     "label": 12,
+     "count": 208,
+     "color": "#24f28b"
+    },
+    {
+     "label": 13,
+     "count": 175,
+     "color": "#f2896d"
+    },
+    {
+     "label": 14,
+     "count": 164,
+     "color": "#172299"
+    },
+    {
+     "label": 15,
+     "count": 149,
+     "color": "#72f224"
+    },
+    {
+     "label": 16,
+     "count": 146,
+     "color": "#f26dc6"
+    },
+    {
+     "label": 17,
+     "count": 137,
+     "color": "#179499"
+    },
+    {
+     "label": 18,
+     "count": 131,
+     "color": "#f2be24"
+    },
+    {
+     "label": 19,
+     "count": 116,
+     "color": "#aa6df2"
+    },
+    {
+     "label": 20,
+     "count": 111,
+     "color": "#17992c"
+    }
+   ],
+   "n_anomaly": 2299,
+   "review": false,
+   "images": {
+    "umap": "D69_tabula_sapiens_v2__umap.png",
+    "tsne": "D69_tabula_sapiens_v2__tsne.png"
+   }
+  },
+  {
+   "id": "D70_nyc_taxi_2026_01",
+   "dataset": "D70_nyc_taxi_2026_01",
+   "order": 35,
+   "split": "holdout",
+   "kind": "real",
+   "domain": "geospatial",
+   "stratum": "clusters + rare anomalies",
+   "n_full": 3479751,
+   "n_plot": 10000,
+   "d": 16,
+   "classes": [
+    {
+     "label": 0,
+     "count": 8529,
+     "color": "#1f77b4"
+    },
+    {
+     "label": 1,
+     "count": 904,
+     "color": "#ff7f0e"
+    },
+    {
+     "label": 2,
+     "count": 412,
+     "color": "#2ca02c"
+    },
+    {
+     "label": 3,
+     "count": 101,
+     "color": "#d62728"
+    },
+    {
+     "label": 4,
+     "count": 2,
+     "color": "#9467bd"
+    },
+    {
+     "label": 5,
+     "count": 1,
+     "color": "#8c564b"
+    }
+   ],
+   "n_anomaly": 51,
+   "review": true,
+   "images": {
+    "umap": "D70_nyc_taxi_2026_01__umap.png",
+    "tsne": "D70_nyc_taxi_2026_01__tsne.png"
+   }
+  },
+  {
+   "id": "D73_nyc_parking_violations",
+   "dataset": "D73_nyc_parking_violations",
+   "order": 36,
+   "split": "holdout",
+   "kind": "real",
+   "domain": "geospatial",
+   "stratum": "clusters + rare anomalies",
+   "n_full": 142848602,
+   "n_plot": 10000,
+   "d": 11,
+   "classes": [
+    {
+     "label": 0,
+     "count": 2686,
+     "color": "#f22424"
+    },
+    {
+     "label": 1,
+     "count": 1181,
+     "color": "#6d94f2"
+    },
+    {
+     "label": 2,
+     "count": 801,
+     "color": "#639917"
+    },
+    {
+     "label": 3,
+     "count": 637,
+     "color": "#f224d9"
+    },
+    {
+     "label": 4,
+     "count": 472,
+     "color": "#6df2dc"
+    },
+    {
+     "label": 5,
+     "count": 451,
+     "color": "#995d17"
+    },
+    {
+     "label": 6,
+     "count": 427,
+     "color": "#5824f2"
+    },
+    {
+     "label": 7,
+     "count": 398,
+     "color": "#73f26d"
+    },
+    {
+     "label": 8,
+     "count": 339,
+     "color": "#991742"
+    },
+    {
+     "label": 9,
+     "count": 275,
+     "color": "#24a5f2"
+    },
+    {
+     "label": 10,
+     "count": 253,
+     "color": "#e7f26d"
+    },
+    {
+     "label": 11,
+     "count": 239,
+     "color": "#7e1799"
+    },
+    {
+     "label": 12,
+     "count": 186,
+     "color": "#24f28b"
+    },
+    {
+     "label": 13,
+     "count": 168,
+     "color": "#f2896d"
+    },
+    {
+     "label": 14,
+     "count": 157,
+     "color": "#172299"
+    },
+    {
+     "label": 15,
+     "count": 151,
+     "color": "#72f224"
+    },
+    {
+     "label": 16,
+     "count": 137,
+     "color": "#f26dc6"
+    },
+    {
+     "label": 17,
+     "count": 81,
+     "color": "#179499"
+    },
+    {
+     "label": 18,
+     "count": 72,
+     "color": "#f2be24"
+    },
+    {
+     "label": 19,
+     "count": 67,
+     "color": "#aa6df2"
+    },
+    {
+     "label": 20,
+     "count": 66,
+     "color": "#17992c"
+    },
+    {
+     "label": 21,
+     "count": 62,
+     "color": "#f2243f"
+    },
+    {
+     "label": 22,
+     "count": 60,
+     "color": "#6da5f2"
+    },
+    {
+     "label": 23,
+     "count": 58,
+     "color": "#739917"
+    },
+    {
+     "label": 24,
+     "count": 51,
+     "color": "#f224f2"
+    },
+    {
+     "label": 25,
+     "count": 47,
+     "color": "#6df2cb"
+    },
+    {
+     "label": 26,
+     "count": 41,
+     "color": "#994d17"
+    },
+    {
+     "label": 27,
+     "count": 35,
+     "color": "#3d24f2"
+    },
+    {
+     "label": 28,
+     "count": 34,
+     "color": "#84f26d"
+    },
+    {
+     "label": 29,
+     "count": 33,
+     "color": "#991753"
+    },
+    {
+     "label": 30,
+     "count": 32,
+     "color": "#24c0f2"
+    },
+    {
+     "label": 31,
+     "count": 29,
+     "color": "#f2ec6d"
+    },
+    {
+     "label": 32,
+     "count": 27,
+     "color": "#6d1799"
+    },
+    {
+     "label": 33,
+     "count": 25,
+     "color": "#24f271"
+    },
+    {
+     "label": 34,
+     "count": 21,
+     "color": "#f2786d"
+    },
+    {
+     "label": 35,
+     "count": 19,
+     "color": "#173399"
+    },
+    {
+     "label": 36,
+     "count": 18,
+     "color": "#8cf224"
+    },
+    {
+     "label": 37,
+     "count": 16,
+     "color": "#f26dd7"
+    },
+    {
+     "label": 38,
+     "count": 13,
+     "color": "#17998e"
+    }
+   ],
+   "n_anomaly": 135,
+   "review": false,
+   "images": {
+    "umap": "D73_nyc_parking_violations__umap.png",
+    "tsne": "D73_nyc_parking_violations__tsne.png"
+   }
+  },
+  {
+   "id": "D86_kepler_koi",
+   "dataset": "D86_kepler_koi",
+   "order": 37,
+   "split": "holdout",
+   "kind": "real",
+   "domain": "astronomy",
+   "stratum": "non-rare anomaly class (>=25%)",
+   "n_full": 9564,
+   "n_plot": 9564,
+   "d": 34,
+   "classes": [
+    {
+     "label": 0,
+     "count": 2748,
+     "color": "#1f77b4"
+    },
+    {
+     "label": 1,
+     "count": 1977,
+     "color": "#ff7f0e"
+    }
+   ],
+   "n_anomaly": 4839,
+   "review": true,
+   "images": {
+    "umap": "D86_kepler_koi__umap.png",
+    "tsne": "D86_kepler_koi__tsne.png"
+   }
+  },
+  {
+   "id": "D88_wisdm_v11_actitracker",
+   "dataset": "D88_wisdm_v11_actitracker",
+   "order": 38,
+   "split": "holdout",
+   "kind": "real",
+   "domain": "wearable HAR",
+   "stratum": "clustering only",
+   "n_full": 5348,
+   "n_plot": 5348,
+   "d": 20,
+   "classes": [
+    {
+     "label": 0,
+     "count": 2073,
+     "color": "#1f77b4"
+    },
+    {
+     "label": 1,
+     "count": 1667,
+     "color": "#ff7f0e"
+    },
+    {
+     "label": 2,
+     "count": 603,
+     "color": "#2ca02c"
+    },
+    {
+     "label": 3,
+     "count": 486,
+     "color": "#d62728"
+    },
+    {
+     "label": 4,
+     "count": 288,
+     "color": "#9467bd"
+    },
+    {
+     "label": 5,
+     "count": 231,
+     "color": "#8c564b"
+    }
+   ],
+   "n_anomaly": 0,
+   "review": true,
+   "images": {
+    "umap": "D88_wisdm_v11_actitracker__umap.png",
+    "tsne": "D88_wisdm_v11_actitracker__tsne.png"
+   }
+  },
+  {
+   "id": "D90_cytof_levine32",
+   "dataset": "D90_cytof_levine32",
+   "order": 39,
+   "split": "holdout",
+   "kind": "real",
+   "domain": "CyTOF",
+   "stratum": "clusters + rare anomalies",
+   "n_full": 50000,
+   "n_plot": 10000,
+   "d": 32,
+   "classes": [
+    {
+     "label": 0,
+     "count": 2530,
+     "color": "#1f77b4"
+    },
+    {
+     "label": 1,
+     "count": 2024,
+     "color": "#ff7f0e"
+    },
+    {
+     "label": 2,
+     "count": 1929,
+     "color": "#2ca02c"
+    },
+    {
+     "label": 3,
+     "count": 1585,
+     "color": "#d62728"
+    },
+    {
+     "label": 4,
+     "count": 589,
+     "color": "#9467bd"
+    },
+    {
+     "label": 5,
+     "count": 375,
+     "color": "#8c564b"
+    },
+    {
+     "label": 6,
+     "count": 317,
+     "color": "#e377c2"
+    },
+    {
+     "label": 7,
+     "count": 217,
+     "color": "#7f7f7f"
+    }
+   ],
+   "n_anomaly": 434,
+   "review": false,
+   "images": {
+    "umap": "D90_cytof_levine32__umap.png",
+    "tsne": "D90_cytof_levine32__tsne.png"
+   }
+  },
+  {
+   "id": "D91_cytof_samusik_all",
+   "dataset": "D91_cytof_samusik_all",
+   "order": 40,
+   "split": "holdout",
+   "kind": "real",
+   "domain": "CyTOF",
+   "stratum": "clusters + rare anomalies",
+   "n_full": 50000,
+   "n_plot": 10000,
+   "d": 39,
+   "classes": [
+    {
+     "label": 0,
+     "count": 2223,
+     "color": "#1f77b4"
+    },
+    {
+     "label": 1,
+     "count": 1930,
+     "color": "#ff7f0e"
+    },
+    {
+     "label": 2,
+     "count": 1601,
+     "color": "#2ca02c"
+    },
+    {
+     "label": 3,
+     "count": 1040,
+     "color": "#d62728"
+    },
+    {
+     "label": 4,
+     "count": 966,
+     "color": "#9467bd"
+    },
+    {
+     "label": 5,
+     "count": 514,
+     "color": "#8c564b"
+    },
+    {
+     "label": 6,
+     "count": 411,
+     "color": "#e377c2"
+    },
+    {
+     "label": 7,
+     "count": 243,
+     "color": "#7f7f7f"
+    }
+   ],
+   "n_anomaly": 1072,
+   "review": false,
+   "images": {
+    "umap": "D91_cytof_samusik_all__umap.png",
+    "tsne": "D91_cytof_samusik_all__tsne.png"
+   }
+  },
+  {
+   "id": "D95_hsi_salinas",
+   "dataset": "D95_hsi_salinas",
+   "order": 41,
+   "split": "holdout",
+   "kind": "real",
+   "domain": "hyperspectral",
+   "stratum": "clusters + rare anomalies",
+   "n_full": 50000,
+   "n_plot": 10000,
+   "d": 204,
+   "classes": [
+    {
+     "label": 0,
+     "count": 2081,
+     "color": "#1f77b4"
+    },
+    {
+     "label": 1,
+     "count": 1342,
+     "color": "#ff7f0e"
+    },
+    {
+     "label": 2,
+     "count": 1146,
+     "color": "#2ca02c"
+    },
+    {
+     "label": 3,
+     "count": 731,
+     "color": "#d62728"
+    },
+    {
+     "label": 4,
+     "count": 689,
+     "color": "#9467bd"
+    },
+    {
+     "label": 5,
+     "count": 661,
+     "color": "#8c564b"
+    },
+    {
+     "label": 6,
+     "count": 606,
+     "color": "#e377c2"
+    },
+    {
+     "label": 7,
+     "count": 495,
+     "color": "#7f7f7f"
+    },
+    {
+     "label": 8,
+     "count": 372,
+     "color": "#bcbd22"
+    },
+    {
+     "label": 9,
+     "count": 365,
+     "color": "#17becf"
+    },
+    {
+     "label": 10,
+     "count": 356,
+     "color": "#aec7e8"
+    },
+    {
+     "label": 11,
+     "count": 334,
+     "color": "#ffbb78"
+    },
+    {
+     "label": 12,
+     "count": 258,
+     "color": "#98df8a"
+    }
+   ],
+   "n_anomaly": 564,
+   "review": false,
+   "images": {
+    "umap": "D95_hsi_salinas__umap.png",
+    "tsne": "D95_hsi_salinas__tsne.png"
+   }
+  },
+  {
+   "id": "D96_hsi_pavia_university",
+   "dataset": "D96_hsi_pavia_university",
+   "order": 42,
+   "split": "holdout",
+   "kind": "real",
+   "domain": "hyperspectral",
+   "stratum": "clusters + rare anomalies",
+   "n_full": 39892,
+   "n_plot": 10000,
+   "d": 103,
+   "classes": [
+    {
+     "label": 0,
+     "count": 4672,
+     "color": "#1f77b4"
+    },
+    {
+     "label": 1,
+     "count": 1662,
+     "color": "#ff7f0e"
+    },
+    {
+     "label": 2,
+     "count": 1260,
+     "color": "#2ca02c"
+    },
+    {
+     "label": 3,
+     "count": 768,
+     "color": "#d62728"
+    },
+    {
+     "label": 4,
+     "count": 527,
+     "color": "#9467bd"
+    },
+    {
+     "label": 5,
+     "count": 338,
+     "color": "#8c564b"
+    },
+    {
+     "label": 6,
+     "count": 334,
+     "color": "#e377c2"
+    },
+    {
+     "label": 7,
+     "count": 238,
+     "color": "#7f7f7f"
+    }
+   ],
+   "n_anomaly": 201,
+   "review": false,
+   "images": {
+    "umap": "D96_hsi_pavia_university__umap.png",
+    "tsne": "D96_hsi_pavia_university__tsne.png"
+   }
+  },
+  {
+   "id": "D102_tep_rieth",
+   "dataset": "D102_tep_rieth",
+   "order": 43,
+   "split": "holdout",
+   "kind": "real",
+   "domain": "process control",
+   "stratum": "anomaly vs normal (k=1)",
+   "n_full": 50000,
+   "n_plot": 10000,
+   "d": 52,
+   "classes": [
+    {
+     "label": 0,
+     "count": 9796,
+     "color": "#1f77b4"
+    }
+   ],
+   "n_anomaly": 204,
+   "review": false,
+   "images": {
+    "umap": "D102_tep_rieth__umap.png",
+    "tsne": "D102_tep_rieth__tsne.png"
+   }
+  },
+  {
+   "id": "D103_aps_scania",
+   "dataset": "D103_aps_scania",
+   "order": 44,
+   "split": "holdout",
+   "kind": "real",
+   "domain": "truck sensor failures",
+   "stratum": "anomaly vs normal (k=1)",
+   "n_full": 50000,
+   "n_plot": 10000,
+   "d": 161,
+   "classes": [
+    {
+     "label": 0,
+     "count": 9818,
+     "color": "#1f77b4"
+    }
+   ],
+   "n_anomaly": 182,
+   "review": true,
+   "images": {
+    "umap": "D103_aps_scania__umap.png",
+    "tsne": "D103_aps_scania__tsne.png"
+   }
+  },
+  {
+   "id": "D107_oakland3d",
+   "dataset": "D107_oakland3d",
+   "order": 45,
+   "split": "holdout",
+   "kind": "real",
+   "domain": "LiDAR point cloud",
+   "stratum": "clusters + rare anomalies",
+   "n_full": 50000,
+   "n_plot": 10000,
+   "d": 3,
+   "classes": [
+    {
+     "label": 0,
+     "count": 6433,
+     "color": "#1f77b4"
+    },
+    {
+     "label": 1,
+     "count": 1996,
+     "color": "#ff7f0e"
+    },
+    {
+     "label": 2,
+     "count": 1379,
+     "color": "#2ca02c"
+    }
+   ],
+   "n_anomaly": 192,
+   "review": false,
+   "images": {
+    "umap": "D107_oakland3d__umap.png",
+    "tsne": "D107_oakland3d__tsne.png"
+   }
+  },
+  {
+   "id": "D108_cicids2017",
+   "dataset": "D108_cicids2017",
+   "order": 46,
+   "split": "holdout",
+   "kind": "real",
+   "domain": "network intrusion",
+   "stratum": "clusters + rare anomalies",
+   "n_full": 50000,
+   "n_plot": 10000,
+   "d": 70,
+   "classes": [
+    {
+     "label": 0,
+     "count": 8027,
+     "color": "#1f77b4"
+    },
+    {
+     "label": 1,
+     "count": 814,
+     "color": "#ff7f0e"
+    },
+    {
+     "label": 2,
+     "count": 562,
+     "color": "#2ca02c"
+    },
+    {
+     "label": 3,
+     "count": 454,
+     "color": "#d62728"
+    }
+   ],
+   "n_anomaly": 143,
+   "review": true,
+   "images": {
+    "umap": "D108_cicids2017__umap.png",
+    "tsne": "D108_cicids2017__tsne.png"
+   }
+  },
+  {
+   "id": "D99_medmnist_blood",
+   "dataset": "D99_medmnist_blood",
+   "order": 47,
+   "split": "holdout",
+   "kind": "real",
+   "domain": "microscopy images",
+   "stratum": "clusters + rare anomalies",
+   "n_full": 14044,
+   "n_plot": 10000,
+   "d": 2352,
+   "classes": [
+    {
+     "label": 0,
+     "count": 2219,
+     "color": "#1f77b4"
+    },
+    {
+     "label": 1,
+     "count": 2061,
+     "color": "#ff7f0e"
+    },
+    {
+     "label": 2,
+     "count": 1672,
+     "color": "#2ca02c"
+    },
+    {
+     "label": 3,
+     "count": 1105,
+     "color": "#d62728"
+    },
+    {
+     "label": 4,
+     "count": 1011,
+     "color": "#9467bd"
+    },
+    {
+     "label": 5,
+     "count": 867,
+     "color": "#8c564b"
+    },
+    {
+     "label": 6,
+     "count": 865,
+     "color": "#e377c2"
+    }
+   ],
+   "n_anomaly": 200,
+   "review": true,
+   "images": {
+    "umap": "D99_medmnist_blood__umap.png",
+    "tsne": "D99_medmnist_blood__tsne.png"
+   }
+  },
+  {
+   "id": "holdout__additional_anomaly__adbench_pageblocks",
+   "dataset": "holdout/additional_anomaly/adbench_pageblocks.npz",
+   "order": 48,
+   "split": "holdout",
+   "kind": "real",
+   "domain": "document layout",
+   "stratum": "anomaly vs normal (k=1)",
+   "n_full": 5393,
+   "n_plot": 5393,
+   "d": 10,
+   "classes": [
+    {
+     "label": 0,
+     "count": 4883,
+     "color": "#1f77b4"
+    }
+   ],
+   "n_anomaly": 510,
+   "review": false,
+   "images": {
+    "umap": "holdout__additional_anomaly__adbench_pageblocks__umap.png",
+    "tsne": "holdout__additional_anomaly__adbench_pageblocks__tsne.png"
+   }
+  },
+  {
+   "id": "holdout__additional_anomaly__adbench_stamps",
+   "dataset": "holdout/additional_anomaly/adbench_stamps.npz",
+   "order": 49,
+   "split": "holdout",
+   "kind": "real",
+   "domain": "forensics tabular",
+   "stratum": "anomaly vs normal (k=1)",
+   "n_full": 340,
+   "n_plot": 340,
+   "d": 9,
+   "classes": [
+    {
+     "label": 0,
+     "count": 309,
+     "color": "#1f77b4"
+    }
+   ],
+   "n_anomaly": 31,
+   "review": false,
+   "images": {
+    "umap": "holdout__additional_anomaly__adbench_stamps__umap.png",
+    "tsne": "holdout__additional_anomaly__adbench_stamps__tsne.png"
+   }
+  },
+  {
+   "id": "holdout__extra__adbench_mvtec_wood",
+   "dataset": "holdout/extra/adbench_mvtec_wood.npz",
+   "order": 50,
+   "split": "holdout",
+   "kind": "real",
+   "domain": "image embedding (industrial)",
+   "stratum": "anomaly vs normal (k=1)",
+   "n_full": 326,
+   "n_plot": 326,
+   "d": 512,
+   "classes": [
+    {
+     "label": 0,
+     "count": 266,
+     "color": "#1f77b4"
+    }
+   ],
+   "n_anomaly": 60,
+   "review": false,
+   "images": {
+    "umap": "holdout__extra__adbench_mvtec_wood__umap.png",
+    "tsne": "holdout__extra__adbench_mvtec_wood__tsne.png"
+   }
+  },
+  {
+   "id": "holdout__extra__adbench_skin",
+   "dataset": "holdout/extra/adbench_skin.npz",
+   "order": 51,
+   "split": "holdout",
+   "kind": "real",
+   "domain": "pixel colour",
+   "stratum": "anomaly vs normal (k=1)",
+   "n_full": 20000,
+   "n_plot": 10000,
+   "d": 3,
+   "classes": [
+    {
+     "label": 0,
+     "count": 7924,
+     "color": "#1f77b4"
+    }
+   ],
+   "n_anomaly": 2076,
+   "review": true,
+   "images": {
+    "umap": "holdout__extra__adbench_skin__umap.png",
+    "tsne": "holdout__extra__adbench_skin__tsne.png"
+   }
+  },
+  {
+   "id": "holdout__odds_shuttle",
+   "dataset": "holdout/odds_shuttle.npz",
+   "order": 52,
+   "split": "holdout",
+   "kind": "real",
+   "domain": "aerospace sensors",
+   "stratum": "anomaly vs normal (k=1)",
+   "n_full": 49097,
+   "n_plot": 10000,
+   "d": 9,
+   "classes": [
+    {
+     "label": 0,
+     "count": 9284,
+     "color": "#1f77b4"
+    }
+   ],
+   "n_anomaly": 716,
+   "review": true,
+   "images": {
+    "umap": "holdout__odds_shuttle__umap.png",
+    "tsne": "holdout__odds_shuttle__tsne.png"
+   }
+  },
+  {
+   "id": "holdout__real_world__htru2",
+   "dataset": "holdout/real_world/htru2.npz",
+   "order": 53,
+   "split": "holdout",
+   "kind": "real",
+   "domain": "radio astronomy",
+   "stratum": "anomaly vs normal (k=1)",
+   "n_full": 17898,
+   "n_plot": 10000,
+   "d": 8,
+   "classes": [
+    {
+     "label": 0,
+     "count": 9084,
+     "color": "#1f77b4"
+    }
+   ],
+   "n_anomaly": 916,
+   "review": false,
+   "images": {
+    "umap": "holdout__real_world__htru2__umap.png",
+    "tsne": "holdout__real_world__htru2__tsne.png"
+   }
+  },
+  {
+   "id": "holdout__extra__isolet",
+   "dataset": "holdout/extra/isolet.npz",
+   "order": 54,
+   "split": "holdout",
+   "kind": "real",
+   "domain": "speech features",
+   "stratum": "clusters + rare anomalies",
+   "n_full": 7650,
+   "n_plot": 7650,
+   "d": 617,
+   "classes": [
+    {
+     "label": 0,
+     "count": 300,
+     "color": "#f22424"
+    },
+    {
+     "label": 1,
+     "count": 300,
+     "color": "#6d94f2"
+    },
+    {
+     "label": 2,
+     "count": 300,
+     "color": "#639917"
+    },
+    {
+     "label": 3,
+     "count": 300,
+     "color": "#f224d9"
+    },
+    {
+     "label": 4,
+     "count": 300,
+     "color": "#6df2dc"
+    },
+    {
+     "label": 5,
+     "count": 300,
+     "color": "#995d17"
+    },
+    {
+     "label": 6,
+     "count": 300,
+     "color": "#5824f2"
+    },
+    {
+     "label": 7,
+     "count": 300,
+     "color": "#73f26d"
+    },
+    {
+     "label": 8,
+     "count": 300,
+     "color": "#991742"
+    },
+    {
+     "label": 9,
+     "count": 300,
+     "color": "#24a5f2"
+    },
+    {
+     "label": 10,
+     "count": 300,
+     "color": "#e7f26d"
+    },
+    {
+     "label": 11,
+     "count": 300,
+     "color": "#7e1799"
+    },
+    {
+     "label": 12,
+     "count": 300,
+     "color": "#24f28b"
+    },
+    {
+     "label": 13,
+     "count": 300,
+     "color": "#f2896d"
+    },
+    {
+     "label": 14,
+     "count": 300,
+     "color": "#172299"
+    },
+    {
+     "label": 15,
+     "count": 300,
+     "color": "#72f224"
+    },
+    {
+     "label": 16,
+     "count": 300,
+     "color": "#f26dc6"
+    },
+    {
+     "label": 17,
+     "count": 300,
+     "color": "#179499"
+    },
+    {
+     "label": 18,
+     "count": 300,
+     "color": "#f2be24"
+    },
+    {
+     "label": 19,
+     "count": 300,
+     "color": "#aa6df2"
+    },
+    {
+     "label": 20,
+     "count": 300,
+     "color": "#17992c"
+    },
+    {
+     "label": 21,
+     "count": 300,
+     "color": "#f2243f"
+    },
+    {
+     "label": 22,
+     "count": 300,
+     "color": "#6da5f2"
+    },
+    {
+     "label": 23,
+     "count": 299,
+     "color": "#739917"
+    },
+    {
+     "label": 24,
+     "count": 298,
+     "color": "#f224f2"
+    }
+   ],
+   "n_anomaly": 153,
+   "review": false,
+   "images": {
+    "umap": "holdout__extra__isolet__umap.png",
+    "tsne": "holdout__extra__isolet__tsne.png"
+   }
+  },
+  {
+   "id": "holdout__real_world__mice_protein",
+   "dataset": "holdout/real_world/mice_protein.npz",
+   "order": 55,
+   "split": "holdout",
+   "kind": "real",
+   "domain": "proteomics",
+   "stratum": "clusters + rare anomalies",
+   "n_full": 995,
+   "n_plot": 995,
+   "d": 77,
+   "classes": [
+    {
+     "label": 0,
+     "count": 150,
+     "color": "#1f77b4"
+    },
+    {
+     "label": 1,
+     "count": 150,
+     "color": "#ff7f0e"
+    },
+    {
+     "label": 2,
+     "count": 135,
+     "color": "#2ca02c"
+    },
+    {
+     "label": 3,
+     "count": 135,
+     "color": "#d62728"
+    },
+    {
+     "label": 4,
+     "count": 135,
+     "color": "#9467bd"
+    },
+    {
+     "label": 5,
+     "count": 135,
+     "color": "#8c564b"
+    },
+    {
+     "label": 6,
+     "count": 105,
+     "color": "#e377c2"
+    }
+   ],
+   "n_anomaly": 50,
+   "review": false,
+   "images": {
+    "umap": "holdout__real_world__mice_protein__umap.png",
+    "tsne": "holdout__real_world__mice_protein__tsne.png"
+   }
+  },
+  {
+   "id": "holdout__real_world__sdss_colors",
+   "dataset": "holdout/real_world/sdss_colors.npz",
+   "order": 56,
+   "split": "holdout",
+   "kind": "real",
+   "domain": "astronomy photometry",
+   "stratum": "clusters + rare anomalies",
+   "n_full": 12632,
+   "n_plot": 10000,
+   "d": 5,
+   "classes": [
+    {
+     "label": 0,
+     "count": 4750,
+     "color": "#1f77b4"
+    },
+    {
+     "label": 1,
+     "count": 4750,
+     "color": "#ff7f0e"
+    }
+   ],
+   "n_anomaly": 500,
+   "review": false,
+   "images": {
+    "umap": "holdout__real_world__sdss_colors__umap.png",
+    "tsne": "holdout__real_world__sdss_colors__tsne.png"
+   }
+  },
+  {
+   "id": "holdout__extra__uci_har",
+   "dataset": "holdout/extra/uci_har.npz",
+   "order": 57,
+   "split": "holdout",
+   "kind": "real",
+   "domain": "smartphone HAR",
+   "stratum": "clusters + rare anomalies",
+   "n_full": 9026,
+   "n_plot": 9026,
+   "d": 561,
+   "classes": [
+    {
+     "label": 0,
+     "count": 1944,
+     "color": "#1f77b4"
+    },
+    {
+     "label": 1,
+     "count": 1906,
+     "color": "#ff7f0e"
+    },
+    {
+     "label": 2,
+     "count": 1777,
+     "color": "#2ca02c"
+    },
+    {
+     "label": 3,
+     "count": 1722,
+     "color": "#d62728"
+    },
+    {
+     "label": 4,
+     "count": 1406,
+     "color": "#9467bd"
+    }
+   ],
+   "n_anomaly": 271,
+   "review": false,
+   "images": {
+    "umap": "holdout__extra__uci_har__umap.png",
+    "tsne": "holdout__extra__uci_har__tsne.png"
+   }
+  },
+  {
+   "id": "holdout__extra__sipu_unbalance_noise",
+   "dataset": "holdout/extra/sipu_unbalance_noise.npz",
+   "order": 58,
+   "split": "holdout",
+   "kind": "synthetic",
+   "domain": "2D unbalanced + noise",
+   "stratum": "clusters + rare anomalies",
+   "n_full": 6701,
+   "n_plot": 6701,
+   "d": 2,
+   "classes": [
+    {
+     "label": 0,
+     "count": 2000,
+     "color": "#1f77b4"
+    },
+    {
+     "label": 1,
+     "count": 2000,
+     "color": "#ff7f0e"
+    },
+    {
+     "label": 2,
+     "count": 2000,
+     "color": "#2ca02c"
+    },
+    {
+     "label": 3,
+     "count": 100,
+     "color": "#d62728"
+    },
+    {
+     "label": 4,
+     "count": 100,
+     "color": "#9467bd"
+    },
+    {
+     "label": 5,
+     "count": 100,
+     "color": "#8c564b"
+    },
+    {
+     "label": 6,
+     "count": 100,
+     "color": "#e377c2"
+    },
+    {
+     "label": 7,
+     "count": 100,
+     "color": "#7f7f7f"
+    }
+   ],
+   "n_anomaly": 201,
+   "review": false,
+   "images": {
+    "umap": "holdout__extra__sipu_unbalance_noise__umap.png",
+    "tsne": "holdout__extra__sipu_unbalance_noise__tsne.png",
+    "raw": "holdout__extra__sipu_unbalance_noise__raw.png"
+   }
+  },
+  {
+   "id": "holdout__extra__fcps_target",
+   "dataset": "holdout/extra/fcps_target.npz",
+   "order": 59,
+   "split": "holdout",
+   "kind": "synthetic",
+   "domain": "2D + outliers",
+   "stratum": "clusters + rare anomalies",
+   "n_full": 770,
+   "n_plot": 770,
+   "d": 2,
+   "classes": [
+    {
+     "label": 0,
+     "count": 395,
+     "color": "#1f77b4"
+    },
+    {
+     "label": 1,
+     "count": 363,
+     "color": "#ff7f0e"
+    }
+   ],
+   "n_anomaly": 12,
+   "review": false,
+   "images": {
+    "umap": "holdout__extra__fcps_target__umap.png",
+    "tsne": "holdout__extra__fcps_target__tsne.png",
+    "raw": "holdout__extra__fcps_target__raw.png"
+   }
+  },
+  {
+   "id": "candidates__colleague__validation__curated_2d__sipu__compound",
+   "dataset": "candidates/colleague/validation/curated_2d__sipu__compound.npz",
+   "order": 60,
+   "split": "holdout",
+   "kind": "synthetic",
+   "domain": "2D mixed density",
+   "stratum": "clustering only",
+   "n_full": 399,
+   "n_plot": 399,
+   "d": 2,
+   "classes": [
+    {
+     "label": 0,
+     "count": 158,
+     "color": "#1f77b4"
+    },
+    {
+     "label": 1,
+     "count": 92,
+     "color": "#ff7f0e"
+    },
+    {
+     "label": 2,
+     "count": 50,
+     "color": "#2ca02c"
+    },
+    {
+     "label": 3,
+     "count": 45,
+     "color": "#d62728"
+    },
+    {
+     "label": 4,
+     "count": 38,
+     "color": "#9467bd"
+    },
+    {
+     "label": 5,
+     "count": 16,
+     "color": "#8c564b"
+    }
+   ],
+   "n_anomaly": 0,
+   "review": false,
+   "images": {
+    "umap": "candidates__colleague__validation__curated_2d__sipu__compound__umap.png",
+    "tsne": "candidates__colleague__validation__curated_2d__sipu__compound__tsne.png",
+    "raw": "candidates__colleague__validation__curated_2d__sipu__compound__raw.png"
+   }
+  },
+  {
+   "id": "candidates__colleague__validation__curated_2d__sipu__pathbased",
+   "dataset": "candidates/colleague/validation/curated_2d__sipu__pathbased.npz",
+   "order": 61,
+   "split": "holdout",
+   "kind": "synthetic",
+   "domain": "2D non-convex",
+   "stratum": "clustering only",
+   "n_full": 300,
+   "n_plot": 300,
+   "d": 2,
+   "classes": [
+    {
+     "label": 0,
+     "count": 110,
+     "color": "#1f77b4"
+    },
+    {
+     "label": 1,
+     "count": 97,
+     "color": "#ff7f0e"
+    },
+    {
+     "label": 2,
+     "count": 93,
+     "color": "#2ca02c"
+    }
+   ],
+   "n_anomaly": 0,
+   "review": false,
+   "images": {
+    "umap": "candidates__colleague__validation__curated_2d__sipu__pathbased__umap.png",
+    "tsne": "candidates__colleague__validation__curated_2d__sipu__pathbased__tsne.png",
+    "raw": "candidates__colleague__validation__curated_2d__sipu__pathbased__raw.png"
+   }
+  },
+  {
+   "id": "candidates__colleague__validation__synthetic_2d__sipu__spiral",
+   "dataset": "candidates/colleague/validation/synthetic_2d__sipu__spiral.npz",
+   "order": 62,
+   "split": "holdout",
+   "kind": "synthetic",
+   "domain": "2D spirals",
+   "stratum": "clustering only",
+   "n_full": 312,
+   "n_plot": 312,
+   "d": 2,
+   "classes": [
+    {
+     "label": 0,
+     "count": 101,
+     "color": "#1f77b4"
+    },
+    {
+     "label": 1,
+     "count": 105,
+     "color": "#ff7f0e"
+    },
+    {
+     "label": 2,
+     "count": 106,
+     "color": "#2ca02c"
+    }
+   ],
+   "n_anomaly": 0,
+   "review": false,
+   "images": {
+    "umap": "candidates__colleague__validation__synthetic_2d__sipu__spiral__umap.png",
+    "tsne": "candidates__colleague__validation__synthetic_2d__sipu__spiral__tsne.png",
+    "raw": "candidates__colleague__validation__synthetic_2d__sipu__spiral__raw.png"
+   }
+  },
+  {
+   "id": "candidates__colleague__validation__synthetic_multidim__fcps__atom",
+   "dataset": "candidates/colleague/validation/synthetic_multidim__fcps__atom.npz",
+   "order": 63,
+   "split": "holdout",
+   "kind": "synthetic",
+   "domain": "3D nested",
+   "stratum": "clustering only",
+   "n_full": 800,
+   "n_plot": 800,
+   "d": 3,
+   "classes": [
+    {
+     "label": 0,
+     "count": 400,
+     "color": "#1f77b4"
+    },
+    {
+     "label": 1,
+     "count": 400,
+     "color": "#ff7f0e"
+    }
+   ],
+   "n_anomaly": 0,
+   "review": false,
+   "images": {
+    "umap": "candidates__colleague__validation__synthetic_multidim__fcps__atom__umap.png",
+    "tsne": "candidates__colleague__validation__synthetic_multidim__fcps__atom__tsne.png"
+   }
+  },
+  {
+   "id": "candidates__colleague__validation__synthetic_multidim__fcps__chainlink",
+   "dataset": "candidates/colleague/validation/synthetic_multidim__fcps__chainlink.npz",
+   "order": 64,
+   "split": "holdout",
+   "kind": "synthetic",
+   "domain": "3D linked rings",
+   "stratum": "clustering only",
+   "n_full": 1000,
+   "n_plot": 1000,
+   "d": 3,
+   "classes": [
+    {
+     "label": 0,
+     "count": 500,
+     "color": "#1f77b4"
+    },
+    {
+     "label": 1,
+     "count": 500,
+     "color": "#ff7f0e"
+    }
+   ],
+   "n_anomaly": 0,
+   "review": false,
+   "images": {
+    "umap": "candidates__colleague__validation__synthetic_multidim__fcps__chainlink__umap.png",
+    "tsne": "candidates__colleague__validation__synthetic_multidim__fcps__chainlink__tsne.png"
+   }
+  },
+  {
+   "id": "candidates__colleague__training__2d__fcps__engytime",
+   "dataset": "candidates/colleague/training/2d__fcps__engytime.npz",
+   "order": 65,
+   "split": "holdout",
+   "kind": "synthetic",
+   "domain": "2D overlapping Gaussians",
+   "stratum": "clustering only",
+   "n_full": 4096,
+   "n_plot": 4096,
+   "d": 2,
+   "classes": [
+    {
+     "label": 0,
+     "count": 2048,
+     "color": "#1f77b4"
+    },
+    {
+     "label": 1,
+     "count": 2048,
+     "color": "#ff7f0e"
+    }
+   ],
+   "n_anomaly": 0,
+   "review": true,
+   "images": {
+    "umap": "candidates__colleague__training__2d__fcps__engytime__umap.png",
+    "tsne": "candidates__colleague__training__2d__fcps__engytime__tsne.png",
+    "raw": "candidates__colleague__training__2d__fcps__engytime__raw.png"
+   }
+  },
+  {
+   "id": "candidates__colleague__validation__synthetic_2d__wut__cross",
+   "dataset": "candidates/colleague/validation/synthetic_2d__wut__cross.npz",
+   "order": 66,
+   "split": "holdout",
+   "kind": "synthetic",
+   "domain": "2D crossing lines",
+   "stratum": "clustering only",
+   "n_full": 2000,
+   "n_plot": 2000,
+   "d": 2,
+   "classes": [
+    {
+     "label": 0,
+     "count": 500,
+     "color": "#1f77b4"
+    },
+    {
+     "label": 1,
+     "count": 500,
+     "color": "#ff7f0e"
+    },
+    {
+     "label": 2,
+     "count": 500,
+     "color": "#2ca02c"
+    },
+    {
+     "label": 3,
+     "count": 500,
+     "color": "#d62728"
+    }
+   ],
+   "n_anomaly": 0,
+   "review": true,
+   "images": {
+    "umap": "candidates__colleague__validation__synthetic_2d__wut__cross__umap.png",
+    "tsne": "candidates__colleague__validation__synthetic_2d__wut__cross__tsne.png",
+    "raw": "candidates__colleague__validation__synthetic_2d__wut__cross__raw.png"
+   }
+  },
+  {
+   "id": "candidates__colleague__validation__synthetic_2d__wut__graph",
+   "dataset": "candidates/colleague/validation/synthetic_2d__wut__graph.npz",
+   "order": 67,
+   "split": "holdout",
+   "kind": "synthetic",
+   "domain": "2D graph-like",
+   "stratum": "clustering only",
+   "n_full": 2500,
+   "n_plot": 2500,
+   "d": 2,
+   "classes": [
+    {
+     "label": 0,
+     "count": 250,
+     "color": "#1f77b4"
+    },
+    {
+     "label": 1,
+     "count": 250,
+     "color": "#ff7f0e"
+    },
+    {
+     "label": 2,
+     "count": 250,
+     "color": "#2ca02c"
+    },
+    {
+     "label": 3,
+     "count": 250,
+     "color": "#d62728"
+    },
+    {
+     "label": 4,
+     "count": 250,
+     "color": "#9467bd"
+    },
+    {
+     "label": 5,
+     "count": 250,
+     "color": "#8c564b"
+    },
+    {
+     "label": 6,
+     "count": 250,
+     "color": "#e377c2"
+    },
+    {
+     "label": 7,
+     "count": 250,
+     "color": "#7f7f7f"
+    },
+    {
+     "label": 8,
+     "count": 250,
+     "color": "#bcbd22"
+    },
+    {
+     "label": 9,
+     "count": 250,
+     "color": "#17becf"
+    }
+   ],
+   "n_anomaly": 0,
+   "review": false,
+   "images": {
+    "umap": "candidates__colleague__validation__synthetic_2d__wut__graph__umap.png",
+    "tsne": "candidates__colleague__validation__synthetic_2d__wut__graph__tsne.png",
+    "raw": "candidates__colleague__validation__synthetic_2d__wut__graph__raw.png"
+   }
+  },
+  {
+   "id": "candidates__colleague__validation__synthetic_multidim__wut__trapped_lovers",
+   "dataset": "candidates/colleague/validation/synthetic_multidim__wut__trapped_lovers.npz",
+   "order": 68,
+   "split": "holdout",
+   "kind": "synthetic",
+   "domain": "3D nested",
+   "stratum": "clustering only",
+   "n_full": 5000,
+   "n_plot": 5000,
+   "d": 3,
+   "classes": [
+    {
+     "label": 0,
+     "count": 1000,
+     "color": "#1f77b4"
+    },
+    {
+     "label": 1,
+     "count": 3000,
+     "color": "#ff7f0e"
+    },
+    {
+     "label": 2,
+     "count": 1000,
+     "color": "#2ca02c"
+    }
+   ],
+   "n_anomaly": 0,
+   "review": false,
+   "images": {
+    "umap": "candidates__colleague__validation__synthetic_multidim__wut__trapped_lovers__umap.png",
+    "tsne": "candidates__colleague__validation__synthetic_multidim__wut__trapped_lovers__tsne.png"
+   }
+  },
+  {
+   "id": "D94_hsi_indian_pines",
+   "dataset": "D94_hsi_indian_pines",
+   "order": 69,
+   "split": "reserve",
+   "kind": "real",
+   "domain": "hyperspectral",
+   "stratum": "clusters + rare anomalies",
+   "n_full": 10249,
+   "n_plot": 10000,
+   "d": 200,
+   "classes": [
+    {
+     "label": 0,
+     "count": 2395,
+     "color": "#1f77b4"
+    },
+    {
+     "label": 1,
+     "count": 1393,
+     "color": "#ff7f0e"
+    },
+    {
+     "label": 2,
+     "count": 1234,
+     "color": "#2ca02c"
+    },
+    {
+     "label": 3,
+     "count": 948,
+     "color": "#d62728"
+    },
+    {
+     "label": 4,
+     "count": 810,
+     "color": "#9467bd"
+    },
+    {
+     "label": 5,
+     "count": 712,
+     "color": "#8c564b"
+    },
+    {
+     "label": 6,
+     "count": 579,
+     "color": "#e377c2"
+    },
+    {
+     "label": 7,
+     "count": 471,
+     "color": "#7f7f7f"
+    },
+    {
+     "label": 8,
+     "count": 467,
+     "color": "#bcbd22"
+    },
+    {
+     "label": 9,
+     "count": 377,
+     "color": "#17becf"
+    },
+    {
+     "label": 10,
+     "count": 231,
+     "color": "#aec7e8"
+    },
+    {
+     "label": 11,
+     "count": 200,
+     "color": "#ffbb78"
+    }
+   ],
+   "n_anomaly": 183,
+   "review": true,
+   "images": {
+    "umap": "D94_hsi_indian_pines__umap.png",
+    "tsne": "D94_hsi_indian_pines__tsne.png"
+   }
+  }
+ ],
+ "missing": []
+}
